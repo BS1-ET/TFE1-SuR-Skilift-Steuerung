@@ -296,7 +296,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
   </div>
   <div class="karte" id="dd">
     <h3>Übung: Kontaktbezeichnungen zuordnen</h3>
-    <p>Ziehen Sie die Bezeichnungen an die richtigen Anschlüsse. Achtung: Es liegen auch Bezeichnungen dabei, die nicht passen. Eine falsch abgelegte Bezeichnung tippen Sie an, dann geht sie zurück.</p>
+    <p>Ziehen Sie die Bezeichnungen an die richtigen Anschlüsse. Achtung: Zu jedem Hilfskontakt liegt auch die Bezeichnung der falschen Funktion bereit (z. B. 13/14 statt 11/12). Achten Sie darauf, ob der Kontakt ein Öffner oder ein Schließer ist. Eine falsch abgelegte Bezeichnung tippen Sie an, dann geht sie zurück.</p>
     <div class="filter" id="ddArt">
       <button class="btn" data-a="Q">Leistungsschütz</button>
       <button class="btn sek" data-a="K">Hilfsschütz</button>
@@ -573,8 +573,12 @@ ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31'
    slots.forEach(([sx,sy,soll],i)=>{const d=document.createElement('div');d.className='slot';d.dataset.soll=soll;d.style.left=(sx-20)+'px';d.style.top=(sy-4)+'px';b.appendChild(d);});
    // Ablenker
    const richtige=slots.map(s=>s[2]);const ablenk=new Set();
-   const kand=['A3','7','8','11','12','13','14','21','22','23','24','31','32','33','34','41','42','43','44','53','54','61','62'].filter(k=>!richtige.includes(k));
-   while(ablenk.size<3)ablenk.add(zuf(kand));
+   // Fallen: zu jedem Hilfskontakt die Ziffern der falschen Funktion (Öffner 11/12 -> 13/14 und umgekehrt)
+   A.hilf.forEach(([ar,x,y])=>{const o=x[0];(ar==='NO'?[o+'1',o+'2']:[o+'3',o+'4']).forEach(z=>ablenk.add(z));});
+   // bei Leistungsschütz zusätzlich falsche Hauptkontakt-Ziffern
+   if(A.typ==='Q'){ablenk.add(zuf(['7','8']));}
+   ablenk.add(zuf(['A3','A0']));
+   richtige.forEach(r=>ablenk.delete(r));
    const pool=document.getElementById('ddPool');pool.innerHTML='';
    mischen(richtige.concat([...ablenk])).forEach(z=>pool.appendChild(chip(z)));
    document.getElementById('ddInfo').textContent=(A.typ==='Q'?'Leistungsschütz -Q1 mit 3 Hauptkontakten':'Hilfsschütz -K1')+` · Hilfskontakte: ${A.ns} Schließer, ${A.no} Öffner`+(A.typ==='K'?` (Kennzahl ${A.ns}${A.no})`:'');
