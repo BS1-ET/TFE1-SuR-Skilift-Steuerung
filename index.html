@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuR · Skilift-Steuerung · Lern-App TFE 1</title>
+<style>
+:root{--blau:#1f4e79;--hell:#eaf1f8;--rot:#8b1e2d;--gruen:#2e7d32;--gelb:#f6c343;--grau:#5f6b76;--rand:#d5dde5;--bg:#f7f9fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1b2630;line-height:1.5}
+header{background:#fff;border-bottom:3px solid var(--blau);padding:10px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header img{height:58px}
+header .t{flex:1;min-width:220px}
+header h1{margin:0;font-size:1.3rem;color:var(--blau)}
+header p{margin:0;color:var(--grau);font-size:.9rem}
+nav{background:var(--blau);display:flex;flex-wrap:wrap;gap:2px;padding:0 10px;position:sticky;top:0;z-index:5}
+nav button{background:none;border:0;color:#fff;padding:11px 13px;font-size:.95rem;cursor:pointer;border-bottom:3px solid transparent}
+nav button:hover{background:rgba(255,255,255,.12)}
+nav button.aktiv{border-bottom-color:var(--gelb);font-weight:600}
+nav button.zu{opacity:.55}
+main{max-width:1000px;margin:0 auto;padding:18px}
+section{display:none}section.aktiv{display:block}
+h2{color:var(--blau);margin-top:.3em}
+h3{color:var(--blau);margin-bottom:.3em;border-bottom:1px solid var(--rand);padding-bottom:3px}
+.karte{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:16px 18px;margin:14px 0}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.kachel{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:14px;cursor:pointer;transition:.15s}
+.kachel:hover{border-color:var(--blau);box-shadow:0 2px 8px rgba(31,78,121,.15)}
+.kachel.zu{cursor:default;opacity:.6}
+.kachel .nr{font-size:1.6rem;font-weight:700;color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:20px;background:var(--hell);color:var(--blau);margin-right:4px}
+.badge.ka{background:#fde8c8;color:#8a4b00}
+.hinweis{background:#fff8e1;border-left:4px solid var(--gelb);padding:10px 14px;border-radius:6px;margin:12px 0}
+.tech{background:var(--hell);border-left:4px solid var(--blau);padding:10px 14px;border-radius:6px;margin:12px 0}
+.merke{background:#e8f5e9;border-left:4px solid var(--gruen);padding:10px 14px;border-radius:6px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;background:#fff}
+th,td{border:1px solid var(--rand);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--hell)}
+svg{max-width:100%;height:auto}
+.fig{text-align:center;margin:10px 0}
+.fig small{display:block;color:var(--grau)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.zwei{grid-template-columns:1fr}}
+.btn{background:var(--blau);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:.95rem;cursor:pointer;margin:4px 4px 4px 0}
+.btn.sek{background:#fff;color:var(--blau);border:1px solid var(--blau)}
+.btn.ok{background:var(--gruen)}.btn.nok{background:var(--rot)}
+.btn:disabled{opacity:.4;cursor:default}
+.filter button{border-radius:20px}
+/* Lernkarten */
+.faecher{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.fach{border:2px solid var(--rand);border-radius:10px;padding:10px;text-align:center;background:#fff}
+.fach b{font-size:1.8rem;display:block}
+.fach.f1{border-color:#e57373}.fach.f2{border-color:var(--gelb)}.fach.f3{border-color:#66bb6a}
+.flip{perspective:1000px;margin:12px auto;max-width:640px;cursor:pointer}
+.flip .innen{position:relative;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+.flip.um .innen{transform:rotateY(180deg)}
+.seite{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--blau);background:#fff;overflow:auto}
+.seite.rueck{transform:rotateY(180deg);background:var(--hell)}
+.seite .kl{position:absolute;top:8px;left:12px;font-size:.75rem;color:var(--grau)}
+.seite p{margin:.3em 0}
+/* Quiz */
+.frage{font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--rand);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:.95rem}
+.opt:hover{border-color:var(--blau)}
+.opt.richtig{background:#e8f5e9;border-color:var(--gruen)}
+.opt.falsch{background:#fdecea;border-color:var(--rot)}
+.opt:disabled{cursor:default}
+.erkl{margin-top:8px;padding:8px 12px;border-radius:6px;background:var(--hell);display:none}
+.balken{height:10px;background:var(--rand);border-radius:6px;overflow:hidden;margin:8px 0}
+.balken div{height:100%;background:var(--blau);transition:width .3s}
+.ergebnis{font-size:1.2rem;font-weight:700}
+footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
+.schritte{counter-reset:s;list-style:none;padding:0}
+.schritte li{counter-increment:s;margin:8px 0;padding-left:42px;position:relative}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--blau);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t">
+    <h1>Steuerungs- und Regelungstechnik · Skilift-Steuerung</h1>
+    <p>TFE 1 · SuR · Lern-App zur Vorbereitung auf die Kurzarbeit</p>
+  </div>
+</header>
+<nav id="nav">
+  <button data-s="start" class="aktiv">Start</button>
+  <button data-s="t01">01 Bauteile · Steuern/Regeln</button>
+  <button data-s="t02">02 Schütz</button>
+  <button data-s="t03" class="zu">03 Selbsthaltung</button>
+  <button data-s="t04" class="zu">04 Wendeschütz</button>
+  <button data-s="t05" class="zu">05 Torsteuerung</button>
+  <button data-s="karten">Lernkarten</button>
+  <button data-s="quiz">Quiz</button>
+</nav>
+<main>
+
+<!-- ================= START ================= -->
+<section id="start" class="aktiv">
+  <h2>Willkommen zur Lern-App Skilift-Steuerung</h2>
+  <div class="hinweis"><b>Kurzarbeit am Freitag:</b> Prüfungsstoff sind <b>Thema 01</b> (01 a Wichtige Bauteile der verbindungsprogrammierten Steuerung, 01 b Steuern und Regeln) und <b>Thema 02</b> (02 a Informationsblatt Schütz, 02 b Einführung Schütz).</div>
+  <div class="karte">
+    <h3>So bereiten Sie sich vor</h3>
+    <ol class="schritte">
+      <li><b>Zusammenfassung lesen</b> – Thema 01 und 02 (je ca. 10 Minuten). Vergleichen Sie mit Ihrem Skript.</li>
+      <li><b>Lernkarten</b> – Karteikasten mit drei Fächern. Gewusste Karten wandern ein Fach weiter, nicht gewusste zurück in Fach 1. Ziel: alle Karten in Fach 3.</li>
+      <li><b>Quiz</b> – zur Selbstkontrolle. Ab 80 % sind Sie gut vorbereitet. Wiederholen Sie das Quiz, bis Sie es sicher bestehen.</li>
+      <li><b>Selbst zeichnen</b> – Zeichnen Sie die Schaltzeichen, den Steuerstromlaufplan mit Not-Halt und beide Blockschaltbilder einmal auswendig auf ein leeres Blatt.</li>
+    </ol>
+  </div>
+  <h2>Die fünf Themen der Skilift-Steuerung</h2>
+  <div class="raster">
+    <div class="kachel" data-go="t01"><div class="nr">01</div><b>Bauteile der VPS · Steuern und Regeln</b><p>Schließer, Öffner, Betätigungsarten, Kennbuchstaben, Steuerstromlaufplan, offene und geschlossene Wirkungskette</p><span class="badge ka">Kurzarbeit</span></div>
+    <div class="kachel" data-go="t02"><div class="nr">02</div><b>Schütz</b><p>Haupt- und Hilfsschütz, Aufbau, Funktionsweise, Kontaktbezeichnungen, Fehlersuche und Austausch</p><span class="badge ka">Kurzarbeit</span></div>
+    <div class="kachel zu"><div class="nr">03</div><b>Tippbetrieb zu Selbsthaltung</b><p>folgt</p></div>
+    <div class="kachel zu"><div class="nr">04</div><b>Wendeschütz und Schützverriegelung</b><p>folgt</p></div>
+    <div class="kachel zu"><div class="nr">05</div><b>Abschlussaufgabe Torsteuerung · SEE Electrical</b><p>folgt</p></div>
+  </div>
+  <div class="karte">
+    <h3>Nachschlagen</h3>
+    <p>Fachkunde Elektrotechnik: Kapitel Steuerungstechnik (Schütze, Schaltzeichen, Steuern und Regeln). Tabellenbuch Elektrotechnik, Auflage ____: Schaltzeichen Schaltglieder und Betätigungen, S. ____ · Kennbuchstaben nach DIN EN IEC 81346-2, S. ____ · Grundbegriffe der Regelungstechnik, S. ____ (selbst eintragen).</p>
+    <p style="font-size:.85rem;color:var(--grau)">Ihr Lernstand der Lernkarten wird nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten übertragen.</p>
+  </div>
+</section>
+
+<!-- ================= THEMA 01 ================= -->
+<section id="t01">
+  <h2>01 Wichtige Bauteile der VPS · Steuern und Regeln</h2>
+  <p><span class="badge">01 a</span><span class="badge">01 b</span> VPS = <b>verbindungsprogrammierte Steuerung</b>: Die Funktion entsteht durch die Verdrahtung der Bauteile (Taster, Schütze, Leuchten). Für eine andere Funktion muss man umverdrahten.</p>
+
+  <div class="karte">
+    <h3>1 Taster: Schließer und Öffner</h3>
+    <div class="zwei">
+      <div><div class="fig" id="svgNO"></div>
+        <b>Schließer</b> (NO = normally open)<br>
+        Schließt bei Betätigung den Stromkreis und schaltet den Verbraucher <b>ein</b>.<br>
+        Funktionsziffern <b>3 – 4</b></div>
+      <div><div class="fig" id="svgNC"></div>
+        <b>Öffner</b> (NC = normally closed)<br>
+        Öffnet bei Betätigung den Stromkreis und schaltet den Verbraucher <b>aus</b>.<br>
+        Funktionsziffern <b>1 – 2</b></div>
+    </div>
+    <div class="merke">An den Funktionsziffern erkennt man den Kontakt: <b>1/2 = Öffner, 3/4 = Schließer</b>. An diesen Klemmen werden die Leitungen angeklemmt.</div>
+  </div>
+
+  <div class="karte">
+    <h3>2 Kennbuchstaben im Steuerstromlaufplan</h3>
+    <table>
+      <tr><th>Betriebsmittel</th><th>Kennbuchstabe</th><th>Beispiel</th></tr>
+      <tr><td>Sicherung (Schutzorgan)</td><td><b>F</b></td><td>-F1</td></tr>
+      <tr><td>Taster, Schalter (von Hand betätigt)</td><td><b>S</b></td><td>-S1, Not-Halt -S0</td></tr>
+      <tr><td>Meldeleuchte</td><td><b>P</b></td><td>-P1</td></tr>
+      <tr><td>Endtaster / Positionsschalter (Signal von der Anlage)</td><td><b>B</b></td><td>-B1</td></tr>
+      <tr><td>Hilfsschütz (verarbeitet Signale)</td><td><b>K</b></td><td>-K1</td></tr>
+      <tr><td>Hauptschütz / Leistungsschütz (schaltet Energie)</td><td><b>Q</b></td><td>-Q1</td></tr>
+    </table>
+    <p style="font-size:.85rem;color:var(--grau)">K und Q gehören zu Thema 02, B zu den Betätigungsarten (unten).</p>
+    <div class="zwei">
+      <div class="fig" id="svgSPL1"><small>Schließer S1 schaltet Meldeleuchte P1 ein</small></div>
+      <div class="fig" id="svgSPL2"><small>Öffner S2: P2 leuchtet, bis S2 betätigt wird</small></div>
+    </div>
+    <div class="merke"><b>Regeln für den Steuerstromlaufplan:</b> oben +24 V, unten 0 V · Strompfade senkrecht · alle Kontakte im <b>unbetätigten</b> Zustand gezeichnet · Kennzeichnung links mit Minus-Zeichen (-S1), Funktionsziffern am Kontakt.</div>
+  </div>
+
+  <div class="karte">
+    <h3>3 Betätigungsarten</h3>
+    <p>Schließer und Öffner erhalten verschiedene Betätigungen. Das Betätigungssymbol wird links an den Kontakt gezeichnet und mit einer gestrichelten Wirklinie verbunden. Jede Betätigung kann an einem Öffner oder an einem Schließer sitzen.</p>
+    <div class="raster" id="betaetigungen"></div>
+    <div class="tech"><b>Tastend oder rastend?</b> Ein <b>tastender</b> Taster springt nach dem Loslassen von selbst zurück. Ein <b>rastender</b> bleibt in der Schaltstellung, bis er erneut betätigt oder entriegelt wird.</div>
+  </div>
+
+  <div class="karte">
+    <h3>4 Beispiel: Meldeleuchte mit Not-Halt</h3>
+    <div class="zwei">
+      <div class="fig" id="svgNotHalt"><small>Not-Halt S0 (Öffner) in Reihe mit S1 (Schließer)</small></div>
+      <div>
+        <p><b>Funktion:</b> P1 leuchtet, solange S1 gedrückt ist. Wird zusätzlich der Not-Halt S0 betätigt, öffnet S0 den Stromkreis und P1 erlischt, auch wenn S1 weiter gedrückt bleibt.</p>
+        <p><b>Not-Halt:</b> Pilzdrucktaster, rastend. Er bleibt nach dem Betätigen verriegelt und muss von Hand entriegelt werden.</p>
+        <div class="tech"><b>Warum ein Öffner?</b> In der Praxis wird der Not-Halt immer als (zwangsöffnender) Öffner ausgeführt. Dann schaltet auch ein Drahtbruch in der Not-Halt-Leitung ab: Die Anlage geht in den sicheren Zustand.</div>
+        <p style="font-size:.9rem">Da S1 ein Taster ist, erlischt P1 nach dem Loslassen. Wie man das mit einer Selbsthaltung verhindert, folgt in Thema 03.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="karte">
+    <h3>5 Steuern und Regeln</h3>
+    <table>
+      <tr><th></th><th>Steuern</th><th>Regeln</th></tr>
+      <tr><td>Wirkungsweg</td><td><b>offene</b> Wirkungskette</td><td><b>geschlossene</b> Wirkungskette (Regelkreis)</td></tr>
+      <tr><td>Rückführung</td><td>keine, das Ergebnis wird nicht gemessen</td><td>Regelgröße x wird fortlaufend gemessen und zum Regler zurückgeführt</td></tr>
+      <tr><td>Störgrößen z</td><td>werden <b>nicht</b> ausgeglichen</td><td>werden <b>ausgeglichen</b></td></tr>
+      <tr><td>Heizung</td><td>Ventil von Hand fest einstellen</td><td>Thermostat: Sollwert z. B. 23 °C, Soll-Ist-Vergleich, heizt selbstständig mehr oder weniger</td></tr>
+      <tr><td>Auto</td><td>Gaspedal in fester Stellung</td><td>Tempomat: Sollwert 100 km/h, Ist-Geschwindigkeit wird fortlaufend verglichen und angeglichen</td></tr>
+    </table>
+    <h4>Blockschaltbild einer Steuerung</h4>
+    <div class="fig" id="svgSteuerung"></div>
+    <h4>Blockschaltbild einer Regelung</h4>
+    <div class="fig" id="svgRegelung"></div>
+    <table>
+      <tr><th>Größe</th><th>Zeichen</th><th>Bedeutung</th></tr>
+      <tr><td>Führungsgröße</td><td>w</td><td>vorgegebener Sollwert (z. B. 100 km/h am Tempomat)</td></tr>
+      <tr><td>Regelgröße</td><td>x</td><td>Istwert, der geregelt wird (tatsächliche Geschwindigkeit)</td></tr>
+      <tr><td>Regeldifferenz</td><td>e = w − x</td><td>Unterschied zwischen Soll und Ist, daraus bildet der Regler seine Reaktion</td></tr>
+      <tr><td>Stellgröße</td><td>y</td><td>Ausgang von Regler bzw. Steuereinrichtung, wirkt auf das Stellglied (z. B. Drosselklappe)</td></tr>
+      <tr><td>Störgröße</td><td>z</td><td>ungewollter Einfluss auf die Strecke (Steigung, Gegenwind, offenes Fenster)</td></tr>
+      <tr><td>Aufgabengröße</td><td>x<sub>A</sub></td><td>die Größe, um die es eigentlich geht</td></tr>
+    </table>
+    <div class="fig" id="svgToleranz"><small>Tempomat: Die Ist-Geschwindigkeit pendelt innerhalb eines Toleranzbands um den Sollwert.</small></div>
+    <div class="tech"><b>Für Techniker:</b> Der <b>Wandler</b> (Messeinrichtung) im Rückführzweig wandelt die Regelgröße in ein Signal, das der Regler vergleichen kann, z. B. Drehzahl in Spannung. Fehlt diese Rückführung, ist es eine Steuerung.<br>
+    Wer beim Gasgeben auf den Tacho schaut und nachkorrigiert, schließt den Kreis selbst: Das ist eine <b>Handregelung</b>, der Mensch ist der Regler. Die Technik im Fahrzeug (Gaspedal → Drosselklappe) ist dabei nur eine Steuerung.</div>
+  </div>
+  <button class="btn" data-go="karten" data-filter="01">Lernkarten Thema 01</button>
+  <button class="btn sek" data-go="quiz" data-filter="01">Quiz Thema 01</button>
+</section>
+
+<!-- ================= THEMA 02 ================= -->
+<section id="t02">
+  <h2>02 Schütz</h2>
+  <p><span class="badge">02 a Informationsblatt</span><span class="badge">02 b Einführung Schütz</span> Ausgangslage im Skilift: Das Laufband des Kinderskilifts ist ausgefallen, vermutlich durch ein defektes Schütz.</p>
+
+  <div class="karte">
+    <h3>1 Was ist ein Schütz?</h3>
+    <p>Ein Schütz ist ein <b>elektromagnetisch betätigter Schalter</b>. Mit einem kleinen Steuerstrom durch die Spule werden Kontakte geschaltet, die einen großen Strom führen können.</p>
+    <table>
+      <tr><th></th><th>Hauptschütz (Leistungsschütz)</th><th>Hilfsschütz</th></tr>
+      <tr><td>Kennbuchstabe</td><td><b>Q</b></td><td><b>K</b></td></tr>
+      <tr><td>Aufgabe</td><td>schaltet große Lasten mit kleinem Steuerstrom</td><td>verknüpft Informationen, steuert Leistungsschütze an, schaltet kleine Lasten</td></tr>
+      <tr><td>Anwendung</td><td>Motoren, Heizungen</td><td>Steuerungen und Regelungen</td></tr>
+      <tr><td>Kontakte</td><td>Hauptkontakte 1-2, 3-4, 5-6 (L1-T1, L2-T2, L3-T3) plus Hilfskontakte</td><td>nur Hilfskontakte, z. B. 13-14, 21-22</td></tr>
+    </table>
+  </div>
+
+  <div class="karte">
+    <h3>2 Steuerstromkreis und Hauptstromkreis</h3>
+    <p>Eine Schützschaltung besteht aus einem <b>Steuerstromkreis</b> und einem <b>Hauptstromkreis</b>. Beide können galvanisch getrennt sein.</p>
+    <ul>
+      <li><b>Steuerstromkreis</b> (meist 24 V): Taster, Spule des Schützes, Meldeleuchten. Kleiner Strom.</li>
+      <li><b>Hauptstromkreis</b>: Hauptkontakte und Verbraucher, z. B. Motor des Laufbands an 400 V. Großer Strom.</li>
+      <li>Übliche Spulenspannungen U<sub>S</sub>: 24 V, 48 V, 110 V, 230 V (Wechsel- oder Gleichspannung, steht auf dem Schütz).</li>
+    </ul>
+  </div>
+
+  <div class="karte">
+    <h3>3 Aufbau und Funktionsweise</h3>
+    <div class="zwei">
+      <div class="fig" id="svgAufbau"><small>vereinfachter Aufbau (eigene Zeichnung)</small></div>
+      <div>
+        <ol>
+          <li>Spannung an <b>A1/A2</b> → Strom durch die <b>Spule</b>.</li>
+          <li>Die Spule magnetisiert den <b>Eisenkern</b>.</li>
+          <li>Der Eisenkern zieht den <b>Anker</b> gegen die Kraft der <b>Rückstellfeder</b> an.</li>
+          <li>Der Anker bewegt die <b>beweglichen Schaltstücke</b> (in Etagen angeordnet): <b>Schließer schließen, Öffner öffnen</b>.</li>
+          <li>Spannung weg → die Rückstellfeder drückt den Anker zurück, alle Kontakte gehen in die Ruhelage.</li>
+        </ol>
+        <div class="tech"><b>Kurzschlussring</b> (nur bei Wechselstromspulen): Beim Nulldurchgang des Wechselstroms wäre die Magnetkraft kurz null, der Anker würde flattern und brummen. Der Kurzschlussring erzeugt ein phasenverschobenes Hilfsfeld und hält den Anker in dieser Zeit fest.</div>
+      </div>
+    </div>
+    <table>
+      <tr><th colspan="2">Bauteile des Schützes (Arbeitsblatt 02 b, Seite 3)</th></tr>
+      <tr><td>Öffner · Schließer</td><td>feste Kontakte, die geöffnet bzw. geschlossen werden</td></tr>
+      <tr><td>Schaltstücke</td><td>bewegliche Kontaktbrücken am Anker</td></tr>
+      <tr><td>Anker</td><td>beweglicher Eisenteil, wird angezogen</td></tr>
+      <tr><td>Spule · Spulenanschluss</td><td>erzeugt das Magnetfeld · Anschlüsse A1 und A2</td></tr>
+      <tr><td>Eisenkern</td><td>bündelt das Magnetfeld</td></tr>
+      <tr><td>Kurzschlussring</td><td>verhindert Flattern und Brummen bei Wechselstrom</td></tr>
+      <tr><td>Rückstellfeder</td><td>bringt den Anker in die Ruhelage zurück</td></tr>
+    </table>
+  </div>
+
+  <div class="karte">
+    <h3>4 Kontaktbezeichnungen</h3>
+    <div class="zwei">
+      <div class="fig"><img src="img/schuetz-22E.jpg" alt="Hilfsschütz 22 E mit Klemmen 13/14, 21/22, 31/32, 43/44, A1/A2" style="max-width:300px;width:100%;border-radius:6px"><small>Hilfsschütz 22 E (eigenes Foto)</small></div>
+      <div>
+        <ul>
+          <li><b>Erste Ziffer = Ordnungsziffer:</b> an welcher Stelle der Kontakt sitzt (1., 2., 3. …).</li>
+          <li><b>Zweite Ziffer = Funktionsziffer:</b> <b>1-2 Öffner</b>, <b>3-4 Schließer</b>.</li>
+          <li><b>A1/A2:</b> Spulenanschlüsse (A1 Eingang, A2 Ausgang).</li>
+          <li><b>NO</b> (normally open) = Schließer, <b>NC</b> (normally closed) = Öffner.</li>
+          <li><b>Hauptkontakte</b> haben nur eine Ziffer: 1-2, 3-4, 5-6 (bzw. L1-T1, L2-T2, L3-T3).</li>
+        </ul>
+        <p><b>Beispiele:</b> 13-14 = Schließer an Stelle 1 · 21-22 = Öffner an Stelle 2 · 43-44 = Schließer an Stelle 4.</p>
+      </div>
+    </div>
+    <div class="merke"><b>Kennzahl 22 E:</b> erste Ziffer = Anzahl der Schließer (2), zweite Ziffer = Anzahl der Öffner (2). Bei <b>31 E</b> wären es 3 Schließer und 1 Öffner.</div>
+    <div class="fig" id="svgSchuetzQ"><small>Schaltzeichen Leistungsschütz Q1 mit Hauptkontakten und zwei Hilfskontakten</small></div>
+    <div class="fig" id="svgSchuetzK"><small>Schaltzeichen des Hilfsschützes 22 E aus dem Foto</small></div>
+  </div>
+
+  <div class="karte">
+    <h3>5 Fehlersuche und Austausch (Kundenauftrag Skilift)</h3>
+    <div class="zwei">
+      <div><b>Mögliche Fehlerquellen</b>
+        <ul>
+          <li>Spule defekt (Unterbrechung, Windungsschluss) → Schütz zieht nicht an</li>
+          <li>Steuerspannung fehlt oder ist falsch (Sicherung, Taster, Leitung)</li>
+          <li>Kontakte verschweißt oder verklebt → Schütz fällt nicht ab</li>
+          <li>Kontakte abgebrannt → hoher Übergangswiderstand, Erwärmung</li>
+          <li>Isolation defekt, Klemmen locker</li>
+          <li>Anker mechanisch blockiert oder verschmutzt</li>
+        </ul></div>
+      <div><b>Beim Austausch beachten</b>
+        <ul>
+          <li>Spannungsfrei arbeiten: die <b>5 Sicherheitsregeln</b></li>
+          <li>Richtiges Schütz wählen: gleiche Spulenspannung und Stromart, gleiche Kontaktbestückung (z. B. 22 E), ausreichender Bemessungsstrom</li>
+          <li>Kontaktbezeichnungen beim Umklemmen beachten</li>
+          <li>Danach Isolations- und Funktionsprüfung durchführen</li>
+        </ul>
+        <b>Fehlerbehebung:</b> defektes Schütz erneuern.</div>
+    </div>
+    <div class="merke"><b>5 Sicherheitsregeln:</b> 1. Freischalten · 2. Gegen Wiedereinschalten sichern · 3. Spannungsfreiheit feststellen · 4. Erden und kurzschließen · 5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken.</div>
+  </div>
+  <div class="hinweis">Das Arbeitsblatt 02 c <b>Grundschaltungen</b> gehört nicht zur Kurzarbeit und folgt später.</div>
+  <button class="btn" data-go="karten" data-filter="02">Lernkarten Thema 02</button>
+  <button class="btn sek" data-go="quiz" data-filter="02">Quiz Thema 02</button>
+</section>
+
+<section id="t03"><h2>03 Tippbetrieb zu Selbsthaltung</h2><div class="hinweis">Dieser Abschnitt folgt nach der Kurzarbeit.</div></section>
+<section id="t04"><h2>04 Wendeschützschaltung · Schützverriegelung</h2><div class="hinweis">Dieser Abschnitt folgt.</div></section>
+<section id="t05"><h2>05 Abschlussaufgabe Torsteuerung · SEE Electrical</h2><div class="hinweis">Dieser Abschnitt folgt.</div></section>
+
+<!-- ================= LERNKARTEN ================= -->
+<section id="karten">
+  <h2>Lernkarten · Karteikasten mit 3 Fächern</h2>
+  <div class="filter" id="kFilter">
+    <button class="btn" data-f="alle">Alle</button>
+    <button class="btn sek" data-f="01">Thema 01</button>
+    <button class="btn sek" data-f="02">Thema 02</button>
+  </div>
+  <div class="faecher">
+    <div class="fach f1">Fach 1 · neu / nicht gewusst<b id="n1">0</b></div>
+    <div class="fach f2">Fach 2 · gewusst<b id="n2">0</b></div>
+    <div class="fach f3">Fach 3 · sicher<b id="n3">0</b></div>
+  </div>
+  <p style="text-align:center;color:var(--grau);font-size:.9rem" id="kInfo"></p>
+  <div class="flip" id="flip"><div class="innen">
+    <div class="seite vorn"><span class="kl" id="kVornKl"></span><div id="kVorn"></div><p style="font-size:.8rem;color:var(--grau);margin-top:14px">Klicken zum Umdrehen</p></div>
+    <div class="seite rueck"><span class="kl">Antwort</span><div id="kRueck"></div></div>
+  </div></div>
+  <div style="text-align:center">
+    <button class="btn ok" id="kJa" disabled>Gewusst → nächstes Fach</button>
+    <button class="btn nok" id="kNein" disabled>Nicht gewusst → Fach 1</button>
+  </div>
+  <div style="text-align:center;margin-top:16px">
+    <button class="btn sek" id="kReset">Karteikasten zurücksetzen</button>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+  <h2>Quiz zur Kurzarbeit</h2>
+  <div class="filter" id="qFilter">
+    <button class="btn" data-f="alle">Gemischt (Thema 01 + 02)</button>
+    <button class="btn sek" data-f="01">Thema 01</button>
+    <button class="btn sek" data-f="02">Thema 02</button>
+  </div>
+  <div class="balken"><div id="qBalken" style="width:0"></div></div>
+  <p id="qStand" style="color:var(--grau)"></p>
+  <div class="karte" id="qBox"></div>
+</section>
+</main>
+<footer>Technikerschule Bayreuth · Fachschule für Fahrzeugtechnik und Elektromobilität · TFE 1 · Steuerungs- und Regelungstechnik · Schaltzeichen nach DIN EN 60617</footer>
+
+<script>
+/* ---------- Navigation ---------- */
+const sek=[...document.querySelectorAll('main>section')];
+function zeige(id,filter){
+  sek.forEach(s=>s.classList.toggle('aktiv',s.id===id));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('aktiv',b.dataset.s===id));
+  if(filter){ if(id==='karten')setKFilter(filter); if(id==='quiz')startQuiz(filter);}
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>zeige(b.dataset.s));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>zeige(b.dataset.go,b.dataset.filter));
+
+/* ---------- Schaltzeichen nach IEC 60617 ---------- */
+const S='stroke="#1b2630" stroke-width="2" fill="none"';
+const T=(x,y,t,a='start',s=12,c='#1b2630')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${c}" font-family="Arial">${t}</text>`;
+// Kontakt von y bis y+50, x = Strompfad
+function kontakt(x,y,art,n1,n2,akt,bz){
+  let g=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+17}" ${S}/><line x1="${x}" y1="${y+33}" x2="${x}" y2="${y+50}" ${S}/>`;
+  let mx,my;
+  if(art==='NO'){g+=`<line x1="${x}" y1="${y+33}" x2="${x-11}" y2="${y+15}" ${S}/>`;mx=x-6;my=y+24;}
+  else{g+=`<line x1="${x}" y1="${y+17}" x2="${x+9}" y2="${y+17}" ${S}/><line x1="${x}" y1="${y+33}" x2="${x+12}" y2="${y+13}" ${S}/>`;mx=x+5;my=y+24;}
+  g+=T(x+(art==='NO'?6:16),y+12,n1,'start',11)+T(x+(art==='NO'?6:16),y+48,n2,'start',11);
+  if(akt){const ax=x-34;
+    g+=`<line x1="${ax+6}" y1="${my}" x2="${mx}" y2="${my}" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    g+=betaet(akt,ax,my);
+  }
+  if(bz)g+=T(x-(akt?44:16),y+29,bz,'end',12);
+  return g;
+}
+function betaet(a,x,y){
+  const p='stroke="#1b2630" stroke-width="2" fill="none"';
+  switch(a){
+    case'druck':return `<path d="M${x+6} ${y-7} h-5 v14 h5" ${p}/>`;
+    case'rast':return `<path d="M${x+6} ${y-7} h-5 v14 h5" ${p}/><path d="M${x+12} ${y} l4 6 l4 -6" ${p}/>`;
+    case'pilz':return `<path d="M${x+6} ${y-9} a9 9 0 0 0 0 18 z" ${p}/><path d="M${x+12} ${y} l4 6 l4 -6" ${p}/>`;
+    case'rolle':return `<circle cx="${x+1}" cy="${y}" r="5" ${p}/>`;
+    case'schluessel':return `<circle cx="${x-2}" cy="${y-3}" r="4" ${p}/><path d="M${x-2} ${y+1} v7 h3 M${x-2} ${y+5} h3" ${p}/>`;
+    case'hand':return `<path d="M${x+6} ${y} h-8" ${p}/>`;
+  }return'';
+}
+function endtaster(x,y,n1,n2){ // Positionsschalter-Öffner mit Dreieck
+  let g=kontakt(x,y,'NC',n1,n2,null,'-B1');
+  g+=`<path d="M${x+3} ${y+29} l4 -9 l3 6 z" stroke="#1b2630" stroke-width="1.5" fill="none"/>`;return g;
+}
+const sich=(x,y,bz)=>`<rect x="${x-6}" y="${y+6}" width="12" height="26" ${S}/><line x1="${x}" y1="${y}" x2="${x}" y2="${y+38}" ${S}/>${T(x-14,y+24,bz,'end')}`;
+const lampe=(x,y,bz)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+10}" ${S}/><circle cx="${x}" cy="${y+21}" r="11" ${S}/><path d="M${x-7.8} ${y+13.2} L${x+7.8} ${y+28.8} M${x+7.8} ${y+13.2} L${x-7.8} ${y+28.8}" ${S}/><line x1="${x}" y1="${y+32}" x2="${x}" y2="${y+42}" ${S}/>${T(x-16,y+25,bz,'end')}`;
+const spule=(x,y,bz)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+12}" ${S}/><rect x="${x-14}" y="${y+12}" width="28" height="18" ${S}/><line x1="${x}" y1="${y+30}" x2="${x}" y2="${y+42}" ${S}/>${T(x+7,y+9,'A1','start',10)}${T(x+7,y+41,'A2','start',10)}${T(x-20,y+25,bz,'end')}`;
+const svg=(w,h,inh)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" xmlns="http://www.w3.org/2000/svg">${inh}</svg>`;
+const ein=(id,html)=>{const e=document.getElementById(id);e.innerHTML=html+e.innerHTML;};
+
+ein('svgNO',svg(130,70,kontakt(80,10,'NO','3','4','druck','-S1')));
+ein('svgNC',svg(130,70,kontakt(80,10,'NC','1','2','druck','-S2')));
+function spl(art,n1,n2,bS,bP,bF){
+  const x=110;let g=`<line x1="40" y1="20" x2="170" y2="20" ${S}/><line x1="40" y1="262" x2="170" y2="262" ${S}/>${T(36,24,'+24 V','end')}${T(36,266,'0 V','end')}<circle cx="${x}" cy="20" r="3" fill="#1b2630"/><circle cx="${x}" cy="262" r="3" fill="#1b2630"/>`;
+  g+=sich(x,20,bF)+`<line x1="${x}" y1="58" x2="${x}" y2="80" ${S}/>`+kontakt(x,80,art,n1,n2,'druck',bS)+`<line x1="${x}" y1="130" x2="${x}" y2="170" ${S}/>`+lampe(x,170,bP)+`<line x1="${x}" y1="212" x2="${x}" y2="262" ${S}/>`;
+  return svg(200,280,g);
+}
+ein('svgSPL1',spl('NO','3','4','-S1','-P1','-F1'));
+ein('svgSPL2',spl('NC','1','2','-S2','-P2','-F2'));
+(function(){const x=120;let g=`<line x1="40" y1="20" x2="180" y2="20" ${S}/><line x1="40" y1="312" x2="180" y2="312" ${S}/>${T(36,24,'+24 V','end')}${T(36,316,'0 V','end')}<circle cx="${x}" cy="20" r="3" fill="#1b2630"/><circle cx="${x}" cy="312" r="3" fill="#1b2630"/>`;
+ g+=sich(x,20,'-F1')+`<line x1="${x}" y1="58" x2="${x}" y2="72" ${S}/>`+kontakt(x,72,'NC','1','2','pilz','-S0')+`<line x1="${x}" y1="122" x2="${x}" y2="140" ${S}/>`+kontakt(x,140,'NO','3','4','druck','-S1')+`<line x1="${x}" y1="190" x2="${x}" y2="222" ${S}/>`+lampe(x,222,'-P1')+`<line x1="${x}" y1="264" x2="${x}" y2="312" ${S}/>`;
+ ein('svgNotHalt',svg(210,330,g));})();
+// Betätigungsarten
+[['druck','Drücken, tastend','springt nach dem Loslassen zurück','S'],['rast','Drücken, rastend','bleibt in der Schaltstellung','S'],['pilz','Not-Halt (Pilzdrucktaster)','rastend, muss entriegelt werden','S'],['rolle','Rollenbetätigung','z. B. Rollenhebel am Endschalter','B'],['end','Endtaster / Positionsschalter allgemein','wird von der Anlage betätigt','B'],['schluessel','Schlüsselbetätigung','nur Berechtigte können schalten','S']].forEach(([a,n,b,k])=>{
+  const d=document.createElement('div');d.className='kachel';d.style.cursor='default';
+  d.innerHTML='<div style="text-align:center">'+svg(120,64,a==='end'?endtaster(80,7,'1','2').replace('-B1',''):kontakt(80,7,'NC','1','2',a,''))+`</div><b>${n}</b><br><span style="font-size:.85rem">${b}</span><br><span class="badge">Kennbuchstabe ${k}</span>`;
+  document.getElementById('betaetigungen').appendChild(d);});
+// Blockschaltbilder
+function block(x,y,w,t1,t2){return `<rect x="${x}" y="${y}" width="${w}" height="52" fill="#fff" stroke="#1f4e79" stroke-width="2"/>${T(x+w/2,y+22,t1,'middle',13)}${t2?T(x+w/2,y+40,t2,'middle',11,'#5f6b76'):''}`;}
+const pf=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1b2630" stroke-width="2" marker-end="url(#pf)"/>`;
+const mk=`<defs><marker id="pf" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1b2630"/></marker></defs>`;
+const rot='#c0392b';
+(function(){let g=mk+block(10,60,130,'Einsteller für','Führungsgröße w')+pf(140,86,185,86)+block(185,60,140,'Steuer-','einrichtung')+pf(325,86,380,86)+T(352,78,'y','middle',13,rot)+block(380,60,150,'Steuerstrecke','mit Stellglied')+pf(530,86,600,86)+T(608,84,'Aufgabengröße x<tspan baseline-shift="sub" font-size="9">A</tspan>','start',11,rot)+T(608,100,'(Steuergröße x)','start',11,rot)+pf(455,15,455,60)+T(462,22,'Störgröße z','start',11,rot)+T(352,60,'Stellgröße','middle',10,rot);
+ ein('svgSteuerung',svg(730,130,g));})();
+(function(){let g=mk+block(10,60,130,'Einsteller für','Führungsgröße w')+pf(140,86,185,86)+block(185,60,140,'Regler','(Vergleich w − x)')+pf(325,86,380,86)+T(352,78,'y','middle',13,rot)+T(352,60,'Stellgröße','middle',10,rot)+block(380,60,150,'Regelstrecke','mit Stellglied')+pf(530,86,600,86)+T(608,84,'Aufgabengröße x<tspan baseline-shift="sub" font-size="9">A</tspan>','start',11,rot)+T(608,100,'(Regelgröße x)','start',11,rot)+pf(455,15,455,60)+T(462,22,'Störgröße z','start',11,rot)
+ +`<line x1="565" y1="86" x2="565" y2="185" stroke="#1b2630" stroke-width="2"/><circle cx="565" cy="86" r="3" fill="#1b2630"/>`+pf(565,185,495,185)+block(325,160,170,'Wandler','z. B. Drehzahl → Spannung')+`<line x1="325" y1="185" x2="255" y2="185" stroke="#1b2630" stroke-width="2"/>`+pf(255,185,255,112)+T(262,150,'Rückführung (Istwert x)','start',11,rot);
+ ein('svgRegelung',svg(730,225,g));})();
+(function(){let g=mk+pf(50,170,50,15)+pf(50,170,330,170)+T(56,18,'v in km/h','start',11)+T(330,188,'t','end',12)+`<line x1="50" y1="80" x2="300" y2="80" stroke="#1b2630" stroke-width="2"/><line x1="50" y1="60" x2="300" y2="60" stroke="#5f6b76" stroke-dasharray="5 4"/><line x1="50" y1="100" x2="300" y2="100" stroke="#5f6b76" stroke-dasharray="5 4"/>`+T(45,84,'100','end',11)+T(45,64,'105','end',10)+T(45,104,'95','end',10)
+ +`<path d="M50 140 C80 40 100 60 120 92 S160 66 180 84 S230 76 250 82 S290 79 300 80" stroke="${rot}" stroke-width="2" fill="none"/>`+T(305,84,'Sollwert w','start',11)+T(305,60,'Toleranz','start',11,'#5f6b76')+T(150,125,'Istwert x','start',11,rot);
+ ein('svgToleranz',svg(380,195,g));})();
+// Aufbau Schütz
+(function(){const st='stroke="#1b2630" stroke-width="2"';const X=120;
+ let g=`<rect x="${X}" y="165" width="150" height="85" fill="#e3e7eb" ${st}/><rect x="${X+38}" y="165" width="74" height="50" fill="#fff" ${st}/>`
+ +`<rect x="${X+8}" y="170" width="24" height="68" fill="#d9a066" ${st}/><rect x="${X+118}" y="170" width="24" height="68" fill="#d9a066" ${st}/>`
+ +`<path d="M${X+75} 165 l-7 4 l14 4 l-14 4 l14 4 l-7 4" stroke="#1b2630" fill="none" stroke-width="1.5"/>`
+ +`<rect x="${X}" y="122" width="150" height="26" fill="#c8ced4" ${st}/>`
+ +`<rect x="${X+67}" y="30" width="16" height="92" fill="#b5c99a" ${st}/>`
+ // Öffner: Brücke oben, feste Kontakte liegen auf (geschlossen)
+ +`<line x1="${X+25}" y1="52" x2="${X+125}" y2="52" stroke="#1b2630" stroke-width="5"/><path d="M${X-25} 48 h65 M${X+110} 48 h65" stroke="#1b2630" stroke-width="3" fill="none"/>`
+ // Schließer: Brücke unten, feste Kontakte darunter mit Abstand (offen)
+ +`<line x1="${X+25}" y1="92" x2="${X+125}" y2="92" stroke="#1b2630" stroke-width="5"/><path d="M${X-25} 106 h65 M${X+110} 106 h65" stroke="#1b2630" stroke-width="3" fill="none"/>`
+ +`<path d="M${X+146} 246 l14 -16" stroke="#8a4b00" stroke-width="5"/><path d="M${X+4} 246 l-14 -16" stroke="#8a4b00" stroke-width="5"/>`
+ +`<path d="M${X+20} 250 v14 h-40 M${X+130} 250 v14 h40" ${st} fill="none"/>`+T(X-24,268,'A1','end',11)+T(X+174,268,'A2','start',11)
+ +T(X-30,50,'Öffner','end',12)+T(X-30,64,'(in Ruhe zu)','end',10,'#5f6b76')+T(X-30,104,'Schließer','end',12)+T(X-30,118,'(in Ruhe offen)','end',10,'#5f6b76')
+ +T(X+90,22,'bewegliche Schaltstücke','start',11)+T(X+158,139,'Anker','start',11)+T(X+150,190,'Spule','start',11)+T(X+75,160,'Rückstellfeder','middle',10)+T(X+75,243,'Eisenkern','middle',11)+T(X+165,222,'Kurzschlussring','start',11);
+ ein('svgAufbau',svg(420,280,g));})();
+// Schütz-Schaltzeichen
+function schuetz(bz,haupt,hilf){
+ let g='',x=60;g+=spule(x,20,bz);let xe=x+14;
+ const kx=[];let cx=120;
+ haupt.forEach(([a,b])=>{g+=kontakt(cx,16,'NO',a,b,null,'');kx.push(cx);cx+=48;});
+ if(haupt.length)cx+=20;
+ hilf.forEach(([art,a,b])=>{g+=kontakt(cx,16,art,a,b,null,'');kx.push(cx);cx+=52;});
+ const last=kx[kx.length-1];
+ g+=`<line x1="${xe}" y1="41" x2="${last+4}" y2="41" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+ return svg(last+50,80,g);
+}
+ein('svgSchuetzQ',schuetz('-Q1',[['1','2'],['3','4'],['5','6']],[['NO','13','14'],['NC','21','22']]));
+ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31','32'],['NO','43','44']]));
+
+/* ---------- Lernkarten ---------- */
+const KARTEN=[
+['01','Was bewirkt ein <b>Schließer</b> bei Betätigung? Nennen Sie Funktionsziffern und Abkürzung.','Er <b>schließt</b> den Stromkreis und schaltet den Verbraucher <b>ein</b>.<br>Funktionsziffern <b>3 – 4</b>, Abkürzung <b>NO</b> (normally open).'],
+['01','Was bewirkt ein <b>Öffner</b> bei Betätigung? Nennen Sie Funktionsziffern und Abkürzung.','Er <b>öffnet</b> den Stromkreis und schaltet den Verbraucher <b>aus</b>.<br>Funktionsziffern <b>1 – 2</b>, Abkürzung <b>NC</b> (normally closed).'],
+['01','Wofür steht <b>VPS</b> und was ist typisch dafür?','<b>Verbindungsprogrammierte Steuerung</b>: Die Funktion entsteht durch die Verdrahtung. Für eine neue Funktion muss umverdrahtet werden.'],
+['01','Welche Kennbuchstaben haben <b>Sicherung, Taster und Meldeleuchte</b>?','Sicherung <b>F</b> · Taster <b>S</b> · Meldeleuchte <b>P</b>'],
+['01','Welchen Kennbuchstaben hat ein <b>Endtaster</b> (Positionsschalter)?','<b>B</b>: Er meldet einen Zustand der Anlage (z. B. Endlage erreicht).'],
+['01','Unterschied zwischen <b>tastender</b> und <b>rastender</b> Betätigung?','<b>Tastend:</b> springt nach dem Loslassen selbst zurück.<br><b>Rastend:</b> bleibt in der Schaltstellung, bis er erneut betätigt oder entriegelt wird.'],
+['01','Wie ist ein <b>Not-Halt</b>-Taster ausgeführt?','Pilzdrucktaster, <b>rastend</b>, als <b>Öffner</b> (zwangsöffnend). Ein Drahtbruch schaltet ebenfalls ab.'],
+['01','Nennen Sie <b>fünf Betätigungsarten</b> von Schaltgliedern.','Drücken tastend, Drücken rastend, Pilzdrucktaster (Not-Halt), Rollenbetätigung, Schlüsselbetätigung, Endtaster/Positionsschalter'],
+['01','Welche Regeln gelten beim Zeichnen eines <b>Steuerstromlaufplans</b>?','Oben +24 V, unten 0 V · Strompfade senkrecht · Kontakte im <b>unbetätigten</b> Zustand · Kennzeichnung (-S1, -P1) und Funktionsziffern angeben.'],
+['01','S0 (Not-Halt, Öffner) und S1 (Schließer) liegen in Reihe vor P1. Wann leuchtet P1?','Nur solange <b>S1 gedrückt</b> ist <b>und</b> S0 <b>nicht</b> betätigt ist (UND-Verknüpfung).'],
+['01','Welchen <b>Wirkungsweg</b> hat eine Steuerung, welchen eine Regelung?','Steuerung: <b>offene</b> Wirkungskette.<br>Regelung: <b>geschlossene</b> Wirkungskette (Regelkreis).'],
+['01','Beschreiben Sie den <b>wesentlichen Unterschied</b> zwischen Steuerung und Regelung.','Bei einer Regelung wird die Regelgröße fortlaufend gemessen und mit der Führungsgröße verglichen. Abweichungen durch Störgrößen werden ausgeglichen. Eine Steuerung misst nicht und gleicht Störungen nicht aus.'],
+['01','Was bedeuten <b>w, x, y, z</b>?','w Führungsgröße (Sollwert) · x Regelgröße (Istwert) · y Stellgröße · z Störgröße'],
+['01','Was ist die <b>Regeldifferenz</b>?','e = w − x: Unterschied zwischen Sollwert und Istwert.'],
+['01','Nennen Sie die Blöcke einer <b>Steuerung</b> in der richtigen Reihenfolge.','Einsteller für Führungsgröße w → Steuereinrichtung → (Stellgröße y) → Steuerstrecke mit Stellglied → Aufgabengröße x<sub>A</sub>. Störgröße z wirkt auf die Strecke.'],
+['01','Nennen Sie die Blöcke einer <b>Regelung</b> in der richtigen Reihenfolge.','Einsteller für w → Regler → (y) → Regelstrecke mit Stellglied → Regelgröße x. Rückführung über den <b>Wandler</b> zum Regler.'],
+['01','Welche Aufgabe hat der <b>Wandler</b> im Regelkreis?','Er misst die Regelgröße und wandelt sie in ein vergleichbares Signal um, z. B. Drehzahl in Spannung.'],
+['01','Heizung: Was ist <b>Steuern</b>, was ist <b>Regeln</b>?','Steuern: Ventil von Hand fest einstellen.<br>Regeln: Thermostat mit Sollwert (z. B. 23 °C), Soll-Ist-Vergleich, heizt selbstständig nach.'],
+['01','Ist ein <b>Tempomat</b> eine Steuerung oder eine Regelung? Begründen Sie.','<b>Regelung</b>: Die Ist-Geschwindigkeit wird fortlaufend mit dem Sollwert verglichen. Steigung oder Gefälle (Störgrößen) werden ausgeglichen.'],
+['02','Was ist ein <b>Schütz</b>?','Ein <b>elektromagnetisch betätigter Schalter</b>: Ein kleiner Steuerstrom durch die Spule schaltet Kontakte für große Ströme.'],
+['02','Unterschied <b>Hauptschütz</b> und <b>Hilfsschütz</b> mit Kennbuchstaben?','Hauptschütz <b>Q</b>: schaltet große Lasten (Motoren, Heizungen).<br>Hilfsschütz <b>K</b>: verknüpft Informationen, steuert Leistungsschütze an.'],
+['02','Was ist der <b>Steuerstromkreis</b>, was der <b>Hauptstromkreis</b>?','Steuerstromkreis (meist 24 V): Taster, Spule, Meldeleuchten, kleiner Strom.<br>Hauptstromkreis: Hauptkontakte und Verbraucher, großer Strom. Beide können galvanisch getrennt sein.'],
+['02','Nennen Sie übliche <b>Spulenspannungen</b>.','24 V, 48 V, 110 V, 230 V (Wechsel- oder Gleichspannung)'],
+['02','Beschreiben Sie die <b>Funktionsweise</b> eines Schützes.','Spannung an A1/A2 → Spule magnetisiert den Eisenkern → Anker wird gegen die Rückstellfeder angezogen → bewegliche Schaltstücke: Schließer schließen, Öffner öffnen. Ohne Spannung drückt die Feder den Anker zurück.'],
+['02','Was bezeichnen <b>A1</b> und <b>A2</b>?','Die Spulenanschlüsse: A1 Spuleneingang, A2 Spulenausgang.'],
+['02','Was geben <b>Ordnungsziffer</b> und <b>Funktionsziffer</b> an?','Ordnungsziffer (1. Ziffer): Stelle des Kontakts.<br>Funktionsziffer (2. Ziffer): 1-2 Öffner, 3-4 Schließer.'],
+['02','Was ist der Kontakt <b>43 – 44</b>?','Ein <b>Schließer</b> an der <b>4. Stelle</b>.'],
+['02','Was ist der Kontakt <b>21 – 22</b>?','Ein <b>Öffner</b> an der <b>2. Stelle</b>.'],
+['02','Wie werden die <b>Hauptkontakte</b> eines Leistungsschützes bezeichnet?','1-2, 3-4, 5-6 (bzw. L1-T1, L2-T2, L3-T3)'],
+['02','Was bedeutet die Kennzahl <b>22 E</b>?','<b>2 Schließer</b> und <b>2 Öffner</b> (erste Ziffer Schließer, zweite Ziffer Öffner).'],
+['02','Was bedeuten <b>NO</b> und <b>NC</b>?','NO = normally open = <b>Schließer</b><br>NC = normally closed = <b>Öffner</b>'],
+['02','Welche Aufgabe hat der <b>Kurzschlussring</b>?','Bei Wechselstromspulen hält er den Anker im Nulldurchgang des Stroms fest und verhindert Flattern und Brummen.'],
+['02','Welche Aufgabe hat die <b>Rückstellfeder</b>?','Sie bringt den Anker in die Ruhelage zurück, wenn die Spule stromlos ist.'],
+['02','Nennen Sie die Bauteile eines Schützes.','Spule mit Spulenanschluss, Eisenkern, Anker, Rückstellfeder, bewegliche Schaltstücke, Öffner, Schließer, Kurzschlussring'],
+['02','Nennen Sie <b>mögliche Fehlerquellen</b> eines defekten Schützes.','Spule defekt, Steuerspannung fehlt, Kontakte verschweißt/verklebt oder abgebrannt, Isolation defekt, lose Klemmen, Anker blockiert'],
+['02','Was müssen Sie beim <b>Austausch</b> eines Schützes beachten?','Spannungsfrei arbeiten (5 Sicherheitsregeln) · richtiges Schütz (Spulenspannung, Stromart, Kontaktbestückung, Bemessungsstrom) · danach Isolations- und Funktionsprüfung'],
+['02','Nennen Sie die <b>5 Sicherheitsregeln</b>.','1. Freischalten 2. Gegen Wiedereinschalten sichern 3. Spannungsfreiheit feststellen 4. Erden und kurzschließen 5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken']
+];
+const LS='tfe1sur_skilift_karten_v1';
+let fachVon={};try{fachVon=JSON.parse(localStorage.getItem(LS))||{};}catch(e){fachVon={};}
+const speichere=()=>{try{localStorage.setItem(LS,JSON.stringify(fachVon));}catch(e){}};
+let kFilter='alle',kAkt=null,zuletzt=-1;
+const fach=i=>fachVon[i]||1;
+function kListe(){return KARTEN.map((k,i)=>i).filter(i=>kFilter==='alle'||KARTEN[i][0]===kFilter);}
+function setKFilter(f){kFilter=f;document.querySelectorAll('#kFilter button').forEach(b=>b.className='btn'+(b.dataset.f===f?'':' sek'));naechsteKarte();}
+document.querySelectorAll('#kFilter button').forEach(b=>b.onclick=()=>setKFilter(b.dataset.f));
+function zaehle(){const l=kListe();[1,2,3].forEach(f=>document.getElementById('n'+f).textContent=l.filter(i=>fach(i)===f).length);}
+function naechsteKarte(){
+  zaehle();const l=kListe();
+  let pool=l.filter(i=>fach(i)===1);
+  if(!pool.length)pool=l.filter(i=>fach(i)===2);
+  const info=document.getElementById('kInfo');
+  if(!pool.length){kAkt=null;document.getElementById('kVorn').innerHTML='<p style="font-size:1.2rem">🎉 Alle Karten sind in Fach 3!</p><p>Machen Sie jetzt das Quiz oder setzen Sie den Kasten zurück und wiederholen Sie.</p>';document.getElementById('kVornKl').textContent='';info.textContent='';document.getElementById('flip').classList.remove('um');knoepfe(false);return;}
+  if(pool.length>1)pool=pool.filter(i=>i!==zuletzt);
+  kAkt=pool[Math.floor(Math.random()*pool.length)];zuletzt=kAkt;
+  info.textContent=`Es wird aus Fach ${fach(kAkt)} gezogen.`;
+  document.getElementById('flip').classList.remove('um');
+  setTimeout(()=>{document.getElementById('kVorn').innerHTML='<p style="font-size:1.1rem">'+KARTEN[kAkt][1]+'</p>';document.getElementById('kRueck').innerHTML='<p>'+KARTEN[kAkt][2]+'</p>';document.getElementById('kVornKl').textContent='Thema '+KARTEN[kAkt][0]+' · Fach '+fach(kAkt);},150);
+  knoepfe(false);
+}
+function knoepfe(an){document.getElementById('kJa').disabled=!an;document.getElementById('kNein').disabled=!an;}
+document.getElementById('flip').onclick=()=>{if(kAkt===null)return;document.getElementById('flip').classList.toggle('um');knoepfe(true);};
+document.getElementById('kJa').onclick=()=>{fachVon[kAkt]=Math.min(3,fach(kAkt)+1);speichere();naechsteKarte();};
+document.getElementById('kNein').onclick=()=>{fachVon[kAkt]=1;speichere();naechsteKarte();};
+document.getElementById('kReset').onclick=()=>{if(confirm('Alle Karten zurück in Fach 1?')){fachVon={};speichere();naechsteKarte();}};
+naechsteKarte();
+
+/* ---------- Quiz ---------- */
+const QUIZ=[
+['01','Welche Funktionsziffern hat ein Schließer?',['1 – 2','3 – 4','A1 – A2','5 – 6'],1,'Schließer: 3 – 4, Öffner: 1 – 2. A1/A2 sind Spulenanschlüsse.'],
+['01','Ein Öffner wird betätigt. Was passiert?',['Der Stromkreis wird geschlossen.','Der Stromkreis wird geöffnet, der Verbraucher schaltet aus.','Nichts, ein Öffner reagiert nur auf Spannung.','Der Kontakt rastet ein.'],1,'Der Öffner ist in Ruhe geschlossen und öffnet bei Betätigung.'],
+['01','Welcher Kennbuchstabe steht im Steuerstromlaufplan für eine Meldeleuchte?',['M','L','P','H'],2,'Meldeleuchte = P, Taster = S, Sicherung = F.'],
+['01','Welcher Kennbuchstabe gehört zur Sicherung im Steuerstromkreis?',['S','F','Q','K'],1,'Schutzorgane wie Sicherungen erhalten den Kennbuchstaben F.'],
+['01','Welche Aussage zum Not-Halt-Taster ist richtig?',['Er ist tastend und als Schließer ausgeführt.','Er ist rastend und wirkt über einen Öffner.','Er darf nur mit Schlüssel betätigt werden.','Er wird parallel zum Ein-Taster geschaltet.'],1,'Not-Halt: Pilzdrucktaster, rastend, Öffner in Reihe. Auch ein Drahtbruch schaltet ab.'],
+['01','Wie werden Kontakte im Stromlaufplan gezeichnet?',['im betätigten Zustand','im unbetätigten Zustand','so, wie die Anlage gerade läuft','beliebig, Hauptsache beschriftet'],1,'Stromlaufpläne zeigen alle Schaltglieder im unbetätigten, spannungslosen Zustand.'],
+['01','S1 (Schließer) und P1 liegen in Reihe zwischen +24 V und 0 V. Was gilt?',['P1 leuchtet dauernd.','P1 leuchtet nur, solange S1 gedrückt ist.','P1 leuchtet nach einmaligem Drücken weiter.','P1 erlischt, wenn S1 gedrückt wird.'],1,'Ein Taster schaltet nur, solange er gedrückt ist. Für Dauerbetrieb braucht man eine Selbsthaltung (Thema 03).'],
+['01','Welche Betätigung springt nach dem Loslassen von selbst zurück?',['rastend','tastend','Schlüsselbetätigung mit Raste','Pilzdrucktaster'],1,'Tastend = springt zurück, rastend = bleibt stehen.'],
+['01','Welche Wirkungskette hat eine Regelung?',['offene','geschlossene','gar keine','eine verzweigte ohne Rückführung'],1,'Regelung: geschlossener Wirkungsweg, die Regelgröße wird zurückgeführt.'],
+['01','Was unterscheidet die Regelung von der Steuerung?',['Die Regelung ist immer elektrisch.','Bei der Regelung wird die Regelgröße fortlaufend gemessen und mit dem Sollwert verglichen.','Die Steuerung gleicht Störgrößen aus.','Die Regelung hat keine Stellgröße.'],1,'Nur die Regelung misst und vergleicht, deshalb gleicht nur sie Störgrößen aus.'],
+['01','Welches Formelzeichen hat die Führungsgröße?',['x','y','z','w'],3,'w = Führungsgröße (Sollwert), x = Regelgröße, y = Stellgröße, z = Störgröße.'],
+['01','Was ist ein Tempomat?',['eine Steuerung','eine Regelung','ein Stellglied','eine Störgröße'],1,'Der Tempomat vergleicht die Ist- mit der Sollgeschwindigkeit und gleicht Abweichungen aus.'],
+['01','Welche Aufgabe hat der Wandler im Blockschaltbild der Regelung?',['Er stellt den Sollwert ein.','Er erfasst die Regelgröße und wandelt sie in ein vergleichbares Signal um.','Er verstärkt die Störgröße.','Er ersetzt das Stellglied.'],1,'Der Wandler (Messeinrichtung) bildet die Rückführung, z. B. Drehzahl → Spannung.'],
+['01','Wo greift die Störgröße z im Blockschaltbild an?',['am Einsteller','am Regler','an der Strecke','am Wandler'],2,'Störgrößen wirken auf die Steuer- bzw. Regelstrecke, z. B. Steigung auf das Fahrzeug.'],
+['02','Was ist ein Schütz?',['ein Überstromschutzorgan','ein elektromagnetisch betätigter Schalter','ein Motorschutzschalter mit Bimetall','ein Messgerät für Strom'],1,'Ein Schütz schaltet über eine Spule und einen Anker elektromagnetisch.'],
+['02','Welcher Kennbuchstabe gehört zum Hauptschütz?',['K','Q','S','F'],1,'Hauptschütz (Leistungsschütz) = Q, Hilfsschütz = K.'],
+['02','Wofür wird ein Hilfsschütz hauptsächlich eingesetzt?',['zum Schalten großer Motoren','zum Verknüpfen von Informationen in Steuerungen','als Sicherung','als Messwandler'],1,'Hilfsschütze verknüpfen Signale und steuern Leistungsschütze an.'],
+['02','Welche Anschlüsse hat die Spule eines Schützes?',['L1 und T1','13 und 14','A1 und A2','1 und 2'],2,'A1 = Spuleneingang, A2 = Spulenausgang.'],
+['02','Was beschreibt die erste Ziffer bei 43 – 44?',['die Funktion','die Ordnungsziffer, also die Stelle des Kontakts','die Spulenspannung','die Anzahl der Schließer'],1,'Die erste Ziffer ist die Ordnungsziffer (4. Stelle), die zweite die Funktionsziffer (3-4 = Schließer).'],
+['02','Welcher Kontakt ist ein Öffner?',['13 – 14','23 – 24','31 – 32','43 – 44'],2,'Funktionsziffern 1-2 = Öffner. 31-32 ist der Öffner an Stelle 3.'],
+['02','Ein Hilfsschütz trägt die Kennzahl 31 E. Was bedeutet das?',['3 Öffner, 1 Schließer','3 Schließer, 1 Öffner','31 Kontakte','Spulenspannung 31 V'],1,'Erste Ziffer = Anzahl der Schließer, zweite Ziffer = Anzahl der Öffner.'],
+['02','Was bedeutet NC auf dem Schütz?',['normally closed = Öffner','normally closed = Schließer','not connected','neutral conductor'],0,'NC = normally closed, in Ruhe geschlossen = Öffner. NO = Schließer.'],
+['02','Was passiert, wenn an A1/A2 Spannung anliegt?',['Die Rückstellfeder zieht den Anker an.','Der Eisenkern wird magnetisiert und zieht den Anker an: Schließer schließen, Öffner öffnen.','Alle Kontakte öffnen.','Nur die Hauptkontakte öffnen.'],1,'Spule → Magnetfeld im Eisenkern → Anker angezogen → Schaltstücke bewegen sich.'],
+['02','Welche Aufgabe hat der Kurzschlussring?',['Schutz bei Kurzschluss im Hauptstromkreis','verhindert bei Wechselstrom Flattern und Brummen des Ankers','begrenzt den Einschaltstrom des Motors','verbindet A1 und A2'],1,'Im Nulldurchgang des Wechselstroms hält das phasenverschobene Feld des Kurzschlussrings den Anker fest.'],
+['02','Wie werden die Hauptkontakte eines Leistungsschützes bezeichnet?',['11-12, 21-22, 31-32','1-2, 3-4, 5-6 bzw. L1-T1, L2-T2, L3-T3','A1-A2','13-14 und 21-22'],1,'Hauptkontakte haben nur eine Ziffer bzw. L/T-Bezeichnungen.'],
+['02','Das Schütz zieht beim Laufband nicht mehr an. Was ist eine mögliche Ursache?',['Kontakte verschweißt','Spule unterbrochen oder Steuerspannung fehlt','Motor zu klein','Öffner ist geschlossen'],1,'Zieht das Schütz nicht an, liegt der Fehler im Steuerkreis oder an der Spule. Verschweißte Kontakte führen dazu, dass es nicht abschaltet.'],
+['02','Was müssen Sie beim Austausch eines Schützes zuerst tun?',['das neue Schütz einbauen','die Anlage nach den 5 Sicherheitsregeln freischalten','eine Isolationsmessung unter Spannung','den Not-Halt überbrücken'],1,'Vor jeder Arbeit: freischalten, gegen Wiedereinschalten sichern, Spannungsfreiheit feststellen usw.'],
+['02','Welche Angabe muss beim Ersatzschütz unbedingt übereinstimmen?',['die Farbe des Gehäuses','Spulenspannung und Stromart','der Hersteller','das Baujahr'],1,'Falsche Spulenspannung oder Stromart: Das Schütz zieht nicht an oder die Spule brennt durch. Außerdem müssen Kontaktbestückung und Bemessungsstrom passen.']
+];
+let qListe=[],qPos=0,qPunkte=0,qFilter='alle';
+const mischen=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function startQuiz(f){qFilter=f||qFilter;document.querySelectorAll('#qFilter button').forEach(b=>b.className='btn'+(b.dataset.f===qFilter?'':' sek'));
+  qListe=mischen(QUIZ.filter(q=>qFilter==='alle'||q[0]===qFilter).slice());if(qFilter==='alle')qListe=qListe.slice(0,20);qPos=0;qPunkte=0;zeigeFrage();}
+document.querySelectorAll('#qFilter button').forEach(b=>b.onclick=()=>startQuiz(b.dataset.f));
+function zeigeFrage(){
+  const box=document.getElementById('qBox');
+  document.getElementById('qBalken').style.width=(qPos/qListe.length*100)+'%';
+  if(qPos>=qListe.length){const p=Math.round(qPunkte/qListe.length*100);
+    document.getElementById('qStand').textContent='';
+    box.innerHTML=`<p class="ergebnis">${qPunkte} von ${qListe.length} richtig (${p} %)</p>`+(p>=80?'<div class="merke"><b>Bestanden!</b> Sie sind gut vorbereitet. Wiederholen Sie die Lernkarten aus Fach 1 und 2 noch einmal.</div>':'<div class="hinweis"><b>Noch nicht bestanden (ab 80 %).</b> Lesen Sie die Zusammenfassung erneut, arbeiten Sie mit den Lernkarten und starten Sie das Quiz noch einmal.</div>')+'<button class="btn" id="qNeu">Quiz neu starten</button>';
+    document.getElementById('qNeu').onclick=()=>startQuiz();return;}
+  const q=qListe[qPos];document.getElementById('qStand').textContent=`Frage ${qPos+1} von ${qListe.length} · Thema ${q[0]} · richtig bisher: ${qPunkte}`;
+  const opts=mischen(q[2].map((t,i)=>[t,i]));
+  box.innerHTML=`<div class="frage">${q[1]}</div>`+opts.map(([t,i])=>`<button class="opt" data-i="${i}">${t}</button>`).join('')+`<div class="erkl" id="qErkl"></div><button class="btn" id="qWeiter" style="display:none;margin-top:10px">Weiter</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.i===q[3];if(ok)qPunkte++;
+    box.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.i===q[3])o.classList.add('richtig');});
+    if(!ok)b.classList.add('falsch');
+    const e=document.getElementById('qErkl');e.style.display='block';e.innerHTML=(ok?'<b>Richtig.</b> ':'<b>Leider falsch.</b> ')+q[4];
+    const w=document.getElementById('qWeiter');w.style.display='inline-block';w.onclick=()=>{qPos++;zeigeFrage();};
+  });
+}
+startQuiz('alle');
+</script>
+</body>
+</html>
