@@ -243,7 +243,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
   <div class="karte">
     <h3>3 Aufbau und Funktionsweise</h3>
     <div class="zwei">
-      <div class="fig" id="svgAufbau"><small>vereinfachter Aufbau (eigene Zeichnung)</small></div>
+      <div class="fig" id="svgAufbau"><small>Simulation: Schalten Sie die Spannung ein und beobachten Sie Anker, Öffner und Schließer.</small></div>
       <div>
         <ol>
           <li>Spannung an <b>A1/A2</b> → Strom durch die <b>Spule</b>.</li>
@@ -441,22 +441,67 @@ const rot='#c0392b';
 (function(){let g=mk+pf(50,170,50,15)+pf(50,170,330,170)+T(56,18,'v in km/h','start',11)+T(330,188,'t','end',12)+`<line x1="50" y1="80" x2="300" y2="80" stroke="#1b2630" stroke-width="2"/><line x1="50" y1="60" x2="300" y2="60" stroke="#5f6b76" stroke-dasharray="5 4"/><line x1="50" y1="100" x2="300" y2="100" stroke="#5f6b76" stroke-dasharray="5 4"/>`+T(45,84,'100','end',11)+T(45,64,'105','end',10)+T(45,104,'95','end',10)
  +`<path d="M50 140 C80 40 100 60 120 92 S160 66 180 84 S230 76 250 82 S290 79 300 80" stroke="${rot}" stroke-width="2" fill="none"/>`+T(305,84,'Sollwert w','start',11)+T(305,60,'Toleranz','start',11,'#5f6b76')+T(150,125,'Istwert x','start',11,rot);
  ein('svgToleranz',svg(380,195,g));})();
-// Aufbau Schütz
-(function(){const st='stroke="#1b2630" stroke-width="2"';const X=120;
- let g=`<rect x="${X}" y="165" width="150" height="85" fill="#e3e7eb" ${st}/><rect x="${X+38}" y="165" width="74" height="50" fill="#fff" ${st}/>`
- +`<rect x="${X+8}" y="170" width="24" height="68" fill="#d9a066" ${st}/><rect x="${X+118}" y="170" width="24" height="68" fill="#d9a066" ${st}/>`
- +`<path d="M${X+75} 165 l-7 4 l14 4 l-14 4 l14 4 l-7 4" stroke="#1b2630" fill="none" stroke-width="1.5"/>`
+// Aufbau Schütz mit Simulation
+(function(){const st='stroke="#1b2630" stroke-width="2"';const X=150;
+ let g=`<defs><marker id="fp" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#c0392b"/></marker></defs>`
+ // Festteile: Eisenkern, Spule, feste Kontakte
+ +`<rect x="${X}" y="165" width="150" height="85" fill="#e3e7eb" ${st}/><rect x="${X+38}" y="165" width="74" height="50" fill="#fff" ${st}/>`
+ +`<rect id="spL" x="${X+8}" y="170" width="24" height="68" fill="#d9a066" ${st}/><rect id="spR" x="${X+118}" y="170" width="24" height="68" fill="#d9a066" ${st}/>`
+ +`<path d="M${X+146} 246 l14 -16" stroke="#8a4b00" stroke-width="5"/><path d="M${X+4} 246 l-14 -16" stroke="#8a4b00" stroke-width="5"/>`
+ +`<path d="M${X+20} 250 v14 h-40 M${X+130} 250 v14 h40" ${st} fill="none"/>`
+ +`<path d="M${X-25} 48 h65 M${X+110} 48 h65" stroke="#1b2630" stroke-width="3" fill="none"/>`
+ +`<path d="M${X-25} 106 h65 M${X+110} 106 h65" stroke="#1b2630" stroke-width="3" fill="none"/>`
+ // Bewegliche Teile
+ +`<g id="beweg" style="transition:transform .35s ease-in">`
  +`<rect x="${X}" y="122" width="150" height="26" fill="#c8ced4" ${st}/>`
  +`<rect x="${X+67}" y="30" width="16" height="92" fill="#b5c99a" ${st}/>`
- // Öffner: Brücke oben, feste Kontakte liegen auf (geschlossen)
- +`<line x1="${X+25}" y1="52" x2="${X+125}" y2="52" stroke="#1b2630" stroke-width="5"/><path d="M${X-25} 48 h65 M${X+110} 48 h65" stroke="#1b2630" stroke-width="3" fill="none"/>`
- // Schließer: Brücke unten, feste Kontakte darunter mit Abstand (offen)
- +`<line x1="${X+25}" y1="92" x2="${X+125}" y2="92" stroke="#1b2630" stroke-width="5"/><path d="M${X-25} 106 h65 M${X+110} 106 h65" stroke="#1b2630" stroke-width="3" fill="none"/>`
- +`<path d="M${X+146} 246 l14 -16" stroke="#8a4b00" stroke-width="5"/><path d="M${X+4} 246 l-14 -16" stroke="#8a4b00" stroke-width="5"/>`
- +`<path d="M${X+20} 250 v14 h-40 M${X+130} 250 v14 h40" ${st} fill="none"/>`+T(X-24,268,'A1','end',11)+T(X+174,268,'A2','start',11)
- +T(X-30,50,'Öffner','end',12)+T(X-30,64,'(in Ruhe zu)','end',10,'#5f6b76')+T(X-30,104,'Schließer','end',12)+T(X-30,118,'(in Ruhe offen)','end',10,'#5f6b76')
- +T(X+90,22,'bewegliche Schaltstücke','start',11)+T(X+158,139,'Anker','start',11)+T(X+150,190,'Spule','start',11)+T(X+75,160,'Rückstellfeder','middle',10)+T(X+75,243,'Eisenkern','middle',11)+T(X+165,222,'Kurzschlussring','start',11);
- ein('svgAufbau',svg(420,280,g));})();
+ +`<line id="brO" x1="${X+25}" y1="52" x2="${X+125}" y2="52" stroke="#1b2630" stroke-width="5"/>`
+ +`<line id="brS" x1="${X+25}" y1="92" x2="${X+125}" y2="92" stroke="#1b2630" stroke-width="5"/>`
+ +`</g>`
+ +`<g id="feder"><path d="M${X+75} 148 l-7 4 l14 4 l-14 4 l14 4 l-7 4 v1" stroke="#1b2630" fill="none" stroke-width="1.5"/></g>`
+ // Magnetfeld (über dem Anker gezeichnet)
+ +`<g id="feld" style="opacity:0;transition:opacity .3s">`
+ +`<path d="M${X+20} 238 V154 H${X+75}" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#fp)"/>`
+ +`<path d="M${X+75} 154 H${X+130} V238 H${X+20}" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" fill="none"/>`
+ +`<text x="${X+75}" y="196" font-size="11" text-anchor="middle" fill="#c0392b" font-family="Arial">Magnetfeld Φ</text></g>`
+ // Beschriftung
+ +T(X-24,268,'A1','end',11)+T(X+174,268,'A2','start',11)
+ +`<text id="usTxt" x="${X+75}" y="290" font-size="12" text-anchor="middle" font-family="Arial" fill="#5f6b76">Spule stromlos</text>`
+ +T(X-30,44,'Öffner','end',12)+`<text id="oTxt" x="${X-30}" y="60" font-size="10" text-anchor="end" fill="#2e7d32" font-family="Arial">geschlossen</text>`
+ +T(X-30,102,'Schließer','end',12)+`<text id="sTxt" x="${X-30}" y="118" font-size="10" text-anchor="end" fill="#c0392b" font-family="Arial">offen</text>`
+ +T(X+90,22,'bewegliche Schaltstücke','start',11)+T(X+158,139,'Anker','start',11)+T(X+150,190,'Spule','start',11)+T(X+240,160,'Rückstellfeder','start',10)+`<line x1="${X+238}" y1="157" x2="${X+85}" y2="158" stroke="#5f6b76" stroke-width=".8"/>`+T(X+75,229,'Eisenkern','middle',11)+T(X+165,222,'Kurzschlussring','start',11)
+ // Meldeleuchten
+ +`<circle id="lO" cx="${X+215}" cy="48" r="9" fill="#ffd54f" stroke="#1b2630" stroke-width="1.5"/><text x="${X+230}" y="52" font-size="10" font-family="Arial">P1 am Öffner</text>`
+ +`<circle id="lS" cx="${X+215}" cy="106" r="9" fill="#fff" stroke="#1b2630" stroke-width="1.5"/><text x="${X+230}" y="110" font-size="10" font-family="Arial">P2 am Schließer</text>`;
+ ein('svgAufbau',svg(470,300,g));
+ const fig=document.getElementById('svgAufbau');
+ const box=document.createElement('div');
+ box.innerHTML='<button class="btn" id="simBtn">Spannung an A1/A2 einschalten</button><label style="font-size:.85rem;margin-left:8px"><input type="checkbox" id="simLangsam"> Zeitlupe</label>';
+ fig.appendChild(box);
+ let an=false;
+ const $=id=>document.getElementById(id);
+ function setze(){
+   const lang=$('simLangsam').checked;
+   $('beweg').style.transition='transform '+(lang?'2.5s':'.35s')+' ease-in';
+   $('feld').style.transition='opacity '+(lang?'1s':'.2s');
+   $('feld').style.opacity=an?1:0;
+   const verz=an?(lang?400:60):0;
+   setTimeout(()=>{$('beweg').style.transform=an?'translateY(13px)':'translateY(0)';
+     $('feder').style.transition='transform '+(lang?'2.5s':'.35s');
+     $('feder').setAttribute('transform',an?`translate(0 ${148+13}) scale(1 .3) translate(0 ${-148})`:'');},verz);
+   const dauer=(lang?2500:350)+verz;
+   setTimeout(()=>{
+     $('oTxt').textContent=an?'offen':'geschlossen';$('oTxt').setAttribute('fill',an?'#c0392b':'#2e7d32');
+     $('sTxt').textContent=an?'geschlossen':'offen';$('sTxt').setAttribute('fill',an?'#2e7d32':'#c0392b');
+     $('lO').setAttribute('fill',an?'#fff':'#ffd54f');$('lS').setAttribute('fill',an?'#ffd54f':'#fff');
+   },an?dauer*0.45:dauer*0.45);
+   ['spL','spR'].forEach(i=>$(i).setAttribute('fill',an?'#e8833a':'#d9a066'));
+   $('usTxt').textContent=an?'Spule an 24 V: Strom fließt':'Spule stromlos';
+   $('usTxt').setAttribute('fill',an?'#c0392b':'#5f6b76');
+   $('simBtn').textContent=an?'Spannung an A1/A2 ausschalten':'Spannung an A1/A2 einschalten';
+ }
+ $('simBtn').onclick=()=>{an=!an;setze();};
+})();
 // Schütz-Schaltzeichen
 function schuetz(bz,haupt,hilf){
  let g='',x=60;g+=spule(x,20,bz);let xe=x+14;
