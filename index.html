@@ -69,6 +69,13 @@ svg{max-width:100%;height:auto}
 .balken{height:10px;background:var(--rand);border-radius:6px;overflow:hidden;margin:8px 0}
 .balken div{height:100%;background:var(--blau);transition:width .3s}
 .ergebnis{font-size:1.2rem;font-weight:700}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:28px;padding:0 6px;border:2px solid var(--blau);border-radius:6px;background:#fff;font-weight:700;font-size:14px;cursor:grab;user-select:none;touch-action:none;color:#1b2630}
+.chip.zieh{position:fixed;z-index:50;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.slot{position:absolute;width:40px;height:28px;border:2px dashed #8aa2b8;border-radius:6px;background:rgba(234,241,248,.85);display:flex;align-items:center;justify-content:center}
+.slot.ueber{border-color:var(--gelb);background:#fff8e1}
+.slot .chip{border-width:0;background:none;height:24px;min-width:0;cursor:pointer}
+.slot.ok{border:2px solid var(--gruen);background:#e8f5e9}
+.slot.nok{border:2px solid var(--rot);background:#fdecea}
 footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 .schritte{counter-reset:s;list-style:none;padding:0}
 .schritte li{counter-increment:s;margin:8px 0;padding-left:42px;position:relative}
@@ -283,8 +290,27 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
       </div>
     </div>
     <div class="merke"><b>Kennzahl 22 E:</b> erste Ziffer = Anzahl der Schließer (2), zweite Ziffer = Anzahl der Öffner (2). Bei <b>31 E</b> wären es 3 Schließer und 1 Öffner.</div>
+    <p style="text-align:center;font-size:.9rem"><b style="color:#1f4e79">A1/A2 Spule</b> · <b style="color:#8a4b00">Hauptkontakte</b> · <b style="color:#2e7d32">Schließer (3-4)</b> · <b style="color:#c0392b">Öffner (1-2)</b></p>
     <div class="fig" id="svgSchuetzQ"><small>Schaltzeichen Leistungsschütz Q1 mit Hauptkontakten und zwei Hilfskontakten</small></div>
     <div class="fig" id="svgSchuetzK"><small>Schaltzeichen des Hilfsschützes 22 E aus dem Foto</small></div>
+  </div>
+  <div class="karte" id="dd">
+    <h3>Übung: Kontaktbezeichnungen zuordnen</h3>
+    <p>Ziehen Sie die Bezeichnungen an die richtigen Anschlüsse. Achtung: Es liegen auch Bezeichnungen dabei, die nicht passen. Eine falsch abgelegte Bezeichnung tippen Sie an, dann geht sie zurück.</p>
+    <div class="filter" id="ddArt">
+      <button class="btn" data-a="Q">Leistungsschütz</button>
+      <button class="btn sek" data-a="K">Hilfsschütz</button>
+      <button class="btn sek" data-a="Z">Zufall</button>
+    </div>
+    <p id="ddInfo" style="font-weight:600;margin:10px 0 4px"></p>
+    <div style="overflow-x:auto"><div id="ddBuehne" style="position:relative;margin:0 auto"></div></div>
+    <div id="ddPool" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:44px;padding:10px;border:2px dashed var(--rand);border-radius:10px;margin:10px 0;background:#fafcfe"></div>
+    <div style="text-align:center">
+      <button class="btn" id="ddPruefen">Prüfen</button>
+      <button class="btn sek" id="ddLoesung">Lösung zeigen</button>
+      <button class="btn sek" id="ddNeu">Neue Aufgabe</button>
+    </div>
+    <p id="ddErg" style="text-align:center;font-weight:600"></p>
   </div>
 
   <div class="karte">
@@ -362,6 +388,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 <footer>Technikerschule Bayreuth · Fachschule für Fahrzeugtechnik und Elektromobilität · TFE 1 · Steuerungs- und Regelungstechnik · Schaltzeichen nach DIN EN 60617</footer>
 
 <script>
+const mischen=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* ---------- Navigation ---------- */
 const sek=[...document.querySelectorAll('main>section')];
 function zeige(id,filter){
@@ -377,12 +404,12 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>zeige(b.dataset.
 const S='stroke="#1b2630" stroke-width="2" fill="none"';
 const T=(x,y,t,a='start',s=12,c='#1b2630')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${c}" font-family="Arial">${t}</text>`;
 // Kontakt von y bis y+50, x = Strompfad
-function kontakt(x,y,art,n1,n2,akt,bz){
+function kontakt(x,y,art,n1,n2,akt,bz,farbe='#1b2630'){
   let g=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+17}" ${S}/><line x1="${x}" y1="${y+33}" x2="${x}" y2="${y+50}" ${S}/>`;
   let mx,my;
   if(art==='NO'){g+=`<line x1="${x}" y1="${y+33}" x2="${x-11}" y2="${y+15}" ${S}/>`;mx=x-6;my=y+24;}
   else{g+=`<line x1="${x}" y1="${y+17}" x2="${x+9}" y2="${y+17}" ${S}/><line x1="${x}" y1="${y+33}" x2="${x+12}" y2="${y+13}" ${S}/>`;mx=x+5;my=y+24;}
-  g+=T(x+(art==='NO'?6:16),y+12,n1,'start',11)+T(x+(art==='NO'?6:16),y+48,n2,'start',11);
+  g+=T(x+(art==='NO'?6:16),y+12,n1,'start',11,farbe)+T(x+(art==='NO'?6:16),y+48,n2,'start',11,farbe);
   if(akt){const ax=x-34;
     g+=`<line x1="${ax+6}" y1="${my}" x2="${mx}" y2="${my}" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="4 3"/>`;
     g+=betaet(akt,ax,my);
@@ -407,7 +434,7 @@ function endtaster(x,y,n1,n2){ // Positionsschalter-Öffner mit Dreieck
 }
 const sich=(x,y,bz)=>`<rect x="${x-6}" y="${y+6}" width="12" height="26" ${S}/><line x1="${x}" y1="${y}" x2="${x}" y2="${y+38}" ${S}/>${T(x-14,y+24,bz,'end')}`;
 const lampe=(x,y,bz)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+10}" ${S}/><circle cx="${x}" cy="${y+21}" r="11" ${S}/><path d="M${x-7.8} ${y+13.2} L${x+7.8} ${y+28.8} M${x+7.8} ${y+13.2} L${x-7.8} ${y+28.8}" ${S}/><line x1="${x}" y1="${y+32}" x2="${x}" y2="${y+42}" ${S}/>${T(x-16,y+25,bz,'end')}`;
-const spule=(x,y,bz)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+12}" ${S}/><rect x="${x-14}" y="${y+12}" width="28" height="18" ${S}/><line x1="${x}" y1="${y+30}" x2="${x}" y2="${y+42}" ${S}/>${T(x+7,y+9,'A1','start',10)}${T(x+7,y+41,'A2','start',10)}${T(x-20,y+25,bz,'end')}`;
+const spule=(x,y,bz,fa='#1b2630')=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+12}" ${S}/><rect x="${x-14}" y="${y+12}" width="28" height="18" ${S}/><line x1="${x}" y1="${y+30}" x2="${x}" y2="${y+42}" ${S}/>${T(x+7,y+9,'A1','start',10,fa)}${T(x+7,y+41,'A2','start',10,fa)}${T(x-20,y+25,bz,'end')}`;
 const svg=(w,h,inh)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" xmlns="http://www.w3.org/2000/svg">${inh}</svg>`;
 const ein=(id,html)=>{const e=document.getElementById(id);e.innerHTML=html+e.innerHTML;};
 
@@ -503,18 +530,99 @@ const rot='#c0392b';
  $('simBtn').onclick=()=>{an=!an;setze();};
 })();
 // Schütz-Schaltzeichen
+const FARBE={NO:'#2e7d32',NC:'#c0392b',H:'#8a4b00',A:'#1f4e79'};
 function schuetz(bz,haupt,hilf){
- let g='',x=60;g+=spule(x,20,bz);let xe=x+14;
+ let g='',x=60;g+=spule(x,20,bz,FARBE.A);let xe=x+14;
  const kx=[];let cx=120;
- haupt.forEach(([a,b])=>{g+=kontakt(cx,16,'NO',a,b,null,'');kx.push(cx);cx+=48;});
+ haupt.forEach(([a,b])=>{g+=kontakt(cx,16,'NO',a,b,null,'',FARBE.H);kx.push(cx);cx+=48;});
  if(haupt.length)cx+=20;
- hilf.forEach(([art,a,b])=>{g+=kontakt(cx,16,art,a,b,null,'');kx.push(cx);cx+=52;});
+ hilf.forEach(([art,a,b])=>{g+=kontakt(cx,16,art,a,b,null,'',FARBE[art]);kx.push(cx);cx+=52;});
  const last=kx[kx.length-1];
  g+=`<line x1="${xe}" y1="41" x2="${last+4}" y2="41" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="6 4"/>`;
  return svg(last+50,80,g);
 }
 ein('svgSchuetzQ',schuetz('-Q1',[['1','2'],['3','4'],['5','6']],[['NO','13','14'],['NC','21','22']]));
 ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31','32'],['NO','43','44']]));
+
+
+/* ---------- Drag-and-Drop-Übung Kontaktbezeichnungen ---------- */
+(function(){
+ const zuf=a=>a[Math.floor(Math.random()*a.length)];
+ let art='Q',aufgabe=null;
+ function erzeuge(){
+   const typ=art==='Z'?zuf(['Q','K']):art;
+   const haupt=[],hilf=[];
+   if(typ==='Q'){haupt.push(['1','2'],['3','4'],['5','6']);
+     const n=zuf([1,2,2]);for(let i=1;i<=n;i++){const a=zuf(['NO','NC']);hilf.push([a,i+(a==='NO'?'3':'1'),i+(a==='NO'?'4':'2')]);}}
+   else{const n=zuf([3,4,4]);let arten;do{arten=Array.from({length:n},()=>zuf(['NO','NC']));}while(!arten.includes('NO')||!arten.includes('NC'));arten.forEach((a,k)=>{const i=k+1;hilf.push([a,i+(a==='NO'?'3':'1'),i+(a==='NO'?'4':'2')]);});}
+   const ns=hilf.filter(h=>h[0]==='NO').length,no=hilf.length-ns;
+   return {typ,haupt,hilf,ns,no,bz:typ==='Q'?'-Q1':'-K1'};
+ }
+ function zeichne(){
+   aufgabe=erzeuge();const A=aufgabe;
+   const slots=[];const x0=70,y=50;let g=`<line x1="${x0}" y1="40" x2="${x0}" y2="54" ${S}/><line x1="${x0}" y1="96" x2="${x0}" y2="110" ${S}/>`+spule(x0,54,A.bz).replace(/<text[^>]*>A[12]<\/text>/g,'');
+   slots.push([x0,16,'A1'],[x0,112,'A2']);
+   let cx=150;const kx=[];
+   A.haupt.forEach(([a,b])=>{g+=`<line x1="${cx}" y1="40" x2="${cx}" y2="${y}" ${S}/><line x1="${cx}" y1="${y+50}" x2="${cx}" y2="110" ${S}/>`+kontakt(cx,y,'NO','','',null,'');slots.push([cx,16,a],[cx,112,b]);kx.push(cx);cx+=64;});
+   if(A.haupt.length)cx+=24;
+   A.hilf.forEach(([ar,a,b])=>{g+=`<line x1="${cx}" y1="40" x2="${cx}" y2="${y}" ${S}/><line x1="${cx}" y1="${y+50}" x2="${cx}" y2="110" ${S}/>`+kontakt(cx,y,ar,'','',null,'');slots.push([cx,16,a],[cx,112,b]);kx.push(cx);cx+=64;});
+   g+=`<line x1="${x0+14}" y1="75" x2="${kx[kx.length-1]+4}" y2="75" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+   const W=cx+10,H=150;
+   const b=document.getElementById('ddBuehne');b.style.width=W+'px';b.style.height=H+'px';
+   b.innerHTML=svg(W,H,g);
+   slots.forEach(([sx,sy,soll],i)=>{const d=document.createElement('div');d.className='slot';d.dataset.soll=soll;d.style.left=(sx-20)+'px';d.style.top=(sy-4)+'px';b.appendChild(d);});
+   // Ablenker
+   const richtige=slots.map(s=>s[2]);const ablenk=new Set();
+   const kand=['A3','7','8','11','12','13','14','21','22','23','24','31','32','33','34','41','42','43','44','53','54','61','62'].filter(k=>!richtige.includes(k));
+   while(ablenk.size<3)ablenk.add(zuf(kand));
+   const pool=document.getElementById('ddPool');pool.innerHTML='';
+   mischen(richtige.concat([...ablenk])).forEach(z=>pool.appendChild(chip(z)));
+   document.getElementById('ddInfo').textContent=(A.typ==='Q'?'Leistungsschütz -Q1 mit 3 Hauptkontakten':'Hilfsschütz -K1')+` · Hilfskontakte: ${A.ns} Schließer, ${A.no} Öffner`+(A.typ==='K'?` (Kennzahl ${A.ns}${A.no})`:'');
+   document.getElementById('ddErg').textContent='';
+ }
+ function chip(z){const c=document.createElement('div');c.className='chip';c.textContent=z;c.addEventListener('pointerdown',start);return c;}
+ let zieh=null,quelle=null,ueber=null;
+ function start(e){
+   const c=e.currentTarget;
+   if(c.parentElement.classList.contains('slot')){ // antippen = zurück in den Pool (falls nicht gezogen)
+   }
+   e.preventDefault();quelle=c;const r=c.getBoundingClientRect();
+   zieh=c.cloneNode(true);zieh.classList.add('zieh');zieh.style.width=r.width+'px';document.body.appendChild(zieh);
+   zieh._dx=e.clientX-r.left;zieh._dy=e.clientY-r.top;zieh._sx=e.clientX;zieh._sy=e.clientY;
+   bewege(e);c.style.opacity=.3;
+   window.addEventListener('pointermove',bewege);window.addEventListener('pointerup',ende,{once:true});
+ }
+ function bewege(e){if(!zieh)return;zieh.style.left=(e.clientX-zieh._dx)+'px';zieh.style.top=(e.clientY-zieh._dy)+'px';
+   const el=document.elementFromPoint(e.clientX,e.clientY);const s=el&&el.closest('.slot');
+   if(ueber&&ueber!==s)ueber.classList.remove('ueber');ueber=s;if(s)s.classList.add('ueber');}
+ function ende(e){
+   window.removeEventListener('pointermove',bewege);
+   const kaum=Math.abs(e.clientX-zieh._sx)<4&&Math.abs(e.clientY-zieh._sy)<4;
+   zieh.remove();zieh=null;quelle.style.opacity=1;
+   if(ueber)ueber.classList.remove('ueber');
+   const pool=document.getElementById('ddPool');
+   if(kaum){ if(quelle.parentElement.classList.contains('slot')){const s=quelle.parentElement;s.classList.remove('ok','nok');pool.appendChild(quelle);} ueber=null;return;}
+   if(ueber){const alt=ueber.querySelector('.chip');const vonSlot=quelle.parentElement.classList.contains('slot')?quelle.parentElement:null;
+     if(alt&&alt!==quelle){ if(vonSlot)vonSlot.appendChild(alt);else pool.appendChild(alt);}
+     ueber.appendChild(quelle);ueber.classList.remove('ok','nok');if(vonSlot)vonSlot.classList.remove('ok','nok');}
+   else{const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest('#ddPool')){const s=quelle.parentElement;if(s.classList.contains('slot'))s.classList.remove('ok','nok');pool.appendChild(quelle);}}
+   ueber=null;
+ }
+ document.getElementById('ddPruefen').onclick=()=>{
+   const sl=[...document.querySelectorAll('#ddBuehne .slot')];let r=0;
+   sl.forEach(s=>{const c=s.querySelector('.chip');const ok=c&&c.textContent===s.dataset.soll;s.classList.toggle('ok',!!ok);s.classList.toggle('nok',!ok);if(ok)r++;});
+   document.getElementById('ddErg').textContent=r===sl.length?`Alles richtig: ${r} von ${sl.length}. Probieren Sie eine neue Aufgabe!`:`${r} von ${sl.length} richtig. Rote Felder korrigieren und erneut prüfen.`;
+ };
+ document.getElementById('ddLoesung').onclick=()=>{
+   const pool=document.getElementById('ddPool');
+   document.querySelectorAll('#ddBuehne .slot').forEach(s=>{const c=s.querySelector('.chip');if(c)pool.appendChild(c);});
+   document.querySelectorAll('#ddBuehne .slot').forEach(s=>{const c=[...pool.children].find(k=>k.textContent===s.dataset.soll);if(c)s.appendChild(c);s.classList.remove('nok');s.classList.add('ok');});
+   document.getElementById('ddErg').textContent='Lösung angezeigt. Starten Sie eine neue Aufgabe und versuchen Sie es selbst.';
+ };
+ document.getElementById('ddNeu').onclick=zeichne;
+ document.querySelectorAll('#ddArt button').forEach(b=>b.onclick=()=>{art=b.dataset.a;document.querySelectorAll('#ddArt button').forEach(x=>x.className='btn'+(x===b?'':' sek'));zeichne();});
+ zeichne();
+})();
 
 /* ---------- Lernkarten ---------- */
 const KARTEN=[
@@ -617,7 +725,6 @@ const QUIZ=[
 ['02','Welche Angabe muss beim Ersatzschütz unbedingt übereinstimmen?',['die Farbe des Gehäuses','Spulenspannung und Stromart','der Hersteller','das Baujahr'],1,'Falsche Spulenspannung oder Stromart: Das Schütz zieht nicht an oder die Spule brennt durch. Außerdem müssen Kontaktbestückung und Bemessungsstrom passen.']
 ];
 let qListe=[],qPos=0,qPunkte=0,qFilter='alle';
-const mischen=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function startQuiz(f){qFilter=f||qFilter;document.querySelectorAll('#qFilter button').forEach(b=>b.className='btn'+(b.dataset.f===qFilter?'':' sek'));
   qListe=mischen(QUIZ.filter(q=>qFilter==='alle'||q[0]===qFilter).slice());if(qFilter==='alle')qListe=qListe.slice(0,20);qPos=0;qPunkte=0;zeigeFrage();}
 document.querySelectorAll('#qFilter button').forEach(b=>b.onclick=()=>startQuiz(b.dataset.f));
