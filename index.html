@@ -252,6 +252,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
       <button class="btn" data-s="1">1 Gerader Leiter</button>
       <button class="btn sek" data-s="2">2 Spule</button>
       <button class="btn sek" data-s="3">3 Spule mit Eisenkern</button>
+      <button class="btn sek" data-s="4">4 Elektromagnet mit Anker und Feder</button>
     </div>
     <div class="fig" id="mfFig"></div>
     <div style="text-align:center">
@@ -589,7 +590,7 @@ ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31'
 
 /* ---------- Magnetfeld und Spule ---------- */
 (function(){
- let schritt=1,an=true,rueck=false;
+ let schritt=1,an=true,rueck=false,an4=false;
  const W=640,H=300,cx=320,cy=150;
  const pfeil=(x,y,rot)=>`<path d="M-7 -5 L5 0 L-7 5 z" fill="#c0392b" transform="translate(${x} ${y}) rotate(${rot})"/>`;
  const leiter=(x,y,r,raus)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3c08a" stroke="#8a4b00" stroke-width="2"/>`+(raus?`<circle cx="${x}" cy="${y}" r="${r*0.25}" fill="#1b2630"/>`:`<path d="M${x-r*.55} ${y-r*.55} L${x+r*.55} ${y+r*.55} M${x+r*.55} ${y-r*.55} L${x-r*.55} ${y+r*.55}" stroke="#1b2630" stroke-width="2.2"/>`);
@@ -601,6 +602,8 @@ ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31'
    g+=T(cx+130,60,'Leiter im Querschnitt','start',12)+`<line x1="${cx+128}" y1="64" x2="${cx+18}" y2="${cy-12}" stroke="#5f6b76" stroke-width=".8"/>`;
    if(an)g+=T(cx+125,cy+95,'Feldlinien: geschlossene','start',12,'#c0392b')+T(cx+125,cy+111,'Kreise um den Leiter','start',12,'#c0392b');
    g+=hand();
+  }else if(schritt===4){
+   g+=magnet();
   }else{
    const x1=220,x2=420,yo=95,yu=205,n=7,eisen=schritt===3;
    if(eisen)g+=`<rect x="${x1-15}" y="${yo+22}" width="${x2-x1+30}" height="${yu-yo-44}" fill="#c8ced4" stroke="#5f6b76" stroke-width="1.5"/>`+T(cx-60,cy+4,'Eisenkern','middle',12,'#1b2630');
@@ -622,14 +625,54 @@ ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31'
   }
   if(!an)g+=T(cx,H-12,'Kein Strom → kein Magnetfeld','middle',13,'#5f6b76');
   document.getElementById('mfFig').innerHTML=svg(W,H,g);
+  if(schritt===4)setze4(an4);
+  if(schritt===4){const ziel=an;setTimeout(()=>{setze4(ziel);an4=ziel;},40);}
   const txt={1:'<b>1 Stromdurchflossener Leiter:</b> Um jeden Leiter, durch den Strom fließt, entsteht ein Magnetfeld. Die Feldlinien sind geschlossene Kreise um den Leiter. Ihre Richtung bestimmen Sie mit der <b>Rechte-Hand-Regel</b>: Daumen in Stromrichtung, die gekrümmten Finger zeigen die Richtung der Feldlinien. Kehrt sich der Strom um, kehrt sich auch das Feld um. Ohne Strom gibt es kein Feld.',
    2:'<b>2 Spule:</b> Wickelt man den Leiter zu einer Spule, liegen viele Windungen nebeneinander. Ihre Felder addieren sich: Im Inneren entsteht ein starkes, gleichgerichtetes Feld, außen schließen sich die Feldlinien. Die Spule wirkt wie ein Stabmagnet mit <b>Nordpol</b> (Feldlinien treten aus) und <b>Südpol</b>. Je mehr Windungen und je größer der Strom, desto stärker das Feld.',
+   4:'<b>4 Elektromagnet mit Anker und Rückstellfeder – so arbeitet das Schütz:</b> Ohne Strom drückt die <b>Rückstellfeder</b> den Anker (ein kleines Eisenplättchen) nach oben, zwischen Anker und Eisenkern ist ein Luftspalt. Fließt Strom durch die Spule, entsteht im Eisenkern ein Magnetfeld. Die Feldlinien schließen sich über den Anker, die <b>Magnetkraft</b> ist größer als die Federkraft und zieht den Anker nach unten, die Feder wird zusammengedrückt. Schaltet man den Strom ab, verschwindet die Magnetkraft und die Feder drückt den Anker zurück in die Ruhelage. Im Schütz bewegt der Anker dabei die Kontakte.',
    3:'<b>3 Spule mit Eisenkern:</b> Ein Eisenkern bündelt die Feldlinien und verstärkt das Magnetfeld sehr stark. Jetzt reicht die Kraft, um ein bewegliches Eisenteil, den <b>Anker</b>, anzuziehen. Genau so arbeitet das Schütz: Strom durch die Spule → Eisenkern wird magnetisch → Anker wird angezogen → Kontakte schalten. Schalten Sie den Strom aus, verschwindet das Feld und der Anker wird frei.'};
   document.getElementById('mfText').innerHTML=txt[schritt];
   document.getElementById('mfStrom').textContent=an?'Strom ausschalten':'Strom einschalten';
  }
+
+ /* Schritt 4: U-Kern, Anker, Rückstellfeder */
+ const HUB=22;
+ function magnet(){
+  const st='stroke="#1b2630" stroke-width="1.8"';
+  let g='';
+  // U-Kern
+  g+=`<path d="M235 150 H285 V225 H355 V150 H405 V270 H235 Z" fill="#c8ced4" ${st}/>`;
+  g+=T(320,262,'Eisenkern','middle',12);
+  // Spulen an den Schenkeln
+  [[225,260],[345,380]].forEach(([a,b])=>{g+=`<rect x="${a}" y="165" width="${b-a+35}" height="50" rx="4" fill="#e3a96b" stroke="#8a4b00" stroke-width="1.8" class="mfSp"/>`;for(let y=172;y<212;y+=8)g+=`<line x1="${a+2}" y1="${y}" x2="${b+33}" y2="${y}" stroke="#8a4b00" stroke-width="1" opacity=".6"/>`;});
+  g+=T(200,195,'Spule','end',12)+`<path d="M225 212 Q200 240 175 240" stroke="#d9a066" stroke-width="3" fill="none"/><path d="M415 212 Q440 240 465 240" stroke="#d9a066" stroke-width="3" fill="none"/>`+T(168,244,'A1','end',11)+T(472,244,'A2','start',11);
+  // Feder (Druckfeder zwischen Kern-Joch und Anker)
+  let z='M320 225 V218';for(let i=0;i<8;i++)z+=` L${i%2?308:332} ${218-(i+1)*9}`;z+=' L320 140 V128';
+  g+=`<g id="mfFed" style="transform-box:view-box;transform-origin:320px 225px;transition:transform .45s ease-in"><path d="${z}" stroke="#2e7d32" stroke-width="2.2" fill="none"/></g>`;
+  g+=T(470,150,'Rückstellfeder','start',12,'#2e7d32')+`<line x1="466" y1="146" x2="334" y2="152" stroke="#2e7d32" stroke-width=".8"/>`;
+  // Magnetfeld (Lage für angezogenen Anker)
+  g+=`<g id="mfFeld4" style="opacity:0;transition:opacity .3s"><path class="feldl${rueck?' rueck':''}" d="M260 250 V${118+HUB} H380 V250 Z"/></g>`;
+  // Anker
+  g+=`<g id="mfAnk" style="transition:transform .45s ease-in"><rect x="230" y="108" width="180" height="18" rx="2" fill="#9aa5b1" ${st}/></g>`;
+  g+=T(470,112,'Anker (Eisenplättchen)','start',12)+`<line x1="466" y1="108" x2="412" y2="116" stroke="#5f6b76" stroke-width=".8"/>`;
+  g+=`<g id="mfSpalt"><text x="470" y="134" font-size="11" fill="#5f6b76" font-family="Arial">Luftspalt</text><line x1="466" y1="131" x2="400" y2="138" stroke="#5f6b76" stroke-width=".8"/></g>`;
+  // Kräfte
+  g+=`<g id="mfKraft" style="opacity:0;transition:opacity .3s"><path d="M320 62 V112" stroke="#c0392b" stroke-width="3.5"/><path d="M312 106 L320 120 L328 106 z" fill="#c0392b"/>`+T(330,80,'Magnetkraft','start',12,'#c0392b')+`</g>`;
+  g+=`<g id="mfFkraft"><path d="M205 165 V122" stroke="#2e7d32" stroke-width="3.5"/><path d="M197 128 L205 114 L213 128 z" fill="#2e7d32"/>`+T(196,150,'Federkraft','end',12,'#2e7d32')+`</g>`;
+  g+=`<text id="mfZust" x="320" y="30" font-size="14" font-weight="bold" text-anchor="middle" font-family="Arial"></text>`;
+  return g;
+ }
+ function setze4(z){
+  const $=i=>document.getElementById(i);if(!$('mfAnk'))return;
+  $('mfAnk').style.transform=z?`translateY(${HUB}px)`:'translateY(0)';
+  $('mfFed').style.transform=z?`scaleY(${(225-128-HUB)/(225-128)})`:'scaleY(1)';
+  $('mfFeld4').style.opacity=z?1:0;$('mfKraft').style.opacity=z?1:0;
+  $('mfSpalt').style.opacity=z?0:1;
+  document.querySelectorAll('.mfSp').forEach(e=>e.setAttribute('fill',z?'#e8833a':'#e3a96b'));
+  const zt=$('mfZust');zt.textContent=z?'Strom ein: Magnetkraft > Federkraft → Anker wird angezogen':'Strom aus: Feder drückt den Anker in die Ruhelage';zt.setAttribute('fill',z?'#c0392b':'#2e7d32');
+ }
  function hand(){return T(40,40,'Rechte-Hand-Regel:','start',12)+T(40,58,(rueck?'⊙':'⊗')+' Strom '+(rueck?'heraus':'hinein'),'start',12)+T(40,76,'→ Feld '+(rueck?'gegen den':'im')+' Uhrzeigersinn','start',12,'#c0392b');}
- document.querySelectorAll('#mfSchritt button').forEach(b=>b.onclick=()=>{schritt=+b.dataset.s;document.querySelectorAll('#mfSchritt button').forEach(x=>x.className='btn'+(x===b?'':' sek'));bild();});
+ document.querySelectorAll('#mfSchritt button').forEach(b=>b.onclick=()=>{schritt=+b.dataset.s;if(schritt===4){an=false;an4=false;}document.querySelectorAll('#mfSchritt button').forEach(x=>x.className='btn'+(x===b?'':' sek'));bild();});
  document.getElementById('mfStrom').onclick=()=>{an=!an;bild();};
  document.getElementById('mfRicht').onclick=()=>{rueck=!rueck;bild();};
  bild();
