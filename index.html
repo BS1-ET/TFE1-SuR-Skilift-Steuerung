@@ -76,6 +76,14 @@ svg{max-width:100%;height:auto}
 .slot .chip{border-width:0;background:none;height:24px;min-width:0;cursor:pointer}
 .slot.ok{border:2px solid var(--gruen);background:#e8f5e9}
 .slot.nok{border:2px solid var(--rot);background:#fdecea}
+.strom{stroke:#e53935;stroke-width:3.5;fill:none;stroke-dasharray:5 9;animation:fluss .7s linear infinite;opacity:0;transition:opacity .2s}
+.strom.an{opacity:1}
+.feldl{fill:none;stroke:#c0392b;stroke-width:2;stroke-dasharray:7 7;animation:fluss 1.1s linear infinite}
+.feldl.rueck{animation-direction:reverse}
+@keyframes fluss{to{stroke-dashoffset:-14}}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.rotor{transform-box:fill-box;transform-origin:center}
+.rotor.an{animation:dreh 1s linear infinite}
 footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 .schritte{counter-reset:s;list-style:none;padding:0}
 .schritte li{counter-increment:s;margin:8px 0;padding-left:42px;position:relative}
@@ -238,19 +246,41 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
   </div>
 
   <div class="karte">
-    <h3>2 Steuerstromkreis und Hauptstromkreis</h3>
+    <h3>2 Grundlagen: Magnetfeld und Spule</h3>
+    <p>Ein Schütz funktioniert nur, weil elektrischer Strom ein <b>Magnetfeld</b> erzeugt. Gehen Sie die drei Schritte der Animation durch.</p>
+    <div class="filter" id="mfSchritt">
+      <button class="btn" data-s="1">1 Gerader Leiter</button>
+      <button class="btn sek" data-s="2">2 Spule</button>
+      <button class="btn sek" data-s="3">3 Spule mit Eisenkern</button>
+    </div>
+    <div class="fig" id="mfFig"></div>
+    <div style="text-align:center">
+      <button class="btn" id="mfStrom">Strom ausschalten</button>
+      <button class="btn sek" id="mfRicht">Stromrichtung umkehren</button>
+    </div>
+    <div class="tech" id="mfText"></div>
+    <p style="font-size:.85rem;color:var(--grau)">⊗ Strom fließt in die Bildebene hinein (man sieht das Ende des Pfeils) · ⊙ Strom fließt aus der Bildebene heraus (man sieht die Pfeilspitze). Die roten gestrichelten Linien sind die Feldlinien, ihre Bewegung zeigt die Feldrichtung.</p>
+  </div>
+
+  <div class="karte">
+    <h3>3 Steuerstromkreis und Hauptstromkreis</h3>
     <p>Eine Schützschaltung besteht aus einem <b>Steuerstromkreis</b> und einem <b>Hauptstromkreis</b>. Beide können galvanisch getrennt sein.</p>
     <ul>
       <li><b>Steuerstromkreis</b> (meist 24 V): Taster, Spule des Schützes, Meldeleuchten. Kleiner Strom.</li>
       <li><b>Hauptstromkreis</b>: Hauptkontakte und Verbraucher, z. B. Motor des Laufbands an 400 V. Großer Strom.</li>
       <li>Übliche Spulenspannungen U<sub>S</sub>: 24 V, 48 V, 110 V, 230 V (Wechsel- oder Gleichspannung, steht auf dem Schütz).</li>
     </ul>
+    <h4>Beispiel: Laufbandmotor des Skilifts</h4>
+    <div class="fig" id="svgKreise"></div>
+    <div style="text-align:center"><button class="btn" id="kreisBtn" style="touch-action:none">S1 drücken (gedrückt halten)</button></div>
+    <div class="merke"><b>So arbeiten die beiden Kreise zusammen:</b> Solange S1 gedrückt ist, fließt ein kleiner Strom über F1 und S1 durch die Spule Q1 (A1 → A2). Das Magnetfeld zieht den Anker an, und die Hauptkontakte 1-2, 3-4, 5-6 schließen. Jetzt fließt der große Motorstrom aus L1, L2, L3 über F2 und die Hauptkontakte zum Motor M1. <b>Verbunden sind die beiden Kreise nur über den Anker</b> (gestrichelte Wirklinie), nicht über eine Leitung. Der Motorstrom fließt also nie über den Taster.</div>
+    <p style="font-size:.9rem">Lassen Sie S1 los, fällt das Schütz ab und der Motor bleibt stehen. Wie der Motor nach dem Loslassen weiterläuft, lernen Sie in Thema 03 (Selbsthaltung).</p>
   </div>
 
   <div class="karte">
-    <h3>3 Aufbau und Funktionsweise</h3>
-    <div class="zwei">
-      <div class="fig" id="svgAufbau"><small>Simulation: Schalten Sie die Spannung ein und beobachten Sie Anker, Öffner und Schließer.</small></div>
+    <h3>4 Aufbau und Funktionsweise</h3>
+    <div>
+      <div class="fig" id="svgAufbau"><small>Simulation: Schalten Sie die Spannung ein. Rot und bewegt: hier fließt Strom (durch die Spule, den Öffner- und den Schließerkreis).</small></div>
       <div>
         <ol>
           <li>Spannung an <b>A1/A2</b> → Strom durch die <b>Spule</b>.</li>
@@ -275,7 +305,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
   </div>
 
   <div class="karte">
-    <h3>4 Kontaktbezeichnungen</h3>
+    <h3>5 Kontaktbezeichnungen</h3>
     <div class="zwei">
       <div class="fig"><img src="img/schuetz-22E.jpg" alt="Hilfsschütz 22 E mit Klemmen 13/14, 21/22, 31/32, 43/44, A1/A2" style="max-width:300px;width:100%;border-radius:6px"><small>Hilfsschütz 22 E (eigenes Foto)</small></div>
       <div>
@@ -284,7 +314,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
           <li><b>Zweite Ziffer = Funktionsziffer:</b> <b>1-2 Öffner</b>, <b>3-4 Schließer</b>.</li>
           <li><b>A1/A2:</b> Spulenanschlüsse (A1 Eingang, A2 Ausgang).</li>
           <li><b>NO</b> (normally open) = Schließer, <b>NC</b> (normally closed) = Öffner.</li>
-          <li><b>Hauptkontakte</b> haben nur eine Ziffer: 1-2, 3-4, 5-6 (bzw. L1-T1, L2-T2, L3-T3).</li>
+          <li><b>Hauptkontakte</b> haben nur eine Ziffer: 1-2, 3-4, 5-6. Die Anschlüsse können auch mit <b>L1-T1, L2-T2, L3-T3</b> beschriftet sein: 1 = L1, 2 = T1, 3 = L2, 4 = T2, 5 = L3, 6 = T3. L steht für die Zuleitung vom Netz, T für den Abgang zum Verbraucher. Auf vielen Schützen steht beides, z. B. 1/L1 und 2/T1.</li>
         </ul>
         <p><b>Beispiele:</b> 13-14 = Schließer an Stelle 1 · 21-22 = Öffner an Stelle 2 · 43-44 = Schließer an Stelle 4.</p>
       </div>
@@ -296,7 +326,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
   </div>
   <div class="karte" id="dd">
     <h3>Übung: Kontaktbezeichnungen zuordnen</h3>
-    <p>Ziehen Sie die Bezeichnungen an die richtigen Anschlüsse. Achtung: Zu jedem Hilfskontakt liegt auch die Bezeichnung der falschen Funktion bereit (z. B. 13/14 statt 11/12). Achten Sie darauf, ob der Kontakt ein Öffner oder ein Schließer ist. Eine falsch abgelegte Bezeichnung tippen Sie an, dann geht sie zurück.</p>
+    <p>Ziehen Sie die Bezeichnungen an die richtigen Anschlüsse. Die farbigen Felder zeigen, wo <b style="color:#1f4e79">Spule</b>, <b style="color:#8a4b00">Hauptkontakte</b> und <b style="color:#2e7d32">Hilfskontakte</b> liegen. Achtung: Zu jedem Hilfskontakt liegt auch die Bezeichnung der falschen Funktion bereit (z. B. 13/14 statt 11/12). Achten Sie darauf, ob der Kontakt ein Öffner oder ein Schließer ist. Eine falsch abgelegte Bezeichnung tippen Sie an, dann geht sie zurück.</p>
     <div class="filter" id="ddArt">
       <button class="btn" data-a="Q">Leistungsschütz</button>
       <button class="btn sek" data-a="K">Hilfsschütz</button>
@@ -314,7 +344,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
   </div>
 
   <div class="karte">
-    <h3>5 Fehlersuche und Austausch (Kundenauftrag Skilift)</h3>
+    <h3>6 Fehlersuche und Austausch (Kundenauftrag Skilift)</h3>
     <div class="zwei">
       <div><b>Mögliche Fehlerquellen</b>
         <ul>
@@ -469,7 +499,7 @@ const rot='#c0392b';
  +`<path d="M50 140 C80 40 100 60 120 92 S160 66 180 84 S230 76 250 82 S290 79 300 80" stroke="${rot}" stroke-width="2" fill="none"/>`+T(305,84,'Sollwert w','start',11)+T(305,60,'Toleranz','start',11,'#5f6b76')+T(150,125,'Istwert x','start',11,rot);
  ein('svgToleranz',svg(380,195,g));})();
 // Aufbau Schütz mit Simulation
-(function(){const st='stroke="#1b2630" stroke-width="2"';const X=150;
+(function(){const st='stroke="#1b2630" stroke-width="2"';const X=230;const RL=40,RR=610;
  let g=`<defs><marker id="fp" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#c0392b"/></marker></defs>`
  // Festteile: Eisenkern, Spule, feste Kontakte
  +`<rect x="${X}" y="165" width="150" height="85" fill="#e3e7eb" ${st}/><rect x="${X+38}" y="165" width="74" height="50" fill="#fff" ${st}/>`
@@ -478,6 +508,15 @@ const rot='#c0392b';
  +`<path d="M${X+20} 250 v14 h-40 M${X+130} 250 v14 h40" ${st} fill="none"/>`
  +`<path d="M${X-25} 48 h65 M${X+110} 48 h65" stroke="#1b2630" stroke-width="3" fill="none"/>`
  +`<path d="M${X-25} 106 h65 M${X+110} 106 h65" stroke="#1b2630" stroke-width="3" fill="none"/>`
+ // Versorgung und Leitungen
+ +`<line x1="${RL}" y1="28" x2="${RL}" y2="268" ${st}/><line x1="${RR}" y1="28" x2="${RR}" y2="268" ${st}/>`
+ +T(RL,20,'+24 V','middle',11)+T(RR,20,'0 V','middle',11)
+ +`<path d="M${RL} 48 H${X-25} M${X+175} 48 H${RR} M${RL} 106 H${X-25} M${X+175} 106 H${RR}" stroke="#1b2630" stroke-width="1.5" fill="none"/>`
+ +`<path d="M${RL} 264 H${X-20} M${X+170} 264 H${RR}" stroke="#1b2630" stroke-width="1.5" fill="none"/>`
+ +`<circle cx="${RL}" cy="48" r="3" fill="#1b2630"/><circle cx="${RL}" cy="106" r="3" fill="#1b2630"/><circle cx="${RL}" cy="264" r="3" fill="#1b2630"/><circle cx="${RR}" cy="48" r="3" fill="#1b2630"/><circle cx="${RR}" cy="106" r="3" fill="#1b2630"/><circle cx="${RR}" cy="264" r="3" fill="#1b2630"/>`
+ +`<path id="sO" class="strom an" d="M${RL} 48 H${RR}"/>`
+ +`<path id="sS" class="strom" d="M${RL} 106 H${RR}"/>`
+ +`<path id="sA" class="strom" d="M${RL} 264 H${X+20} V174 M${X+130} 174 V264 H${RR}"/>`
  // Bewegliche Teile
  +`<g id="beweg" style="transition:transform .35s ease-in">`
  +`<rect x="${X}" y="122" width="150" height="26" fill="#c8ced4" ${st}/>`
@@ -492,15 +531,15 @@ const rot='#c0392b';
  +`<path d="M${X+75} 154 H${X+130} V238 H${X+20}" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" fill="none"/>`
  +`<text x="${X+75}" y="196" font-size="11" text-anchor="middle" fill="#c0392b" font-family="Arial">Magnetfeld Φ</text></g>`
  // Beschriftung
- +T(X-24,268,'A1','end',11)+T(X+174,268,'A2','start',11)
+ +T(X-24,282,'A1','end',11)+T(X+174,282,'A2','start',11)
  +`<text id="usTxt" x="${X+75}" y="290" font-size="12" text-anchor="middle" font-family="Arial" fill="#5f6b76">Spule stromlos</text>`
  +T(X-30,44,'Öffner','end',12)+`<text id="oTxt" x="${X-30}" y="60" font-size="10" text-anchor="end" fill="#2e7d32" font-family="Arial">geschlossen</text>`
  +T(X-30,102,'Schließer','end',12)+`<text id="sTxt" x="${X-30}" y="118" font-size="10" text-anchor="end" fill="#c0392b" font-family="Arial">offen</text>`
  +T(X+90,22,'bewegliche Schaltstücke','start',11)+T(X+158,139,'Anker','start',11)+T(X+150,190,'Spule','start',11)+T(X+240,160,'Rückstellfeder','start',10)+`<line x1="${X+238}" y1="157" x2="${X+85}" y2="158" stroke="#5f6b76" stroke-width=".8"/>`+T(X+75,229,'Eisenkern','middle',11)+T(X+165,222,'Kurzschlussring','start',11)
  // Meldeleuchten
- +`<circle id="lO" cx="${X+215}" cy="48" r="9" fill="#ffd54f" stroke="#1b2630" stroke-width="1.5"/><text x="${X+230}" y="52" font-size="10" font-family="Arial">P1 am Öffner</text>`
- +`<circle id="lS" cx="${X+215}" cy="106" r="9" fill="#fff" stroke="#1b2630" stroke-width="1.5"/><text x="${X+230}" y="110" font-size="10" font-family="Arial">P2 am Schließer</text>`;
- ein('svgAufbau',svg(470,300,g));
+ +`<circle id="lO" cx="${X+250}" cy="48" r="10" fill="#ffd54f" stroke="#1b2630" stroke-width="1.5"/><path d="M${X+243} 41 l14 14 M${X+257} 41 l-14 14" stroke="#1b2630" stroke-width="1.2"/><text x="${X+250}" y="32" font-size="10" text-anchor="middle" font-family="Arial">P1 (Öffnerkreis)</text>`
+ +`<circle id="lS" cx="${X+250}" cy="106" r="10" fill="#fff" stroke="#1b2630" stroke-width="1.5"/><path d="M${X+243} 99 l14 14 M${X+257} 99 l-14 14" stroke="#1b2630" stroke-width="1.2"/><text x="${X+250}" y="90" font-size="10" text-anchor="middle" font-family="Arial">P2 (Schließerkreis)</text>`;
+ ein('svgAufbau',svg(650,300,g));
  const fig=document.getElementById('svgAufbau');
  const box=document.createElement('div');
  box.innerHTML='<button class="btn" id="simBtn">Spannung an A1/A2 einschalten</button><label style="font-size:.85rem;margin-left:8px"><input type="checkbox" id="simLangsam"> Zeitlupe</label>';
@@ -521,8 +560,10 @@ const rot='#c0392b';
      $('oTxt').textContent=an?'offen':'geschlossen';$('oTxt').setAttribute('fill',an?'#c0392b':'#2e7d32');
      $('sTxt').textContent=an?'geschlossen':'offen';$('sTxt').setAttribute('fill',an?'#2e7d32':'#c0392b');
      $('lO').setAttribute('fill',an?'#fff':'#ffd54f');$('lS').setAttribute('fill',an?'#ffd54f':'#fff');
+     $('sO').classList.toggle('an',!an);$('sS').classList.toggle('an',an);
    },an?dauer*0.45:dauer*0.45);
    ['spL','spR'].forEach(i=>$(i).setAttribute('fill',an?'#e8833a':'#d9a066'));
+   $('sA').classList.toggle('an',an);
    $('usTxt').textContent=an?'Spule an 24 V: Strom fließt':'Spule stromlos';
    $('usTxt').setAttribute('fill',an?'#c0392b':'#5f6b76');
    $('simBtn').textContent=an?'Spannung an A1/A2 ausschalten':'Spannung an A1/A2 einschalten';
@@ -545,6 +586,106 @@ ein('svgSchuetzQ',schuetz('-Q1',[['1','2'],['3','4'],['5','6']],[['NO','13','14'
 ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31','32'],['NO','43','44']]));
 
 
+
+/* ---------- Magnetfeld und Spule ---------- */
+(function(){
+ let schritt=1,an=true,rueck=false;
+ const W=640,H=300,cx=320,cy=150;
+ const pfeil=(x,y,rot)=>`<path d="M-7 -5 L5 0 L-7 5 z" fill="#c0392b" transform="translate(${x} ${y}) rotate(${rot})"/>`;
+ const leiter=(x,y,r,raus)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3c08a" stroke="#8a4b00" stroke-width="2"/>`+(raus?`<circle cx="${x}" cy="${y}" r="${r*0.25}" fill="#1b2630"/>`:`<path d="M${x-r*.55} ${y-r*.55} L${x+r*.55} ${y+r*.55} M${x+r*.55} ${y-r*.55} L${x-r*.55} ${y+r*.55}" stroke="#1b2630" stroke-width="2.2"/>`);
+ function bild(){
+  let g='';const kl='feldl'+(rueck?' rueck':'');
+  if(schritt===1){
+   if(an)[42,72,104].forEach(r=>{g+=`<path class="${kl}" d="M${cx} ${cy-r} A${r} ${r} 0 1 1 ${cx} ${cy+r} A${r} ${r} 0 1 1 ${cx} ${cy-r}"/>`+pfeil(cx,cy-r,rueck?180:0)+pfeil(cx,cy+r,rueck?0:180);});
+   g+=leiter(cx,cy,20,rueck);
+   g+=T(cx+130,60,'Leiter im Querschnitt','start',12)+`<line x1="${cx+128}" y1="64" x2="${cx+18}" y2="${cy-12}" stroke="#5f6b76" stroke-width=".8"/>`;
+   if(an)g+=T(cx+125,cy+95,'Feldlinien: geschlossene','start',12,'#c0392b')+T(cx+125,cy+111,'Kreise um den Leiter','start',12,'#c0392b');
+   g+=hand();
+  }else{
+   const x1=220,x2=420,yo=95,yu=205,n=7,eisen=schritt===3;
+   if(eisen)g+=`<rect x="${x1-15}" y="${yo+22}" width="${x2-x1+30}" height="${yu-yo-44}" fill="#c8ced4" stroke="#5f6b76" stroke-width="1.5"/>`+T(cx-60,cy+4,'Eisenkern','middle',12,'#1b2630');
+   if(an){
+     const innen=eisen?[118,132,146,160,174]:[135,150,165];
+     innen.forEach(y=>{const d=y-cy;const aus=eisen?Math.abs(d)*1.6+75:Math.abs(d)*2.2+60;const ya=d<0?cy-aus-Math.abs(d)*1.2:d>0?cy+aus+Math.abs(d)*1.2:null;
+       if(d===0){g+=`<path class="${kl}" d="M${x2+90} ${y} H${x1-90}"/>`;}
+       else{const yy=d<0?yo-35-(eisen?Math.abs(d)*1.9:Math.abs(d)*2.4):yu+35+(eisen?Math.abs(d)*1.9:Math.abs(d)*2.4);
+         g+=`<path class="${kl}" d="M${x2+12} ${y} H${x1-12} C${x1-110} ${y} ${x1-110} ${yy} ${cx} ${yy} C${x2+110} ${yy} ${x2+110} ${y} ${x2+12} ${y}"/>`;}
+     });
+     g+=pfeil(eisen?cx+70:cx,cy,rueck?0:180);
+     const nL=rueck?'S':'N',nR=rueck?'N':'S';
+     g+=`<text x="${x1-50}" y="${eisen?cy-48:cy+8}" font-size="22" font-weight="bold" text-anchor="middle" fill="${nL==='N'?'#c0392b':'#1f4e79'}" font-family="Arial">${nL}</text><text x="${x2+50}" y="${eisen?cy-48:cy+8}" font-size="22" font-weight="bold" text-anchor="middle" fill="${nR==='N'?'#c0392b':'#1f4e79'}" font-family="Arial">${nR}</text>`;
+   }
+   for(let i=0;i<n;i++){const x=x1+i*(x2-x1)/(n-1);if(i<n-1)g+=`<line x1="${x}" y1="${yo}" x2="${x+(x2-x1)/(n-1)/2}" y2="${yu}" stroke="#d9a066" stroke-width="3" opacity=".55"/>`;}
+   for(let i=0;i<n;i++){const x=x1+i*(x2-x1)/(n-1);g+=leiter(x,yo,11,rueck)+leiter(x,yu,11,!rueck);}
+   g+=`<path d="M${x1} ${yo-11} V${yo-45} H${x1-40}" stroke="#d9a066" stroke-width="3" fill="none"/><path d="M${x2} ${yu+11} V${yu+45} H${x2+40}" stroke="#d9a066" stroke-width="3" fill="none"/>`;
+   if(eisen){const dx=an?18:0;g+=`<g style="transition:transform .5s ease-in;transform:translateX(${dx}px)" id="mfAnker"><rect x="${x1-80}" y="${cy-30}" width="20" height="60" fill="#9aa5b1" stroke="#1b2630" stroke-width="1.5"/><text x="${x1-70}" y="${cy+48}" font-size="11" text-anchor="middle" font-family="Arial">Anker</text></g>`;}
+  }
+  if(!an)g+=T(cx,H-12,'Kein Strom → kein Magnetfeld','middle',13,'#5f6b76');
+  document.getElementById('mfFig').innerHTML=svg(W,H,g);
+  const txt={1:'<b>1 Stromdurchflossener Leiter:</b> Um jeden Leiter, durch den Strom fließt, entsteht ein Magnetfeld. Die Feldlinien sind geschlossene Kreise um den Leiter. Ihre Richtung bestimmen Sie mit der <b>Rechte-Hand-Regel</b>: Daumen in Stromrichtung, die gekrümmten Finger zeigen die Richtung der Feldlinien. Kehrt sich der Strom um, kehrt sich auch das Feld um. Ohne Strom gibt es kein Feld.',
+   2:'<b>2 Spule:</b> Wickelt man den Leiter zu einer Spule, liegen viele Windungen nebeneinander. Ihre Felder addieren sich: Im Inneren entsteht ein starkes, gleichgerichtetes Feld, außen schließen sich die Feldlinien. Die Spule wirkt wie ein Stabmagnet mit <b>Nordpol</b> (Feldlinien treten aus) und <b>Südpol</b>. Je mehr Windungen und je größer der Strom, desto stärker das Feld.',
+   3:'<b>3 Spule mit Eisenkern:</b> Ein Eisenkern bündelt die Feldlinien und verstärkt das Magnetfeld sehr stark. Jetzt reicht die Kraft, um ein bewegliches Eisenteil, den <b>Anker</b>, anzuziehen. Genau so arbeitet das Schütz: Strom durch die Spule → Eisenkern wird magnetisch → Anker wird angezogen → Kontakte schalten. Schalten Sie den Strom aus, verschwindet das Feld und der Anker wird frei.'};
+  document.getElementById('mfText').innerHTML=txt[schritt];
+  document.getElementById('mfStrom').textContent=an?'Strom ausschalten':'Strom einschalten';
+ }
+ function hand(){return T(40,40,'Rechte-Hand-Regel:','start',12)+T(40,58,(rueck?'⊙':'⊗')+' Strom '+(rueck?'heraus':'hinein'),'start',12)+T(40,76,'→ Feld '+(rueck?'gegen den':'im')+' Uhrzeigersinn','start',12,'#c0392b');}
+ document.querySelectorAll('#mfSchritt button').forEach(b=>b.onclick=()=>{schritt=+b.dataset.s;document.querySelectorAll('#mfSchritt button').forEach(x=>x.className='btn'+(x===b?'':' sek'));bild();});
+ document.getElementById('mfStrom').onclick=()=>{an=!an;bild();};
+ document.getElementById('mfRicht').onclick=()=>{rueck=!rueck;bild();};
+ bild();
+})();
+
+/* ---------- Steuerkreis und Lastkreis ---------- */
+(function(){
+ const st='stroke="#1b2630" stroke-width="2"';
+ let g='';
+ // Bereiche
+ g+=`<rect x="8" y="8" width="250" height="324" rx="10" fill="#eaf1f8"/><rect x="290" y="8" width="340" height="324" rx="10" fill="#fbefe3"/>`;
+ g+=T(133,26,'Steuerstromkreis 24 V DC','middle',12,'#1f4e79')+T(133,40,'kleiner Strom (einige mA)','middle',10,'#5f6b76');
+ g+=T(460,26,'Hauptstromkreis (Lastkreis) 400 V 3~','middle',12,'#8a4b00')+T(460,40,'großer Strom (mehrere A)','middle',10,'#5f6b76');
+ // Steuerkreis
+ const x=150;
+ g+=`<line x1="50" y1="56" x2="230" y2="56" ${st}/><line x1="50" y1="318" x2="230" y2="318" ${st}/>`+T(46,60,'+24 V','end',10)+T(46,322,'0 V','end',10);
+ g+=sich(x,56,'-F1')+`<line x1="${x}" y1="94" x2="${x}" y2="120" ${st}/>`;
+ // S1 offen/zu
+ g+=`<line x1="${x}" y1="120" x2="${x}" y2="137" ${st}/><line x1="${x}" y1="153" x2="${x}" y2="170" ${st}/>`
+   +`<line id="s1auf" x1="${x}" y1="153" x2="${x-11}" y2="135" ${st}/><line id="s1zu" x1="${x}" y1="153" x2="${x-2}" y2="137" ${st} style="display:none"/>`
+   +`<line x1="${x-34+6}" y1="144" x2="${x-6}" y2="144" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="4 3"/>`+betaet('druck',x-34,144)+T(x-44,149,'-S1','end',12)+T(x+6,132,'3','start',10)+T(x+6,168,'4','start',10);
+ g+=`<line x1="${x}" y1="170" x2="${x}" y2="220" ${st}/>`;
+ g+=`<rect id="qSp" x="${x-16}" y="220" width="32" height="22" fill="#fff" ${st}/>`+T(x+20,218,'A1','start',10)+T(x+20,256,'A2','start',10)+T(x-22,236,'-Q1','end',12);
+ g+=`<line x1="${x}" y1="242" x2="${x}" y2="318" ${st}/><circle cx="${x}" cy="56" r="3" fill="#1b2630"/><circle cx="${x}" cy="318" r="3" fill="#1b2630"/>`;
+ g+=`<path id="stS" class="strom" d="M${x} 56 V220 M${x} 242 V318"/>`;
+ // Lastkreis
+ const ph=[[380,'L1','1','2'],[440,'L2','3','4'],[500,'L3','5','6']];
+ ph.forEach(([px,l,a,b])=>{
+   g+=T(px,58,l,'middle',11)+`<line x1="${px}" y1="64" x2="${px}" y2="80" ${st}/>`+`<rect x="${px-6}" y="80" width="12" height="26" fill="none" ${st}/><line x1="${px}" y1="74" x2="${px}" y2="112" ${st}/>`;
+   g+=`<line x1="${px}" y1="112" x2="${px}" y2="137" ${st}/><line x1="${px}" y1="153" x2="${px}" y2="178" ${st}/>`
+     +`<line class="hkAuf" x1="${px}" y1="153" x2="${px-11}" y2="135" ${st}/><line class="hkZu" x1="${px}" y1="153" x2="${px-2}" y2="137" ${st} style="display:none"/>`
+     +T(px+6,132,a,'start',10,'#8a4b00')+T(px+6,168,b,'start',10,'#8a4b00');
+ });
+ g+=T(368,97,'-F2','end',11)+T(368,128,'-Q1','end',11);
+ g+=`<path d="M380 178 V205 L420 238 M440 178 V232 M500 178 V205 L460 238" stroke="#1b2630" stroke-width="2" fill="none"/>`;
+ g+=`<circle cx="440" cy="270" r="34" fill="#fff" ${st}/>`+T(440,266,'M','middle',16)+T(440,286,'3~','middle',12)+T(486,300,'-M1','start',12)+T(486,316,'Laufband','start',10,'#5f6b76');
+ g+=`<g id="rotor" style="transform-box:view-box;transform-origin:440px 270px"><path d="M440 244 A26 26 0 0 1 466 270" stroke="#2e7d32" stroke-width="3" fill="none" opacity="0" id="rotPf"/><path d="M466 270 l-5 -7 l9 1 z" fill="#2e7d32" opacity="0" id="rotPf2"/></g>`;
+ g+=`<path id="lkS" class="strom" d="M380 64 V205 L420 238 M440 64 V236 M500 64 V205 L460 238"/>`;
+ // Wirklinie Spule -> Hauptkontakte
+ g+=`<path d="M${x+16} 231 H275 V144 H495" stroke="#1b2630" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>`+T(268,200,'Wirklinie (Anker)','end',10,'#5f6b76');
+ const fig=document.getElementById('svgKreise');fig.innerHTML=svg(640,340,g);
+ const $=i=>document.getElementById(i);
+ let zt=null;
+ function setze(an){
+   clearTimeout(zt);
+   $('s1auf').style.display=an?'none':'';$('s1zu').style.display=an?'':'none';
+   $('stS').classList.toggle('an',an);$('qSp').setAttribute('fill',an?'#e8833a':'#fff');
+   zt=setTimeout(()=>{fig.querySelectorAll('.hkAuf').forEach(e=>e.style.display=an?'none':'');fig.querySelectorAll('.hkZu').forEach(e=>e.style.display=an?'':'none');
+     $('lkS').classList.toggle('an',an);$('rotPf').setAttribute('opacity',an?1:0);$('rotPf2').setAttribute('opacity',an?1:0);$('rotor').style.animation=an?'dreh 1s linear infinite':'none';},an?250:0);
+   $('kreisBtn').textContent=an?'S1 gedrückt …':'S1 drücken (gedrückt halten)';
+ }
+ const b=$('kreisBtn');
+ b.addEventListener('pointerdown',e=>{e.preventDefault();setze(true);});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>setze(false)));
+})();
+
 /* ---------- Drag-and-Drop-Übung Kontaktbezeichnungen ---------- */
 (function(){
  const zuf=a=>a[Math.floor(Math.random()*a.length)];
@@ -560,14 +701,19 @@ ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31'
  }
  function zeichne(){
    aufgabe=erzeuge();const A=aufgabe;
-   const slots=[];const x0=70,y=50;let g=`<line x1="${x0}" y1="40" x2="${x0}" y2="54" ${S}/><line x1="${x0}" y1="96" x2="${x0}" y2="110" ${S}/>`+spule(x0,54,A.bz).replace(/<text[^>]*>A[12]<\/text>/g,'');
+   const slots=[];const x0=95,y=50;let g=`<line x1="${x0}" y1="40" x2="${x0}" y2="54" ${S}/><line x1="${x0}" y1="96" x2="${x0}" y2="110" ${S}/>`+spule(x0,54,A.bz).replace(/<text[^>]*>A[12]<\/text>/g,'');
    slots.push([x0,16,'A1'],[x0,112,'A2']);
-   let cx=150;const kx=[];
+   let cx=180;const kx=[];
    A.haupt.forEach(([a,b])=>{g+=`<line x1="${cx}" y1="40" x2="${cx}" y2="${y}" ${S}/><line x1="${cx}" y1="${y+50}" x2="${cx}" y2="110" ${S}/>`+kontakt(cx,y,'NO','','',null,'');slots.push([cx,16,a],[cx,112,b]);kx.push(cx);cx+=64;});
    if(A.haupt.length)cx+=24;
    A.hilf.forEach(([ar,a,b])=>{g+=`<line x1="${cx}" y1="40" x2="${cx}" y2="${y}" ${S}/><line x1="${cx}" y1="${y+50}" x2="${cx}" y2="110" ${S}/>`+kontakt(cx,y,ar,'','',null,'');slots.push([cx,16,a],[cx,112,b]);kx.push(cx);cx+=64;});
    g+=`<line x1="${x0+14}" y1="75" x2="${kx[kx.length-1]+4}" y2="75" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-   const W=cx+10,H=150;
+   // Bereiche hinterlegen
+   let bg=`<rect x="${x0-58}" y="4" width="94" height="140" rx="8" fill="#eaf1f8" stroke="#1f4e79" stroke-width="1.5"/>`+T(x0+1,160,'Spule','middle',12,'#1f4e79');
+   if(A.haupt.length){const a1=kx[0]-36,a2=kx[A.haupt.length-1]+30;bg+=`<rect x="${a1}" y="4" width="${a2-a1}" height="140" rx="8" fill="#fbefe3" stroke="#8a4b00" stroke-width="1.5"/>`+T((a1+a2)/2,160,'Hauptkontakte','middle',12,'#8a4b00');}
+   const hx=kx.slice(A.haupt.length);if(hx.length){const b1=hx[0]-36,b2=hx[hx.length-1]+30;bg+=`<rect x="${b1}" y="4" width="${b2-b1}" height="140" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>`+T((b1+b2)/2,160,'Hilfskontakte','middle',12,'#2e7d32');}
+   g=bg+g;
+   const W=cx+10,H=170;
    const b=document.getElementById('ddBuehne');b.style.width=W+'px';b.style.height=H+'px';
    b.innerHTML=svg(W,H,g);
    slots.forEach(([sx,sy,soll],i)=>{const d=document.createElement('div');d.className='slot';d.dataset.soll=soll;d.style.left=(sx-20)+'px';d.style.top=(sy-4)+'px';b.appendChild(d);});
@@ -581,7 +727,7 @@ ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31'
    richtige.forEach(r=>ablenk.delete(r));
    const pool=document.getElementById('ddPool');pool.innerHTML='';
    mischen(richtige.concat([...ablenk])).forEach(z=>pool.appendChild(chip(z)));
-   document.getElementById('ddInfo').textContent=(A.typ==='Q'?'Leistungsschütz -Q1 mit 3 Hauptkontakten':'Hilfsschütz -K1')+` · Hilfskontakte: ${A.ns} Schließer, ${A.no} Öffner`+(A.typ==='K'?` (Kennzahl ${A.ns}${A.no})`:'');
+   document.getElementById('ddInfo').textContent=(A.typ==='Q'?'Leistungsschütz -Q1 mit 3 Hauptkontakten (1-2, 3-4, 5-6, auch L1-T1, L2-T2, L3-T3)':'Hilfsschütz -K1')+` · Hilfskontakte: ${A.ns} Schließer, ${A.no} Öffner`+(A.typ==='K'?` (Kennzahl ${A.ns}${A.no})`:'');
    document.getElementById('ddErg').textContent='';
  }
  function chip(z){const c=document.createElement('div');c.className='chip';c.textContent=z;c.addEventListener('pointerdown',start);return c;}
@@ -649,6 +795,11 @@ const KARTEN=[
 ['01','Welche Aufgabe hat der <b>Wandler</b> im Regelkreis?','Er misst die Regelgröße und wandelt sie in ein vergleichbares Signal um, z. B. Drehzahl in Spannung.'],
 ['01','Heizung: Was ist <b>Steuern</b>, was ist <b>Regeln</b>?','Steuern: Ventil von Hand fest einstellen.<br>Regeln: Thermostat mit Sollwert (z. B. 23 °C), Soll-Ist-Vergleich, heizt selbstständig nach.'],
 ['01','Ist ein <b>Tempomat</b> eine Steuerung oder eine Regelung? Begründen Sie.','<b>Regelung</b>: Die Ist-Geschwindigkeit wird fortlaufend mit dem Sollwert verglichen. Steigung oder Gefälle (Störgrößen) werden ausgeglichen.'],
+['02','Wie verläuft das <b>Magnetfeld</b> um einen stromdurchflossenen Leiter?','In geschlossenen Kreisen um den Leiter. Richtung nach der <b>Rechte-Hand-Regel</b>: Daumen in Stromrichtung, die gekrümmten Finger zeigen die Feldrichtung.'],
+['02','Warum wickelt man den Draht zu einer <b>Spule</b>?','Die Felder der Windungen addieren sich. Im Inneren entsteht ein starkes, gleichgerichtetes Feld mit Nord- und Südpol wie bei einem Stabmagneten.'],
+['02','Welche Aufgabe hat der <b>Eisenkern</b> in der Spule?','Er bündelt und verstärkt das Magnetfeld sehr stark. Erst dadurch reicht die Kraft, um den Anker anzuziehen.'],
+['02','Wie sind <b>Steuerstromkreis</b> und <b>Lastkreis</b> beim Schütz verbunden?','Nur über den Anker (Wirklinie), nicht über eine Leitung. Der Taster schaltet den kleinen Spulenstrom, die Hauptkontakte schalten den großen Motorstrom.'],
+['02','Was bedeuten <b>L1</b> und <b>T1</b> am Hauptkontakt?','L1 = Anschluss 1, Zuleitung vom Netz; T1 = Anschluss 2, Abgang zum Verbraucher. Ebenso L2/T2 = 3/4 und L3/T3 = 5/6.'],
 ['02','Was ist ein <b>Schütz</b>?','Ein <b>elektromagnetisch betätigter Schalter</b>: Ein kleiner Steuerstrom durch die Spule schaltet Kontakte für große Ströme.'],
 ['02','Unterschied <b>Hauptschütz</b> und <b>Hilfsschütz</b> mit Kennbuchstaben?','Hauptschütz <b>Q</b>: schaltet große Lasten (Motoren, Heizungen).<br>Hilfsschütz <b>K</b>: verknüpft Informationen, steuert Leistungsschütze an.'],
 ['02','Was ist der <b>Steuerstromkreis</b>, was der <b>Hauptstromkreis</b>?','Steuerstromkreis (meist 24 V): Taster, Spule, Meldeleuchten, kleiner Strom.<br>Hauptstromkreis: Hauptkontakte und Verbraucher, großer Strom. Beide können galvanisch getrennt sein.'],
@@ -713,6 +864,9 @@ const QUIZ=[
 ['01','Was ist ein Tempomat?',['eine Steuerung','eine Regelung','ein Stellglied','eine Störgröße'],1,'Der Tempomat vergleicht die Ist- mit der Sollgeschwindigkeit und gleicht Abweichungen aus.'],
 ['01','Welche Aufgabe hat der Wandler im Blockschaltbild der Regelung?',['Er stellt den Sollwert ein.','Er erfasst die Regelgröße und wandelt sie in ein vergleichbares Signal um.','Er verstärkt die Störgröße.','Er ersetzt das Stellglied.'],1,'Der Wandler (Messeinrichtung) bildet die Rückführung, z. B. Drehzahl → Spannung.'],
 ['01','Wo greift die Störgröße z im Blockschaltbild an?',['am Einsteller','am Regler','an der Strecke','am Wandler'],2,'Störgrößen wirken auf die Steuer- bzw. Regelstrecke, z. B. Steigung auf das Fahrzeug.'],
+['02','Wodurch wird das Magnetfeld einer Spule am stärksten verstärkt?',['durch einen Eisenkern in der Spule','durch einen dünneren Draht','durch eine kürzere Zuleitung','durch einen Schließer vor der Spule'],0,'Der Eisenkern bündelt die Feldlinien und verstärkt das Feld sehr stark. Mehr Windungen und mehr Strom verstärken es ebenfalls.'],
+['02','Wie ist der Steuerstromkreis mit dem Lastkreis eines Schützes verbunden?',['über eine Leitung von A2 nach T1','nur über den Anker: Der Laststrom fließt nie über Taster und Spule','über den Not-Halt-Taster','gar nicht, der Motor schaltet sich selbst ein'],1,'Die Spule zieht den Anker an, der Anker schließt die Hauptkontakte. Elektrisch sind die beiden Kreise nicht miteinander verbunden.'],
+['02','Welcher Hauptkontakt-Anschluss ist T2?',['Anschluss 2','Anschluss 3','Anschluss 4','Anschluss 6'],2,'1 = L1, 2 = T1, 3 = L2, 4 = T2, 5 = L3, 6 = T3. L ist die Netzseite, T die Verbraucherseite.'],
 ['02','Was ist ein Schütz?',['ein Überstromschutzorgan','ein elektromagnetisch betätigter Schalter','ein Motorschutzschalter mit Bimetall','ein Messgerät für Strom'],1,'Ein Schütz schaltet über eine Spule und einen Anker elektromagnetisch.'],
 ['02','Welcher Kennbuchstabe gehört zum Hauptschütz?',['K','Q','S','F'],1,'Hauptschütz (Leistungsschütz) = Q, Hilfsschütz = K.'],
 ['02','Wofür wird ein Hilfsschütz hauptsächlich eingesetzt?',['zum Schalten großer Motoren','zum Verknüpfen von Informationen in Steuerungen','als Sicherung','als Messwandler'],1,'Hilfsschütze verknüpfen Signale und steuern Leistungsschütze an.'],
