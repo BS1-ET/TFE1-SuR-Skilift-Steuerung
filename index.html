@@ -89,6 +89,22 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 .schritte li{counter-increment:s;margin:8px 0;padding-left:42px;position:relative}
 .schritte li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--blau);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 </style>
+<meta name="color-scheme" content="light dark">
+<script>/*BS1-DARKMODE*/try{var t=localStorage.getItem("lernfit_thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}function themaWechseln(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("lernfit_thema",t)}catch(e){}document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})}document.addEventListener("DOMContentLoaded",function(){var t=document.documentElement.dataset.theme;document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})});</script>
+<style>
+/* BS1-DARKMODE */
+html[data-theme=dark]{color-scheme:dark;--hell:#351b18;--grau:#e3e6e8;--rand:#343b41;--bg:#1c2126}
+html[data-theme=dark] body{background-color:#121418;color:#e6e8eb}
+html[data-theme=dark] body{color:#dce3ea}html[data-theme=dark] header{background:#1c1c1c}html[data-theme=dark] header h1{color:#de7d7d}html[data-theme=dark] header p{color:#e3e6e8}html[data-theme=dark] h2{color:#de7d7d}html[data-theme=dark] h3{color:#de7d7d}html[data-theme=dark] .karte{background:#1c1c1c}html[data-theme=dark] .kachel{background:#1c1c1c}html[data-theme=dark] .kachel .nr{color:#de7d7d}html[data-theme=dark] .badge{color:#de7d7d}html[data-theme=dark] .badge.ka{background:#4c3a1f;color:#facf9d}html[data-theme=dark] .hinweis{background:#3c3417}html[data-theme=dark] .merke{background:#233324}html[data-theme=dark] table{background:#1c1c1c}html[data-theme=dark] .fig small{color:#e3e6e8}html[data-theme=dark] .btn.sek{background:#1c1c1c;color:#de7d7d}html[data-theme=dark] .fach{background:#1c1c1c}html[data-theme=dark] .seite{background:#1c1c1c}html[data-theme=dark] .seite .kl{color:#e3e6e8}html[data-theme=dark] .opt{background:#1c1c1c}html[data-theme=dark] .opt.richtig{background:#233324}html[data-theme=dark] .opt.falsch{background:#351b18}html[data-theme=dark] .chip{background:#1c1c1c;color:#dce3ea}html[data-theme=dark] .slot.ueber{background:#3c3417}html[data-theme=dark] .slot.ok{background:#233324}html[data-theme=dark] .slot.nok{background:#351b18}html[data-theme=dark] .feldl{stroke:#dc887f}html[data-theme=dark] footer{color:#e3e6e8}
+html[data-theme=dark] [style*="background:#fff8e1"]{background:#3c3417!important}
+html[data-theme=dark] [style*="color:#1f4e79"]{color:#a8c7e4!important}
+html[data-theme=dark] [style*="color:#2e7d32"]{color:#a4daa7!important}
+html[data-theme=dark] [style*="color:#8a4b00"]{color:#facf9d!important}
+html[data-theme=dark] [style*="color:#c0392b"]{color:#dc887f!important}
+html[data-theme=dark] [style*="background:#fafcfe"]{background:#161f28!important}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:#1c1f25;color:#e6e8eb;border-color:#59606b}html[data-theme=dark] input::placeholder{color:#7d838c}html[data-theme=dark] a{color:#90caf9}html[data-theme=dark] main svg:not(.icon):not([width="16"]):not([width="20"]):not([width="24"]),html[data-theme=dark] canvas{background-color:#fff;border-radius:6px;filter:brightness(.92)}html[data-theme=dark] header img,html[data-theme=dark] header .logo{background:#fff;border-radius:8px;padding:3px 6px}html[data-theme=dark] header .logo svg{background:none;filter:none}
+.themaknopf{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:18px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap}header .themaknopf{margin-left:auto}.themaknopf.schwebend{position:fixed;top:8px;right:10px;z-index:99;background:rgba(255,255,255,.92);color:#202124}html[data-theme=dark] .themaknopf.schwebend{background:rgba(28,31,37,.92);color:#e6e8eb}@media print{.themaknopf{display:none}}
+</style>
 </head>
 <body>
 <!-- Rücksprung zur TFE-1-Übersicht -->
@@ -99,14 +115,14 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
   <img src="img/logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
   <div class="t">
     <h1>Steuerungs- und Regelungstechnik · Skilift-Steuerung</h1>
-    <p>TFE 1 · SuR · Lern-App zur Vorbereitung auf die Kurzarbeit</p>
+    <p>TFE 1 · SuR · Lern-App zum Skript Skilift-Steuerung</p>
   </div>
-</header>
+<button type="button" class="themaknopf" onclick="themaWechseln()" title="Hell/Dunkel umschalten">🌙 Dunkel</button></header>
 <nav id="nav">
   <button data-s="start" class="aktiv">Start</button>
   <button data-s="t01">01 Bauteile · Steuern/Regeln</button>
   <button data-s="t02">02 Schütz</button>
-  <button data-s="t03" class="zu">03 Selbsthaltung</button>
+  <button data-s="t03">03 Selbsthaltung</button>
   <button data-s="t04" class="zu">04 Wendeschütz</button>
   <button data-s="t05" class="zu">05 Torsteuerung</button>
   <button data-s="karten">Lernkarten</button>
@@ -117,21 +133,21 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 <!-- ================= START ================= -->
 <section id="start" class="aktiv">
   <h2>Willkommen zur Lern-App Skilift-Steuerung</h2>
-  <div class="hinweis"><b>Kurzarbeit am Freitag:</b> Prüfungsstoff sind <b>Thema 01</b> (01 a Wichtige Bauteile der verbindungsprogrammierten Steuerung, 01 b Steuern und Regeln) und <b>Thema 02</b> (02 a Informationsblatt Schütz, 02 b Einführung Schütz).</div>
+  <div class="hinweis"><b>Aktuell: Thema 03 Tippbetrieb zu Selbsthaltung.</b> Üben Sie mit dem Simulator den Unterschied zwischen Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN. Die Themen 01 und 02 (Kurzarbeit Schütz) bleiben zum Wiederholen freigeschaltet.</div>
   <div class="karte">
     <h3>So bereiten Sie sich vor</h3>
     <ol class="schritte">
       <li><b>Zusammenfassung lesen</b> – Thema 01 und 02 (je ca. 10 Minuten). Vergleichen Sie mit Ihrem Skript.</li>
       <li><b>Lernkarten</b> – Karteikasten mit drei Fächern. Gewusste Karten wandern ein Fach weiter, nicht gewusste zurück in Fach 1. Ziel: alle Karten in Fach 3.</li>
       <li><b>Quiz</b> – zur Selbstkontrolle. Ab 80 % sind Sie gut vorbereitet. Wiederholen Sie das Quiz, bis Sie es sicher bestehen.</li>
-      <li><b>Selbst zeichnen</b> – Zeichnen Sie die Schaltzeichen, den Steuerstromlaufplan mit Not-Halt und beide Blockschaltbilder einmal auswendig auf ein leeres Blatt.</li>
+      <li><b>Selbst zeichnen</b> – Zeichnen Sie die Schaltzeichen, den Steuerstromlaufplan mit Not-Halt und beide Blockschaltbilder einmal auswendig auf ein leeres Blatt. Zu Thema 03: die vier Grundschaltungen (Übung C).</li>
     </ol>
   </div>
   <h2>Die fünf Themen der Skilift-Steuerung</h2>
   <div class="raster">
     <div class="kachel" data-go="t01"><div class="nr">01</div><b>Bauteile der VPS · Steuern und Regeln</b><p>Schließer, Öffner, Betätigungsarten, Kennbuchstaben, Steuerstromlaufplan, offene und geschlossene Wirkungskette</p><span class="badge ka">Kurzarbeit</span></div>
     <div class="kachel" data-go="t02"><div class="nr">02</div><b>Schütz</b><p>Haupt- und Hilfsschütz, Aufbau, Funktionsweise, Kontaktbezeichnungen, Fehlersuche und Austausch</p><span class="badge ka">Kurzarbeit</span></div>
-    <div class="kachel zu"><div class="nr">03</div><b>Tippbetrieb zu Selbsthaltung</b><p>folgt</p></div>
+    <div class="kachel" data-go="t03"><div class="nr">03</div><b>Tippbetrieb zu Selbsthaltung</b><p>Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN – mit Simulator und Übungen</p><span class="badge">aktuell</span></div>
     <div class="kachel zu"><div class="nr">04</div><b>Wendeschütz und Schützverriegelung</b><p>folgt</p></div>
     <div class="kachel zu"><div class="nr">05</div><b>Abschlussaufgabe Torsteuerung · SEE Electrical</b><p>folgt</p></div>
   </div>
@@ -376,7 +392,93 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
   <button class="btn sek" data-go="quiz" data-filter="02">Quiz Thema 02</button>
 </section>
 
-<section id="t03"><h2>03 Tippbetrieb zu Selbsthaltung</h2><div class="hinweis">Dieser Abschnitt folgt nach der Kurzarbeit.</div></section>
+<section id="t03">
+  <h2>03 Tippbetrieb zu Selbsthaltung</h2>
+  <p><span class="badge">02 c Grundschaltungen</span><span class="badge">03 a Infoblatt Tippbetrieb zu Selbsthaltung</span><span class="badge">03 b Kundenauftrag Raupengarage</span></p>
+
+  <div class="karte">
+    <h3>1 Der Kundenauftrag: Lüftung der Pistenraupengarage</h3>
+    <p>Herr Rohweider vom Skigebiet schreibt: Der Lüftermotor in der Pistenraupengarage läuft nur, solange der Auszubildende den Taster S1 gedrückt hält. Der Motor soll nach einem <b>kurzen</b> Tastendruck weiterlaufen. Ausschalten würde er „über den Not-Aus“ – oder gibt es eine bessere Lösung?</p>
+    <div class="zwei">
+      <div>
+        <h4 style="margin:.3em 0">Was Sie klären müssen</h4>
+        <ol>
+          <li>Wie heißt die bestehende Schaltung, und warum bleibt der Motor nicht an?</li>
+          <li>Wie muss der <b>Steuerstromkreis</b> erweitert werden?</li>
+          <li>Wie schaltet man im Normalbetrieb aus – und wofür ist der Not-Halt da?</li>
+          <li>Muss der <b>Hauptstromkreis</b> geändert werden?</li>
+          <li>E-Mail an den Kunden: Lösung kurz und verständlich erklären.</li>
+        </ol>
+      </div>
+      <div class="tech"><b>Denkanstöße (keine Lösung):</b><br>
+        • Ein Taster springt nach dem Loslassen zurück. Welches Bauteil „merkt sich“ dann, dass eingeschaltet wurde?<br>
+        • Welchen freien Kontakt des Schützes Q1 können Sie dafür nutzen (Funktionsziffern)?<br>
+        • Ein Not-Halt ist für den Notfall. Ist er als normaler Aus-Schalter gedacht?<br>
+        • Schauen Sie in Thema 02 auf den Hauptstromkreis des Laufbandmotors: Muss sich dort für die Selbsthaltung etwas ändern?</div>
+    </div>
+  </div>
+
+  <div class="karte">
+    <h3>2 Simulator: vier Grundschaltungen im Steuerstromkreis</h3>
+    <p>Wählen Sie eine Schaltung und drücken Sie die Taster. Rot und bewegt: Hier fließt Strom. Mit „Taster festhalten“ bleiben Taster gedrückt, bis Sie erneut klicken – so können Sie S1 und S2 <b>gleichzeitig</b> betätigen.</p>
+    <div class="filter" id="s3Modus">
+      <button class="btn" data-m="tipp">a) Tippbetrieb</button>
+      <button class="btn sek" data-m="halt">b) Selbsthaltung (Kundenidee mit Not-Halt)</button>
+      <button class="btn sek" data-m="aus">c) Selbsthaltung mit Vorrang AUS</button>
+      <button class="btn sek" data-m="ein">d) Selbsthaltung mit Vorrang EIN</button>
+    </div>
+    <div class="zwei">
+      <div class="fig" id="s3Plan"></div>
+      <div>
+        <div id="s3Knoepfe" style="margin:6px 0"></div>
+        <label style="font-size:.9rem"><input type="checkbox" id="s3Fest"> Taster festhalten (für gleichzeitiges Drücken)</label>
+        <div class="fig" id="s3Motor"></div>
+        <div class="tech" id="s3Text"></div>
+      </div>
+    </div>
+    <h4>Wertetabelle der gewählten Schaltung</h4>
+    <div id="s3Tabelle"></div>
+  </div>
+
+  <div class="karte">
+    <h3>3 Die Schaltungen im Vergleich</h3>
+    <table>
+      <tr><th>Schaltung</th><th>Aufbau im Steuerstromkreis</th><th>Verhalten</th><th>Einsatz</th></tr>
+      <tr><td><b>Tippbetrieb</b></td><td>EIN-Taster S1 (Schließer) in Reihe mit der Spule Q1</td><td>Q1 ist nur angezogen, solange S1 gedrückt ist</td><td>Einrichten, Positionieren, Kran „tippen“</td></tr>
+      <tr><td><b>Selbsthaltung</b></td><td>Schließer <b>Q1 13-14</b> parallel zu S1</td><td>Nach Loslassen von S1 hält sich Q1 über den eigenen Kontakt</td><td>Dauerbetrieb: Lüfter, Pumpe, Förderband</td></tr>
+      <tr><td><b>Vorrang AUS</b></td><td>AUS-Taster S2 (Öffner) <b>vor</b> der Parallelschaltung aus S1 und Q1 13-14</td><td>S1 und S2 gleichzeitig: Q1 fällt ab bzw. zieht nicht an</td><td><b>Standardschaltung</b>: Im Zweifel schaltet die Anlage ab (sicherer Zustand)</td></tr>
+      <tr><td><b>Vorrang EIN</b></td><td>S2 (Öffner) nur im Selbsthaltezweig, in Reihe mit Q1 13-14; S1 direkt zur Spule</td><td>S1 und S2 gleichzeitig: Q1 zieht an bzw. bleibt angezogen</td><td>selten: wenn ungewolltes Abschalten gefährlich wäre (z. B. Lüftung, Kühlung)</td></tr>
+    </table>
+    <div class="merke"><b>Merke:</b> Der Selbsthaltekontakt ist ein <b>Schließer des eigenen Schützes</b> (13-14) und liegt <b>parallel zum EIN-Taster</b>. Ob Vorrang AUS oder EIN gilt, entscheidet nur, <b>wo der AUS-Taster sitzt</b>: vor der Parallelschaltung (AUS) oder im Selbsthaltezweig (EIN).</div>
+    <div class="zwei">
+      <div class="tech"><b>Zweite Bedienstelle:</b> Ein weiterer <b>EIN-Taster</b> (S3) kommt <b>parallel</b> zu S1 (ODER). Ein weiterer <b>AUS-Taster</b> (S4) kommt als Öffner <b>in Reihe</b> zu S2 (UND).</div>
+      <div class="tech"><b>Warum ist der AUS-Taster ein Öffner?</b> Bricht ein Draht im AUS-Kreis, fällt Q1 ab, die Anlage geht in den sicheren Zustand. Ein Schließer als AUS-Taster würde bei Drahtbruch gar nicht mehr abschalten.</div>
+    </div>
+    <div class="hinweis"><b>Not-Halt ist kein Betriebs-Aus.</b> Der Not-Halt (Pilzdrucktaster, rastend, Öffner) wirkt zusätzlich in Reihe und ist für den Notfall da. Zum normalen Ausschalten gehört ein eigener AUS-Taster.</div>
+    <div class="merke"><b>Hauptstromkreis:</b> Er bleibt bei allen vier Schaltungen <b>gleich</b> (L1/L2/L3 → Hauptkontakte von Q1 → Motor). Geändert wird nur der Steuerstromkreis.</div>
+  </div>
+
+  <div class="karte">
+    <h3>4 Übung A: Welche Schaltung ist das?</h3>
+    <p>Alle Kontakte sind im unbetätigten Zustand gezeichnet. Erkennen Sie die Schaltung?</p>
+    <div class="zwei"><div class="fig" id="uaPlan"></div><div><div id="uaOpt"></div><div class="erkl" id="uaErkl"></div><button class="btn" id="uaNeu" style="margin-top:8px">Nächste Schaltung</button><p id="uaStand" style="color:var(--grau);font-size:.9rem"></p></div></div>
+  </div>
+
+  <div class="karte">
+    <h3>5 Übung B: Was macht Q1?</h3>
+    <p>Gehen Sie die Handlungen der Reihe nach im Kopf durch (Q1 ist zu Beginn abgefallen). Ist Q1 am Ende angezogen oder abgefallen?</p>
+    <div class="zwei"><div class="fig" id="ubPlan"></div><div><div id="ubAufgabe"></div><div id="ubOpt"></div><div class="erkl" id="ubErkl"></div><button class="btn" id="ubNeu" style="margin-top:8px">Nächste Aufgabe</button><p id="ubStand" style="color:var(--grau);font-size:.9rem"></p></div></div>
+  </div>
+
+  <div class="karte">
+    <h3>6 Übung C: Selbst zeichnen</h3>
+    <p>Zeichnen Sie den Steuerstromlaufplan in aufgelöster Darstellung auf Papier (24 V DC, oben +24 V, unten 0 V, Kontakte unbetätigt, Funktionsziffern eintragen). Erst danach die Lösung aufdecken.</p>
+    <div id="ucListe"></div>
+  </div>
+
+  <button class="btn" data-go="karten" data-filter="03">Lernkarten Thema 03</button>
+  <button class="btn sek" data-go="quiz" data-filter="03">Quiz Thema 03</button>
+</section>
 <section id="t04"><h2>04 Wendeschützschaltung · Schützverriegelung</h2><div class="hinweis">Dieser Abschnitt folgt.</div></section>
 <section id="t05"><h2>05 Abschlussaufgabe Torsteuerung · SEE Electrical</h2><div class="hinweis">Dieser Abschnitt folgt.</div></section>
 
@@ -387,6 +489,7 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
     <button class="btn" data-f="alle">Alle</button>
     <button class="btn sek" data-f="01">Thema 01</button>
     <button class="btn sek" data-f="02">Thema 02</button>
+    <button class="btn sek" data-f="03">Thema 03</button>
   </div>
   <div class="faecher">
     <div class="fach f1">Fach 1 · neu / nicht gewusst<b id="n1">0</b></div>
@@ -409,11 +512,12 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 
 <!-- ================= QUIZ ================= -->
 <section id="quiz">
-  <h2>Quiz zur Kurzarbeit</h2>
+  <h2>Quiz zur Selbstkontrolle</h2>
   <div class="filter" id="qFilter">
-    <button class="btn" data-f="alle">Gemischt (Thema 01 + 02)</button>
+    <button class="btn" data-f="alle">Gemischt (alle Themen)</button>
     <button class="btn sek" data-f="01">Thema 01</button>
     <button class="btn sek" data-f="02">Thema 02</button>
+    <button class="btn sek" data-f="03">Thema 03</button>
   </div>
   <div class="balken"><div id="qBalken" style="width:0"></div></div>
   <p id="qStand" style="color:var(--grau)"></p>
@@ -864,7 +968,17 @@ const KARTEN=[
 ['02','Nennen Sie die Bauteile eines Schützes.','Spule mit Spulenanschluss, Eisenkern, Anker, Rückstellfeder, bewegliche Schaltstücke, Öffner, Schließer, Kurzschlussring'],
 ['02','Nennen Sie <b>mögliche Fehlerquellen</b> eines defekten Schützes.','Spule defekt, Steuerspannung fehlt, Kontakte verschweißt/verklebt oder abgebrannt, Isolation defekt, lose Klemmen, Anker blockiert'],
 ['02','Was müssen Sie beim <b>Austausch</b> eines Schützes beachten?','Spannungsfrei arbeiten (5 Sicherheitsregeln) · richtiges Schütz (Spulenspannung, Stromart, Kontaktbestückung, Bemessungsstrom) · danach Isolations- und Funktionsprüfung'],
-['02','Nennen Sie die <b>5 Sicherheitsregeln</b>.','1. Freischalten 2. Gegen Wiedereinschalten sichern 3. Spannungsfreiheit feststellen 4. Erden und kurzschließen 5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken']
+['02','Nennen Sie die <b>5 Sicherheitsregeln</b>.','1. Freischalten 2. Gegen Wiedereinschalten sichern 3. Spannungsfreiheit feststellen 4. Erden und kurzschließen 5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken'],['03','Was ist <b>Tippbetrieb</b>?','Das Schütz ist nur angezogen, <b>solange der Taster gedrückt</b> ist. Loslassen → Spule stromlos → Schütz fällt ab.'],
+['03','Was ist eine <b>Selbsthaltung</b>?','Ein <b>Schließer des eigenen Schützes (Q1 13-14)</b> liegt parallel zum EIN-Taster. Nach dem Loslassen fließt der Spulenstrom über diesen Kontakt weiter.'],
+['03','Wo liegt der Selbsthaltekontakt und welche Funktionsziffern hat er?','Parallel zum EIN-Taster S1. Es ist ein Hilfsschließer des Schützes, z. B. <b>13-14</b>.'],
+['03','Woran erkennen Sie <b>Vorrang AUS</b> im Stromlaufplan?','Der AUS-Taster (Öffner) liegt <b>vor</b> der Parallelschaltung aus EIN-Taster und Selbsthaltekontakt.'],
+['03','Woran erkennen Sie <b>Vorrang EIN</b> im Stromlaufplan?','Der AUS-Taster liegt <b>nur im Selbsthaltezweig</b> (in Reihe mit Q1 13-14). Der EIN-Taster führt direkt zur Spule.'],
+['03','S1 (EIN) und S2 (AUS) werden gleichzeitig gedrückt. Was passiert bei Vorrang AUS, was bei Vorrang EIN?','Vorrang AUS: Q1 <b>fällt ab</b> bzw. zieht nicht an.<br>Vorrang EIN: Q1 <b>zieht an</b> bzw. bleibt angezogen.'],
+['03','Welche Variante ist die Standardschaltung und warum?','<b>Vorrang AUS</b>: Bei Unklarheit schaltet die Anlage ab und geht in den sicheren Zustand.'],
+['03','Wie schließen Sie einen <b>zweiten EIN-Taster</b> und einen <b>zweiten AUS-Taster</b> an?','Zweiter EIN-Taster (Schließer) <b>parallel</b> zu S1. Zweiter AUS-Taster (Öffner) <b>in Reihe</b> zu S2.'],
+['03','Warum wird der AUS-Taster als <b>Öffner</b> ausgeführt?','<b>Drahtbruchsicherheit</b>: Bricht die Leitung, fällt das Schütz ab. Mit einem Schließer könnte man bei Drahtbruch nicht mehr ausschalten.'],
+['03','Darf der Not-Halt zum normalen Ausschalten benutzt werden?','Nein. Der Not-Halt ist nur für den Notfall. Für den Betrieb gehört ein eigener <b>AUS-Taster</b> in die Schaltung.'],
+['03','Ändert sich beim Umbau von Tippbetrieb auf Selbsthaltung der <b>Hauptstromkreis</b>?','Nein. Hauptstromkreis (L1/L2/L3 → Hauptkontakte Q1 → Motor) bleibt gleich. Geändert wird nur der <b>Steuerstromkreis</b>.']
 ];
 const LS='tfe1sur_skilift_karten_v1';
 let fachVon={};try{fachVon=JSON.parse(localStorage.getItem(LS))||{};}catch(e){fachVon={};}
@@ -927,7 +1041,21 @@ const QUIZ=[
 ['02','Wie werden die Hauptkontakte eines Leistungsschützes bezeichnet?',['11-12, 21-22, 31-32','1-2, 3-4, 5-6 bzw. L1-T1, L2-T2, L3-T3','A1-A2','13-14 und 21-22'],1,'Hauptkontakte haben nur eine Ziffer bzw. L/T-Bezeichnungen.'],
 ['02','Das Schütz zieht beim Laufband nicht mehr an. Was ist eine mögliche Ursache?',['Kontakte verschweißt','Spule unterbrochen oder Steuerspannung fehlt','Motor zu klein','Öffner ist geschlossen'],1,'Zieht das Schütz nicht an, liegt der Fehler im Steuerkreis oder an der Spule. Verschweißte Kontakte führen dazu, dass es nicht abschaltet.'],
 ['02','Was müssen Sie beim Austausch eines Schützes zuerst tun?',['das neue Schütz einbauen','die Anlage nach den 5 Sicherheitsregeln freischalten','eine Isolationsmessung unter Spannung','den Not-Halt überbrücken'],1,'Vor jeder Arbeit: freischalten, gegen Wiedereinschalten sichern, Spannungsfreiheit feststellen usw.'],
-['02','Welche Angabe muss beim Ersatzschütz unbedingt übereinstimmen?',['die Farbe des Gehäuses','Spulenspannung und Stromart','der Hersteller','das Baujahr'],1,'Falsche Spulenspannung oder Stromart: Das Schütz zieht nicht an oder die Spule brennt durch. Außerdem müssen Kontaktbestückung und Bemessungsstrom passen.']
+['02','Welche Angabe muss beim Ersatzschütz unbedingt übereinstimmen?',['die Farbe des Gehäuses','Spulenspannung und Stromart','der Hersteller','das Baujahr'],1,'Falsche Spulenspannung oder Stromart: Das Schütz zieht nicht an oder die Spule brennt durch. Außerdem müssen Kontaktbestückung und Bemessungsstrom passen.'],
+['03','Der Lüfter läuft nur, solange S1 gedrückt ist. Wie heißt diese Schaltung?',['Selbsthaltung','Tippbetrieb','Vorrang AUS','Verriegelung'],1,'Ohne Selbsthaltekontakt bleibt das Schütz nur angezogen, solange der Taster betätigt ist: Tippbetrieb.'],
+['03','Welcher Kontakt sorgt für die Selbsthaltung?',['ein Öffner des Schützes (21-22) in Reihe zur Spule','ein Schließer des Schützes (13-14) parallel zum EIN-Taster','ein Schließer des Schützes in Reihe zum AUS-Taster','der Not-Halt'],1,'Der Hilfsschließer 13-14 des eigenen Schützes überbrückt den EIN-Taster.'],
+['03','Bei einer Selbsthaltung mit Vorrang AUS werden S1 (EIN) und S2 (AUS) gleichzeitig gedrückt. Was passiert?',['Q1 zieht an.','Q1 fällt ab bzw. zieht nicht an.','Die Sicherung F1 löst aus.','Q1 flattert.'],1,'S2 liegt vor der Parallelschaltung und unterbricht den gesamten Stromweg.'],
+['03','Bei einer Selbsthaltung mit Vorrang EIN ist Q1 angezogen. S1 und S2 werden gleichzeitig gedrückt. Was passiert?',['Q1 fällt ab.','Q1 bleibt angezogen.','Q1 fällt ab und zieht wieder an.','F1 löst aus.'],1,'Der Strom fließt über S1 direkt zur Spule. S2 unterbricht nur den Selbsthaltezweig.'],
+['03','Vorrang EIN, Q1 ist angezogen. Man drückt S1 und S2 gleichzeitig und lässt beide gleichzeitig los. Wie ist Q1 danach?',['angezogen','abgefallen'],0,'Während beide gedrückt sind, hält S1 die Spule. Beim Loslassen schließt S2 wieder, Q1 13-14 ist noch geschlossen: Die Selbsthaltung greift.'],
+['03','Wo sitzt der AUS-Taster bei Vorrang AUS?',['parallel zum EIN-Taster','in Reihe vor der Parallelschaltung aus EIN-Taster und Selbsthaltekontakt','nur im Selbsthaltezweig','im Hauptstromkreis'],1,'Vor der Parallelschaltung unterbricht er immer, auch wenn S1 gedrückt ist.'],
+['03','Q1 soll von zwei Stellen eingeschaltet werden können. Wie schließen Sie den zweiten EIN-Taster S3 an?',['in Reihe zu S1','parallel zu S1','in Reihe zu S2','parallel zu S2'],1,'EIN-Taster werden parallel geschaltet (ODER-Verknüpfung).'],
+['03','Q1 soll von zwei Stellen ausgeschaltet werden können. Wie schließen Sie den zweiten AUS-Taster S4 an?',['als Öffner in Reihe zu S2','als Öffner parallel zu S2','als Schließer parallel zu S1','als Schließer in Reihe zu S2'],0,'AUS-Taster sind Öffner in Reihe (UND-Verknüpfung): Jeder einzelne unterbricht.'],
+['03','Warum ist Vorrang AUS die Standardschaltung?',['weil sie weniger Kontakte braucht','weil die Anlage bei gleichzeitiger Betätigung in den sicheren Zustand geht','weil Vorrang EIN verboten ist','weil der Motor dann schneller anläuft'],1,'Im Zweifel aus: Das schützt Menschen und Anlage.'],
+['03','Der Kunde will die Lüftung im Normalbetrieb über den Not-Halt ausschalten. Was antworten Sie?',['Das ist in Ordnung.','Der Not-Halt ist nur für Notfälle. Für den Betrieb wird ein eigener AUS-Taster (Öffner) eingebaut.','Der Not-Halt muss dafür als Schließer ausgeführt werden.','Dafür muss der Hauptstromkreis geändert werden.'],1,'Not-Halt: nur im Notfall, rastend, Öffner. Betriebsmäßiges Ausschalten mit AUS-Taster.'],
+['03','Muss beim Umbau von Tippbetrieb auf Selbsthaltung der Hauptstromkreis des Lüftermotors geändert werden?',['Ja, es kommt ein weiterer Hauptkontakt dazu.','Nein, nur der Steuerstromkreis ändert sich.','Ja, der Motor braucht einen eigenen Taster.','Ja, die Sicherung muss größer werden.'],1,'Der Hauptstromkreis bleibt gleich, der Selbsthaltekontakt ist ein Hilfskontakt im Steuerstromkreis.'],
+['03','Meldeleuchte P5 soll leuchten, wenn S8 NICHT betätigt und gleichzeitig S9 betätigt ist. Welche Schaltung passt?',['S8 Öffner und S9 Schließer in Reihe','S8 Schließer und S9 Öffner in Reihe','S8 Öffner und S9 Schließer parallel','S8 und S9 als Schließer parallel'],0,'„nicht betätigt“ → Öffner, „betätigt“ → Schließer, „und gleichzeitig“ → Reihe.'],
+['03','Meldeleuchte P6 soll leuchten, wenn S7 NICHT betätigt ist und S5 ODER S6 betätigt ist. Welche Schaltung passt?',['S7 Öffner in Reihe mit der Parallelschaltung aus S5 und S6 (Schließer)','S5, S6, S7 als Schließer in Reihe','S7 Schließer parallel zu S5 und S6','S5 und S6 Öffner in Reihe mit S7 Schließer'],0,'ODER → parallel, UND → Reihe, NICHT → Öffner.'],
+['03','Warum wird der AUS-Taster als Öffner ausgeführt?',['Öffner sind billiger.','Bei Drahtbruch fällt das Schütz ab: drahtbruchsicher.','Öffner haben größere Kontakte.','Damit der Taster rastet.'],1,'Ein unterbrochener AUS-Kreis schaltet ab – die Anlage geht in den sicheren Zustand.']
 ];
 let qListe=[],qPos=0,qPunkte=0,qFilter='alle';
 function startQuiz(f){qFilter=f||qFilter;document.querySelectorAll('#qFilter button').forEach(b=>b.className='btn'+(b.dataset.f===qFilter?'':' sek'));
@@ -952,6 +1080,158 @@ function zeigeFrage(){
   });
 }
 startQuiz('alle');
+
+/* ================= THEMA 03: Tippbetrieb zu Selbsthaltung ================= */
+(function(){
+const NAMEN={tipp:'Tippbetrieb',halt:'Selbsthaltung (nur Not-Halt zum Ausschalten)',aus:'Selbsthaltung mit Vorrang AUS',ein:'Selbsthaltung mit Vorrang EIN'};
+// Kontakt mit Schaltzustand (bet = betätigt bzw. Schütz angezogen)
+function kz(x,y,art,n1,n2,akt,bz,bet,bzRechts){
+  let g=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+17}" ${S}/><line x1="${x}" y1="${y+33}" x2="${x}" y2="${y+50}" ${S}/>`;
+  let mx;const my=y+24;
+  if(art==='NO'){ if(bet){g+=`<line x1="${x}" y1="${y+33}" x2="${x-3}" y2="${y+16}" ${S}/>`;mx=x-2;} else {g+=`<line x1="${x}" y1="${y+33}" x2="${x-11}" y2="${y+15}" ${S}/>`;mx=x-6;} }
+  else { g+=`<line x1="${x}" y1="${y+17}" x2="${x+9}" y2="${y+17}" ${S}/>`; if(bet){g+=`<line x1="${x}" y1="${y+33}" x2="${x-10}" y2="${y+16}" ${S}/>`;mx=x-5;} else {g+=`<line x1="${x}" y1="${y+33}" x2="${x+12}" y2="${y+13}" ${S}/>`;mx=x+5;} }
+  g+=T(x+(art==='NO'?6:16),y+12,n1,'start',11)+T(x+(art==='NO'?6:16),y+48,n2,'start',11);
+  if(akt){const ax=x-34;g+=`<line x1="${ax+6}" y1="${my}" x2="${mx}" y2="${my}" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="4 3"/>`+betaet(akt,ax,my);}
+  if(bz){ if(bzRechts) g+=T(x+(art==='NO'?24:30),y+29,bz,'start',12); else g+=T(x-(akt?44:16),y+29,bz,'end',12); }
+  return g;
+}
+const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${S}/>`;
+const P=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#1b2630"/>`;
+const ST=(d,an)=>`<path class="strom${an?' an':''}" d="${d}"/>`;
+/* Steuerstromlaufplan; z = {s1,s2,s0,q}; leer = nur Plan ohne Zustand */
+function plan(m,z,mitStrom=true){
+  z=z||{s1:0,s2:0,s0:0,q:0};const q=mitStrom&&z.q;const X=120,XP=210,H=380;
+  let g=`<line x1="40" y1="20" x2="270" y2="20" ${S}/><line x1="40" y1="${H-20}" x2="270" y2="${H-20}" ${S}/>${T(36,24,'+24 V','end')}${T(36,H-16,'0 V','end')}${P(X,20)}${P(X,H-20)}`;
+  g+=sich(X,20,'-F1');
+  const spuleY=262;
+  const spuleG=`<rect x="${X-14}" y="${spuleY+12}" width="28" height="18" fill="${q?'#fdecea':'#fff'}" stroke="none"/>`+spule(X,spuleY,'-Q1');
+  let strom='';
+  if(m==='tipp'){
+    g+=L(X,58,X,110)+kz(X,110,'NO','3','4','druck','-S1',z.s1)+L(X,160,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
+    strom=ST(`M${X} 20 V${H-20}`,q);
+  } else if(m==='halt'||m==='aus'){
+    const nc=m==='halt'?kz(X,70,'NC','1','2','pilz','-S0',z.s0):kz(X,70,'NC','1','2','druck','-S2',z.s2);
+    g+=L(X,58,X,70)+nc+L(X,120,X,150)+P(X,150)+L(X,150,XP,150)+kz(X,150,'NO','3','4','druck','-S1',z.s1)+kz(XP,150,'NO','13','14',null,'-Q1',z.q,true)+L(X,200,XP,200)+P(X,200)+L(X,200,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
+    strom=ST(`M${X} 20 V150`,q)+ST(`M${X} 150 V200`,q&&z.s1)+ST(`M${X} 150 H${XP} V200 H${X}`,q)+ST(`M${X} 200 V${H-20}`,q);
+  } else { // ein
+    g+=L(X,58,X,90)+P(X,90)+L(X,90,XP,90)+kz(X,90,'NO','3','4','druck','-S1',z.s1)+L(X,140,X,210)+kz(XP,90,'NC','1','2','druck','-S2',z.s2,)+L(XP,140,XP,150)+kz(XP,150,'NO','13','14',null,'-Q1',z.q,true)+L(XP,200,XP,210)+L(X,210,XP,210)+P(X,210)+L(X,210,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
+    strom=ST(`M${X} 20 V90`,q)+ST(`M${X} 90 V210`,q&&z.s1)+ST(`M${X} 90 H${XP} V210 H${X}`,q&&!z.s2)+ST(`M${X} 210 V${H-20}`,q);
+  }
+  return svg(300,H,g+strom);
+}
+window.sur3Plan=plan;
+/* Logik */
+function schritt(m,z){
+  if(m==='tipp') z.q=z.s1?1:0;
+  else if(m==='halt') z.q=(!z.s0&&(z.s1||z.q))?1:0;
+  else if(m==='aus') z.q=(!z.s2&&(z.s1||z.q))?1:0;
+  else z.q=(z.s1||(!z.s2&&z.q))?1:0;
+  return z;
+}
+/* ---------- Simulator ---------- */
+let M='tipp',Z={s1:0,s2:0,s0:0,q:0};
+const $=id=>document.getElementById(id);
+function motor(an){
+  let b='';for(let i=0;i<3;i++){const w=i*120;b+=`<path d="M0 0 Q 14 -6 22 -20 Q 6 -16 0 0" fill="#90a4ae" stroke="#1b2630" stroke-width="1" transform="rotate(${w})"/>`;}
+  return svg(220,120,`<circle cx="60" cy="60" r="40" fill="#fff" stroke="#1b2630" stroke-width="2"/><g transform="translate(60 60)"><g class="rotor${an?' an':''}">${b}<circle r="4" fill="#1b2630"/></g></g>${T(60,113,'Lüfter M1','middle',11)}<rect x="115" y="40" width="98" height="40" rx="6" fill="${an?'#e8f5e9':'#f1f3f4'}" stroke="${an?'#2e7d32':'#9aa5b1'}"/>${T(164,57,'Q1','middle',12)}${T(164,73,an?'angezogen':'abgefallen','middle',12,an?'#2e7d32':'#5f6b76')}`);
+}
+const TEXTE={
+ tipp:'<b>Tippbetrieb:</b> Q1 zieht nur an, solange S1 gedrückt ist. Loslassen → S1 öffnet → Spule stromlos → Q1 fällt ab, der Lüfter bleibt stehen. Genau das ist das Problem in der Raupengarage.',
+ halt:'<b>Selbsthaltung:</b> Nach dem Drücken von S1 schließt der Hilfskontakt <b>Q1 13-14</b> parallel zu S1. Lässt man S1 los, fließt der Strom über 13-14 weiter. Ausschalten geht hier nur über den Not-Halt S0 – im Normalbetrieb nicht zulässig. Ein eigener AUS-Taster fehlt.',
+ aus:'<b>Vorrang AUS:</b> S2 (Öffner) liegt <b>vor</b> der Parallelschaltung. Werden S1 und S2 gleichzeitig gedrückt, ist der Stromweg an S2 unterbrochen: Q1 fällt ab bzw. zieht gar nicht an. Probieren Sie es mit „Taster festhalten“.',
+ ein:'<b>Vorrang EIN:</b> S2 (Öffner) liegt nur im Selbsthaltezweig. Werden S1 und S2 gleichzeitig gedrückt, fließt der Strom direkt über S1: Q1 bleibt angezogen. Erst wenn S1 losgelassen ist, schaltet S2 ab.'};
+function knopf(id,txt,an,rast){return `<button class="btn${an?'':' sek'}" id="${id}" style="touch-action:none;user-select:none">${txt}${rast?(an?' (verriegelt)':''):(an?' – gedrückt':'')}</button>`;}
+function zeichne(){
+  $('s3Plan').innerHTML=plan(M,Z);
+  let k=knopf('k3S1','S1 EIN',Z.s1);
+  if(M==='aus'||M==='ein')k+=knopf('k3S2','S2 AUS',Z.s2);
+  if(M==='halt')k+=knopf('k3S0','S0 Not-Halt',Z.s0,true);
+  k+=`<button class="btn sek" id="k3Reset">Zurücksetzen</button>`;
+  $('s3Knoepfe').innerHTML=k;
+  $('s3Motor').innerHTML=motor(Z.q);
+  $('s3Text').innerHTML=TEXTE[M];
+  binde('k3S1','s1');binde('k3S2','s2');
+  const s0=$('k3S0');if(s0)s0.onclick=()=>{Z.s0=Z.s0?0:1;schritt(M,Z);zeichne();};
+  $('k3Reset').onclick=()=>{Z={s1:0,s2:0,s0:0,q:0};zeichne();};
+}
+function binde(id,key){
+  const b=$(id);if(!b)return;
+  if($('s3Fest').checked){b.onclick=()=>{Z[key]=Z[key]?0:1;schritt(M,Z);zeichne();};return;}
+  const ab=e=>{e.preventDefault();Z[key]=1;schritt(M,Z);zeichne();const neu=$(id);if(neu)neu.setPointerCapture&&e.pointerId!==undefined&&neu.setPointerCapture(e.pointerId);};
+  b.onpointerdown=ab;
+}
+document.addEventListener('pointerup',()=>{ if($('s3Fest')&&!$('s3Fest').checked&&(Z.s1||Z.s2)){Z.s1=0;Z.s2=0;schritt(M,Z);zeichne();} });
+$('s3Fest').onchange=()=>{Z.s1=0;Z.s2=0;schritt(M,Z);zeichne();};
+function tabelle(){
+  let h='';
+  if(M==='tipp'){h=`<table style="max-width:420px"><tr><th>S1</th><th>Q1</th></tr><tr><td>nicht gedrückt</td><td>abgefallen</td></tr><tr><td>gedrückt</td><td><b>angezogen</b></td></tr></table>`;}
+  else if(M==='halt'){h=`<table style="max-width:560px"><tr><th>Handlung</th><th>Q1 vorher abgefallen</th><th>Q1 vorher angezogen</th></tr>`+
+    [['S1 kurz drücken',{s1:1}],['nichts betätigt',{}],['Not-Halt S0 betätigt',{s0:1}]].map(([t,e])=>{const r=[0,1].map(q=>{const z=schritt(M,Object.assign({s1:0,s2:0,s0:0,q},e));return z.q?'<b>angezogen</b>':'abgefallen';});return `<tr><td>${t}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`;}).join('')+'</table>';}
+  else{h=`<table style="max-width:640px"><tr><th>S1 (EIN)</th><th>S2 (AUS)</th><th>Q1 vorher abgefallen</th><th>Q1 vorher angezogen</th></tr>`+
+    [[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>{const r=[0,1].map(q=>schritt(M,{s1:a,s2:b,s0:0,q}).q?'<b>angezogen</b>':'abgefallen');const mark=a&&b?' style="background:#fff8e1"':'';return `<tr${mark}><td>${a?'gedrückt':'–'}</td><td>${b?'gedrückt':'–'}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`;}).join('')+'</table><p style="font-size:.85rem;color:var(--grau)">Gelb: Hier unterscheiden sich Vorrang AUS und Vorrang EIN.</p>';}
+  $('s3Tabelle').innerHTML=h;
+}
+document.querySelectorAll('#s3Modus button').forEach(b=>b.onclick=()=>{M=b.dataset.m;Z={s1:0,s2:0,s0:0,q:0};document.querySelectorAll('#s3Modus button').forEach(x=>x.className='btn'+(x===b?'':' sek'));zeichne();tabelle();});
+zeichne();tabelle();
+
+/* ---------- Übung A: Schaltung erkennen ---------- */
+let ua={r:0,n:0,akt:null,fertig:false};
+const MODI=['tipp','halt','aus','ein'];
+function uaNeu(){
+  let m;do{m=MODI[Math.floor(Math.random()*4)];}while(m===ua.akt&&Math.random()<0.8);
+  ua.akt=m;ua.fertig=false;
+  $('uaPlan').innerHTML=plan(m,null,false);
+  $('uaOpt').innerHTML=mischen(MODI.slice()).map(x=>`<button class="opt" data-m="${x}">${NAMEN[x]}</button>`).join('');
+  $('uaErkl').style.display='none';
+  $('uaOpt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(ua.fertig)return;ua.fertig=true;ua.n++;const ok=b.dataset.m===ua.akt;if(ok)ua.r++;
+    $('uaOpt').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.m===ua.akt)o.classList.add('richtig');});if(!ok)b.classList.add('falsch');
+    const tipp={tipp:'Nur S1 in Reihe mit der Spule, kein Selbsthaltekontakt.',halt:'Selbsthaltekontakt Q1 13-14 parallel zu S1, zum Ausschalten nur der Not-Halt S0 (Pilztaster).',aus:'Der AUS-Taster S2 liegt vor der Parallelschaltung aus S1 und Q1 13-14.',ein:'Der AUS-Taster S2 liegt nur im Selbsthaltezweig, S1 führt direkt zur Spule.'};
+    $('uaErkl').style.display='block';$('uaErkl').innerHTML=(ok?'<b>Richtig.</b> ':'<b>Leider falsch.</b> ')+tipp[ua.akt];
+    $('uaStand').textContent=`richtig: ${ua.r} von ${ua.n}`;
+  });
+}
+$('uaNeu').onclick=uaNeu;uaNeu();
+
+/* ---------- Übung B: Was macht Q1? ---------- */
+const AKT={S1k:['S1 kurz drücken und loslassen',[{s1:1},{s1:0}]],S2k:['S2 kurz drücken und loslassen',[{s2:1},{s2:0}]],S12:['S1 und S2 gleichzeitig drücken und gleichzeitig loslassen',[{s1:1,s2:1},{s1:0,s2:0}]],S0:['Not-Halt S0 betätigen und wieder entriegeln',[{s0:1},{s0:0}]],S1g:['S1 drücken und gedrückt halten',[{s1:1}]],S12g:['S1 und S2 gleichzeitig drücken und gedrückt halten',[{s1:1,s2:1}]]};
+const ERLAUBT={tipp:['S1k','S1g'],halt:['S1k','S0','S1g'],aus:['S1k','S2k','S12','S12g','S1g'],ein:['S1k','S2k','S12','S12g','S1g']};
+let ub={r:0,n:0,fertig:false,loes:0};
+function ubNeu(){
+  const m=['tipp','halt','aus','aus','ein','ein'][Math.floor(Math.random()*6)];
+  const n=m==='tipp'?1+Math.floor(Math.random()*2):2+Math.floor(Math.random()*2);
+  const seq=[];for(let i=0;i<n;i++){let a=ERLAUBT[m].filter(x=>(x!=='S1g'&&x!=='S12g')||i===n-1);seq.push(a[Math.floor(Math.random()*a.length)]);}
+  let z={s1:0,s2:0,s0:0,q:0};const log=[];
+  seq.forEach(a=>{AKT[a][1].forEach(e=>{Object.assign(z,e);schritt(m,z);});log.push(`${AKT[a][0]} → Q1 ${z.q?'<b>angezogen</b>':'abgefallen'}`);});
+  ub.loes=z.q;ub.fertig=false;
+  $('ubPlan').innerHTML=plan(m,null,false);
+  $('ubAufgabe').innerHTML=`<p><b>${NAMEN[m]}</b></p><ol>${seq.map(a=>`<li>${AKT[a][0]}</li>`).join('')}</ol>`;
+  $('ubOpt').innerHTML=`<button class="opt" data-v="1">Q1 ist angezogen (Lüfter läuft)</button><button class="opt" data-v="0">Q1 ist abgefallen (Lüfter steht)</button>`;
+  $('ubErkl').style.display='none';
+  $('ubOpt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(ub.fertig)return;ub.fertig=true;ub.n++;const ok=+b.dataset.v===ub.loes;if(ok)ub.r++;
+    $('ubOpt').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.v===ub.loes)o.classList.add('richtig');});if(!ok)b.classList.add('falsch');
+    $('ubErkl').style.display='block';$('ubErkl').innerHTML=(ok?'<b>Richtig.</b>':'<b>Leider falsch.</b>')+' Schritt für Schritt:<ol>'+log.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+    $('ubStand').textContent=`richtig: ${ub.r} von ${ub.n}`;
+  });
+}
+$('ubNeu').onclick=ubNeu;ubNeu();
+
+/* ---------- Übung C: Zeichenaufträge ---------- */
+function planZwei(){ // Vorrang AUS mit zweiter Bedienstelle: S2, S4 in Reihe; S1 || S3 || Q1
+  const X=100,X2=180,X3=260,H=430;let g=`<line x1="40" y1="20" x2="300" y2="20" ${S}/><line x1="40" y1="${H-20}" x2="300" y2="${H-20}" ${S}/>${T(36,24,'+24 V','end')}${T(36,H-16,'0 V','end')}${P(X,20)}${P(X,H-20)}`;
+  g+=sich(X,20,'-F1')+L(X,58,X,70)+kz(X,70,'NC','1','2','druck','-S2',0)+L(X,120,X,130)+kz(X,130,'NC','1','2','druck','-S4',0)+L(X,180,X,200)+P(X,200)+L(X,200,X3,200)
+   +kz(X,200,'NO','3','4','druck','-S1',0)+kz(X2,200,'NO','3','4','druck','-S3',0)+kz(X3,200,'NO','13','14',null,'-Q1',0,true)+L(X,250,X3,250)+P(X,250)+L(X,250,X,312)+spule(X,312,'-Q1')+L(X,354,X,H-20);
+  return svg(330,H,g);
+}
+const UC=[['a','Tippbetrieb: S1 EIN-Taster, Q1 Hauptschütz',()=>plan('tipp',null,false)],
+ ['b','Selbsthaltung mit Vorrang AUS: S1 EIN-Taster, S2 AUS-Taster, Q1 mit Schließer 13-14',()=>plan('aus',null,false)],
+ ['c','Selbsthaltung mit Vorrang EIN: S1 EIN-Taster, S2 AUS-Taster, Q1 mit Schließer 13-14',()=>plan('ein',null,false)],
+ ['d','Vorrang AUS mit zwei Bedienstellen: zusätzlich EIN-Taster S3 und AUS-Taster S4',planZwei]];
+$('ucListe').innerHTML=UC.map(([n,t])=>`<div class="karte" style="margin:8px 0"><b>${n})</b> ${t}<br><button class="btn sek" data-uc="${n}" style="margin-top:6px">Lösung aufdecken</button><div class="fig" id="uc_${n}" style="display:none"></div></div>`).join('');
+$('ucListe').querySelectorAll('[data-uc]').forEach(b=>b.onclick=()=>{const n=b.dataset.uc,f=$('uc_'+n);if(f.style.display==='none'){f.innerHTML=UC.find(x=>x[0]===n)[2]();f.style.display='block';b.textContent='Lösung ausblenden';}else{f.style.display='none';b.textContent='Lösung aufdecken';}});
+})();
+
 </script>
 </body>
 </html>
