@@ -101,6 +101,7 @@ html[data-theme=dark] [style*="color:#1f4e79"]{color:#a8c7e4!important}
 html[data-theme=dark] [style*="color:#2e7d32"]{color:#a4daa7!important}
 html[data-theme=dark] [style*="color:#8a4b00"]{color:#facf9d!important}
 html[data-theme=dark] [style*="color:#c0392b"]{color:#dc887f!important}
+html[data-theme=dark] [style*="color:#ef6c00"]{color:#f7a664!important}
 html[data-theme=dark] [style*="background:#fafcfe"]{background:#161f28!important}
 html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:#1c1f25;color:#e6e8eb;border-color:#59606b}html[data-theme=dark] input::placeholder{color:#7d838c}html[data-theme=dark] a{color:#90caf9}html[data-theme=dark] main svg:not(.icon):not([width="16"]):not([width="20"]):not([width="24"]),html[data-theme=dark] canvas{background-color:#fff;border-radius:6px;filter:brightness(.92)}html[data-theme=dark] header img,html[data-theme=dark] header .logo{background:#fff;border-radius:8px;padding:3px 6px}html[data-theme=dark] header .logo svg{background:none;filter:none}
 .themaknopf{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:18px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap}header .themaknopf{margin-left:auto}.themaknopf.schwebend{position:fixed;top:8px;right:10px;z-index:99;background:rgba(255,255,255,.92);color:#202124}html[data-theme=dark] .themaknopf.schwebend{background:rgba(28,31,37,.92);color:#e6e8eb}@media print{.themaknopf{display:none}}
@@ -420,7 +421,7 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
 
   <div class="karte">
     <h3>2 Simulator: vier Grundschaltungen im Steuerstromkreis</h3>
-    <p>Wählen Sie eine Schaltung und drücken Sie die Taster. Rot und bewegt: Hier fließt Strom. Mit „Taster festhalten“ bleiben Taster gedrückt, bis Sie erneut klicken – so können Sie S1 und S2 <b>gleichzeitig</b> betätigen.</p>
+    <p>Wählen Sie eine Schaltung und drücken Sie die Taster. Rot und bewegt: Hier fließt Strom. Mit „Taster festhalten“ bleiben Taster gedrückt, bis Sie erneut klicken – so können Sie S1 und S2 <b>gleichzeitig</b> betätigen. Betätigte Taster sind im Schaltbild <b style="color:#ef6c00">orange</b> und eingedrückt dargestellt.</p>
     <div class="filter" id="s3Modus">
       <button class="btn" data-m="tipp">a) Tippbetrieb</button>
       <button class="btn sek" data-m="halt">b) Selbsthaltung (Kundenidee mit Not-Halt)</button>
@@ -1086,12 +1087,20 @@ startQuiz('alle');
 const NAMEN={tipp:'Tippbetrieb',halt:'Selbsthaltung (nur Not-Halt zum Ausschalten)',aus:'Selbsthaltung mit Vorrang AUS',ein:'Selbsthaltung mit Vorrang EIN'};
 // Kontakt mit Schaltzustand (bet = betätigt bzw. Schütz angezogen)
 function kz(x,y,art,n1,n2,akt,bz,bet,bzRechts){
+  /* betätigter Taster (akt gesetzt und bet=1): deutlich orange, Betätiger eingedrückt, Hinweis „gedrückt“/„gehalten“ */
+  const hand=!!(akt&&bet), O='stroke="#ef6c00" stroke-width="3" fill="none" stroke-linecap="round"', K=hand?O:S;
   let g=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+17}" ${S}/><line x1="${x}" y1="${y+33}" x2="${x}" y2="${y+50}" ${S}/>`;
   let mx;const my=y+24;
-  if(art==='NO'){ if(bet){g+=`<line x1="${x}" y1="${y+33}" x2="${x-3}" y2="${y+16}" ${S}/>`;mx=x-2;} else {g+=`<line x1="${x}" y1="${y+33}" x2="${x-11}" y2="${y+15}" ${S}/>`;mx=x-6;} }
-  else { g+=`<line x1="${x}" y1="${y+17}" x2="${x+9}" y2="${y+17}" ${S}/>`; if(bet){g+=`<line x1="${x}" y1="${y+33}" x2="${x-10}" y2="${y+16}" ${S}/>`;mx=x-5;} else {g+=`<line x1="${x}" y1="${y+33}" x2="${x+12}" y2="${y+13}" ${S}/>`;mx=x+5;} }
+  if(art==='NO'){ if(bet){g+=`<line x1="${x}" y1="${y+33}" x2="${x}" y2="${y+17}" ${K}/>`;mx=x;} else {g+=`<line x1="${x}" y1="${y+33}" x2="${x-11}" y2="${y+15}" ${S}/>`;mx=x-6;} }
+  else { g+=`<line x1="${x}" y1="${y+17}" x2="${x+9}" y2="${y+17}" ${S}/>`; if(bet){g+=`<line x1="${x}" y1="${y+33}" x2="${x-12}" y2="${y+16}" ${K}/>`;mx=x-6;} else {g+=`<line x1="${x}" y1="${y+33}" x2="${x+12}" y2="${y+13}" ${S}/>`;mx=x+5;} }
   g+=T(x+(art==='NO'?6:16),y+12,n1,'start',11)+T(x+(art==='NO'?6:16),y+48,n2,'start',11);
-  if(akt){const ax=x-34;g+=`<line x1="${ax+6}" y1="${my}" x2="${mx}" y2="${my}" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="4 3"/>`+betaet(akt,ax,my);}
+  if(akt){
+    if(hand){const ax=x-26;
+      g+=`<line x1="${ax+6}" y1="${my}" x2="${mx}" y2="${my}" stroke="#ef6c00" stroke-width="2" stroke-dasharray="4 3"/>`+betaet(akt,ax,my).replace(/stroke="#1b2630"/g,'stroke="#ef6c00"')
+        +`<path d="M${ax-16} ${my} h10 m-4 -4 l4 4 l-4 4" stroke="#ef6c00" stroke-width="2" fill="none"/>`
+        +T(ax-2,my-13,(document.getElementById('s3Fest')&&document.getElementById('s3Fest').checked)?'gehalten':'gedrückt','middle',10,'#ef6c00');
+    } else {const ax=x-34;g+=`<line x1="${ax+6}" y1="${my}" x2="${mx}" y2="${my}" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="4 3"/>`+betaet(akt,ax,my);}
+  }
   if(bz){ if(bzRechts) g+=T(x+(art==='NO'?24:30),y+29,bz,'start',12); else g+=T(x-(akt?44:16),y+29,bz,'end',12); }
   return g;
 }
