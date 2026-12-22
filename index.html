@@ -84,6 +84,15 @@ svg{max-width:100%;height:auto}
 @keyframes dreh{to{transform:rotate(360deg)}}
 .rotor{transform-box:fill-box;transform-origin:center}
 .rotor.an{animation:dreh 1s linear infinite}
+/* Thema 04 */
+.fluss4{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:4 10;animation:fluss .8s linear infinite}
+.rotor.an.links{animation-direction:reverse}
+.bandlauf.an{animation:band .9s linear infinite}.bandlauf.an.links{animation-direction:reverse}
+@keyframes band{to{stroke-dashoffset:-24}}
+.breit{overflow-x:auto;text-align:center;margin:10px 0}.breit svg{max-width:100%;min-width:560px}
+#t04 .opt:disabled{color:inherit}#t04 .zwei>*{min-width:0}#t04 .btn{max-width:100%}
+@media(max-width:700px){#t04 table{display:block;overflow-x:auto}#t04 .karte{padding:14px 12px}}
+#t04 select{font-size:1rem;padding:5px 8px;margin:6px 14px 0 4px}
 footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 .schritte{counter-reset:s;list-style:none;padding:0}
 .schritte li{counter-increment:s;margin:8px 0;padding-left:42px;position:relative}
@@ -124,7 +133,7 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
   <button data-s="t01">01 Bauteile · Steuern/Regeln</button>
   <button data-s="t02">02 Schütz</button>
   <button data-s="t03">03 Selbsthaltung</button>
-  <button data-s="t04" class="zu">04 Wendeschütz</button>
+  <button data-s="t04">04 Wendeschütz</button>
   <button data-s="t05" class="zu">05 Torsteuerung</button>
   <button data-s="karten">Lernkarten</button>
   <button data-s="quiz">Quiz</button>
@@ -134,7 +143,7 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
 <!-- ================= START ================= -->
 <section id="start" class="aktiv">
   <h2>Willkommen zur Lern-App Skilift-Steuerung</h2>
-  <div class="hinweis"><b>Aktuell: Thema 03 Tippbetrieb zu Selbsthaltung.</b> Üben Sie mit dem Simulator den Unterschied zwischen Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN. Die Themen 01 und 02 (Kurzarbeit Schütz) bleiben zum Wiederholen freigeschaltet.</div>
+  <div class="hinweis"><b>Aktuell: Thema 03 Tippbetrieb zu Selbsthaltung.</b> Üben Sie mit dem Simulator den Unterschied zwischen Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN. <b>Neu: Thema 04 Wendeschützschaltung.</b> Es baut auf der Selbsthaltung auf, bearbeiten Sie also zuerst Thema 03. Die Themen 01 und 02 bleiben zum Wiederholen freigeschaltet.</div>
   <div class="karte">
     <h3>So bereiten Sie sich vor</h3>
     <ol class="schritte">
@@ -149,7 +158,7 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
     <div class="kachel" data-go="t01"><div class="nr">01</div><b>Bauteile der VPS · Steuern und Regeln</b><p>Schließer, Öffner, Betätigungsarten, Kennbuchstaben, Steuerstromlaufplan, offene und geschlossene Wirkungskette</p><span class="badge ka">Kurzarbeit</span></div>
     <div class="kachel" data-go="t02"><div class="nr">02</div><b>Schütz</b><p>Haupt- und Hilfsschütz, Aufbau, Funktionsweise, Kontaktbezeichnungen, Fehlersuche und Austausch</p><span class="badge ka">Kurzarbeit</span></div>
     <div class="kachel" data-go="t03"><div class="nr">03</div><b>Tippbetrieb zu Selbsthaltung</b><p>Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN – mit Simulator und Übungen</p><span class="badge">aktuell</span></div>
-    <div class="kachel zu"><div class="nr">04</div><b>Wendeschütz und Schützverriegelung</b><p>folgt</p></div>
+    <div class="kachel" data-go="t04"><div class="nr">04</div><b>Wendeschütz und Schützverriegelung</b><p>Rechtslauf und Linkslauf, zwei Motoren, ein Motor mit zwei Schützen, Verriegelung – in fünf Schritten mit Simulator</p><span class="badge">neu</span></div>
     <div class="kachel zu"><div class="nr">05</div><b>Abschlussaufgabe Torsteuerung · SEE Electrical</b><p>folgt</p></div>
   </div>
   <div class="karte">
@@ -480,7 +489,185 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
   <button class="btn" data-go="karten" data-filter="03">Lernkarten Thema 03</button>
   <button class="btn sek" data-go="quiz" data-filter="03">Quiz Thema 03</button>
 </section>
-<section id="t04"><h2>04 Wendeschützschaltung · Schützverriegelung</h2><div class="hinweis">Dieser Abschnitt folgt.</div></section>
+<section id="t04">
+  <h2>04 Wendeschützschaltung · Schützverriegelung</h2>
+  <p><span class="badge">04 a Infoblatt Wendeschützschaltung</span><span class="badge">04 b Kundenauftrag Liftbetrieb</span></p>
+  <div class="filter schritt4" id="s4Schritte">
+    <button class="btn" data-n="1">1 Rechtslauf und Linkslauf</button>
+    <button class="btn sek" data-n="2">2 Zwei Motoren</button>
+    <button class="btn sek" data-n="3">3 Ein Motor, zwei Schütze</button>
+    <button class="btn sek" data-n="4">4 Steuerstromkreis und Verriegelung</button>
+    <button class="btn sek" data-n="5">5 Üben</button>
+  </div>
+
+  <!-- Schritt 1 -->
+  <div class="s4" data-n="1">
+  <div class="karte">
+    <h3>Der Kundenauftrag: Kinderförderband</h3>
+    <p>Ein Skigebiet braucht eine Steuerung für ein Kinderförderband. Ein Drehstromasynchronmotor (DASM) treibt es an. Das Band soll <b>vorwärts</b> (Rechtslauf) und <b>rückwärts</b> (Linkslauf) fahren. Rechts, links und Stopp werden von der Talstation aus bedient, und ein Kurzschluss beim Umschalten muss ausgeschlossen sein.</p>
+    <p>Sie lösen den Auftrag in vier Schritten: Zuerst klären Sie, wovon die Drehrichtung abhängt. Dann schließen Sie zwei Motoren an, einen für jede Richtung. Danach fällt der zweite Motor weg, und zum Schluss folgt der Steuerstromkreis.</p>
+  </div>
+  <div class="karte">
+    <h3>Wovon hängt die Drehrichtung ab?</h3>
+    <p>Die drei Außenleiter erreichen ihren Höchstwert nacheinander. In jeder Spule entsteht dabei ein Magnetpol, der mit dem Strom größer und kleiner wird und zwischen Nord und Süd wechselt. Die stärksten Pole wandern im Kreis: Das ist das <b>Drehfeld</b>. Vertauschen Sie Außenleiter und beobachten Sie den Magneten in der Mitte.</p>
+    <div class="filter" id="dfKnoepfe">
+      <button class="btn sek" data-t="01">L1 und L2 tauschen</button>
+      <button class="btn sek" data-t="12">L2 und L3 tauschen</button>
+      <button class="btn sek" data-t="02">L1 und L3 tauschen</button>
+      <button class="btn sek" data-t="z">Alle drei weiterschieben</button>
+      <button class="btn sek" data-t="0">Grundzustand</button>
+      <button class="btn sek" data-t="p" id="dfPause">Pause</button>
+    </div>
+    <div class="zwei">
+      <div class="fig" id="dfFig"></div>
+      <div>
+        <div id="dfText"></div>
+        <div class="fig" id="dfZeit"></div>
+        <label for="dfF" style="font-size:.9rem">Frequenz am Frequenzumrichter</label>
+        <input type="range" id="dfF" min="5" max="50" step="5" value="25" style="width:100%">
+        <div id="dfWerte" style="font-size:.9rem"></div>
+      </div>
+    </div>
+    <div class="tech"><b>Warum dreht sich der Läufer?</b> Ungleiche Pole ziehen sich an, gleiche stoßen sich ab. Der Nordpol des Läufers wird zu den Südpolen des Ständers gezogen und vom Nordpol weggedrückt. Wandern die Pole weiter, dreht er sich mit.</div>
+    <p style="font-size:.85rem;color:var(--grau)">Vereinfachtes Modell mit drei Spulen und einem Polpaar, stark verlangsamt, Blick auf das Wellenende (Antriebsseite), Netz mit Rechtsdrehfeld. Der Läufer ist hier ein <b>Dauermagnet</b> wie beim Synchronmotor. Beim <b>Asynchronmotor</b> des Förderbands wird er erst durch Induktion magnetisch und dreht etwas langsamer als das Drehfeld (Schlupf). Die Drehrichtung ändert man bei beiden gleich. Die Drehzahl hängt von der Frequenz ab, der Umrichter führt die Spannung mit.</p>
+  </div>
+  <div class="karte">
+    <table>
+      <tr><th></th><th>U1</th><th>V1</th><th>W1</th><th>Drehrichtung (Blick auf das Wellenende)</th></tr>
+      <tr><td><b>Rechtslauf</b></td><td>L1</td><td>L2</td><td>L3</td><td>im Uhrzeigersinn ↻ · Band vorwärts</td></tr>
+      <tr><td><b>Linkslauf</b></td><td>L3</td><td>L2</td><td>L1</td><td>gegen den Uhrzeigersinn ↺ · Band rückwärts</td></tr>
+    </table>
+    <div class="merke"><b>Merke:</b> Zum Ändern der Drehrichtung werden <b>genau zwei Außenleiter</b> der Motorzuleitung vertauscht. Welche zwei, ist egal. Werden alle drei weitergeschoben, bleibt die Drehrichtung gleich.</div>
+  </div>
+  </div>
+
+  <!-- Schritt 2 -->
+  <div class="s4" data-n="2" hidden>
+  <div class="karte">
+    <h3>Zwei Motoren: M1 läuft rechts, M2 läuft links</h3>
+    <p>Noch keine Wendeschützschaltung: Jeder Motor hat seine eigene Sicherung, sein eigenes Schütz und sein eigenes Motorschutzrelais. M1 ist fertig angeschlossen und läuft <b>rechts</b>. Schließen Sie M2 so an, dass er <b>links</b> läuft.</p>
+    <div class="tech"><b>Ihre Aufgabe:</b> Welcher Außenleiter kommt an welche Klemme von M2?<br>
+      <label>U1 <select id="k4U"></select></label>
+      <label>V1 <select id="k4V"></select></label>
+      <label>W1 <select id="k4W"></select></label>
+    </div>
+    <div><button class="btn sek" id="z4Q1">Q1 einschalten</button><button class="btn sek" id="z4Q2">Q2 einschalten</button></div>
+    <div id="z4Text"></div>
+    <div class="breit" id="z4Plan"></div>
+    <p style="font-size:.85rem;color:var(--grau)">Farbig: Leitung steht unter Spannung (L1 braun, L2 schwarz, L3 grau). Bewegt: Hier fließt Strom. Hellgrau: spannungslos.</p>
+  </div>
+  <div class="karte">
+    <h3>Was fällt auf?</h3>
+    <ul>
+      <li>Beide Motoren sind gleich gebaut. Nur die <b>Reihenfolge der Außenleiter</b> ist verschieden.</li>
+      <li>Q1 und Q2 dürfen hier gleichzeitig eingeschaltet sein, denn die beiden Motorleitungen haben keine Verbindung miteinander.</li>
+      <li>Ein Förderband hat aber nur <b>eine</b> Antriebswelle. Ein zweiter Motor wäre teuer und müsste immer mitlaufen.</li>
+    </ul>
+    <p><b>Idee für Schritt 3:</b> M2 weglassen und den Abgang von Q2 an M1 anschließen.</p>
+  </div>
+  </div>
+
+  <!-- Schritt 3 -->
+  <div class="s4" data-n="3" hidden>
+  <div class="karte">
+    <h3>Ein Motor, zwei Schütze: der Hauptstromkreis</h3>
+    <p>M2 entfällt und mit ihm F2 und B2. Beide Schütze speisen jetzt denselben Motor. <b>Q1</b> gibt die Außenleiter unverändert weiter, <b>Q2</b> vertauscht L1 und L3.</p>
+    <div class="filter" id="e4Umbau"><button class="btn sek" data-u="zwei">vorher: zwei Motoren</button><button class="btn" data-u="ein">nachher: ein Motor</button></div>
+    <div><button class="btn sek" id="e4Q1">Q1 einschalten</button><button class="btn sek" id="e4Q2">Q2 einschalten</button><button class="btn sek" id="e4Reset">Zurücksetzen</button></div>
+    <div id="e4Text"></div>
+    <div class="breit" id="e4Plan"></div>
+  </div>
+  <div class="karte">
+    <table>
+      <tr><th>Eingeschaltet</th><th>U1</th><th>V1</th><th>W1</th><th>Motor M1</th></tr>
+      <tr><td>nur Q1</td><td>L1</td><td>L2</td><td>L3</td><td>Rechtslauf, Band vorwärts</td></tr>
+      <tr><td>nur Q2</td><td>L3</td><td>L2</td><td>L1</td><td>Linkslauf, Band rückwärts</td></tr>
+      <tr><td>keines</td><td>–</td><td>–</td><td>–</td><td>steht</td></tr>
+      <tr><td><b>beide</b></td><td colspan="3"><b>L1 und L3 direkt verbunden</b></td><td><b>Kurzschluss</b></td></tr>
+    </table>
+    <div class="hinweis"><b>Q1 und Q2 dürfen nie gleichzeitig angezogen sein.</b> Sonst sind L1 und L3 über die Hauptkontakte beider Schütze direkt verbunden: ein Kurzschluss zwischen zwei Außenleitern. F1 löst aus, und die Hauptkontakte können dabei verschweißen. Wie man das verhindert, zeigt Schritt 4.</div>
+  </div>
+  </div>
+
+  <!-- Schritt 4 -->
+  <div class="s4" data-n="4" hidden>
+  <div class="karte">
+    <h3>Der Steuerstromkreis: zwei Selbsthaltungen</h3>
+    <p>Jede Drehrichtung bekommt eine Selbsthaltung, wie Sie sie aus Thema 03 kennen. Not-Halt S0 und AUS-Taster S1 liegen davor und schalten beide ab. Vergleichen Sie die Ausbaustufen a) bis c) und versuchen Sie jedes Mal, beide Schütze gleichzeitig einzuschalten. Der Zusatz d) zeigt den Richtungswechsel ohne AUS-Taster.</p>
+    <div class="filter" id="s4Modus">
+      <button class="btn" data-m="ohne">a) ohne Verriegelung</button>
+      <button class="btn sek" data-m="schuetz">b) mit Schützverriegelung</button>
+      <button class="btn sek" data-m="taster">c) zusätzlich Tasterverriegelung</button>
+      <button class="btn sek" data-m="direkt">d) Zusatz: direktes Umschalten</button>
+    </div>
+    <div id="s4Knoepfe" style="margin:6px 0"></div>
+    <label style="font-size:.9rem"><input type="checkbox" id="s4Fest"> Taster festhalten (für gleichzeitiges Drücken)</label>
+    <div id="s4Zl"></div>
+    <div class="tech" id="s4Text" aria-live="polite"></div>
+    <div class="breit" id="s4Plan"></div>
+    <div class="fig" id="s4Band"></div>
+    <details><summary><b>Hauptstromkreis dazu anzeigen</b></summary><div class="breit" id="s4Haupt"></div></details>
+  </div>
+  <div class="karte">
+    <h3>Rechtslauf und Linkslauf Schritt für Schritt</h3>
+    <p>Gilt für Stufe b) mit Schützverriegelung.</p>
+    <div class="zwei">
+      <div><h4 style="margin:.3em 0">Rechtslauf: S2 drücken</h4>
+        <ol>
+          <li>Strom fließt über S2 und den Öffner <b>Q2 21-22</b> zur Spule Q1.</li>
+          <li>Q1 zieht an.</li>
+          <li>Der Öffner <b>Q1 21-22</b> öffnet und sperrt den Strompfad von Q2.</li>
+          <li><b>Q1 13-14</b> schließt: Selbsthaltung. S2 kann losgelassen werden.</li>
+          <li><b>Q1 33-34</b> schließt: Meldeleuchte P1 leuchtet.</li>
+          <li>Die Hauptkontakte von Q1 schließen: Der Motor läuft rechts.</li>
+        </ol></div>
+      <div><h4 style="margin:.3em 0">Linkslauf: S3 drücken</h4>
+        <ol>
+          <li>Strom fließt über S3 und den Öffner <b>Q1 21-22</b> zur Spule Q2.</li>
+          <li>Q2 zieht an.</li>
+          <li>Der Öffner <b>Q2 21-22</b> öffnet und sperrt den Strompfad von Q1.</li>
+          <li><b>Q2 13-14</b> schließt: Selbsthaltung. S3 kann losgelassen werden.</li>
+          <li><b>Q2 33-34</b> schließt: Meldeleuchte P2 leuchtet.</li>
+          <li>Die Hauptkontakte von Q2 schließen: L1 und L3 sind getauscht, der Motor läuft links.</li>
+        </ol></div>
+    </div>
+    <div class="merke"><b>Merke:</b> Bei der <b>Schützverriegelung</b> liegt ein <b>Öffner (21-22) des einen Schützes im Strompfad der Spule des anderen Schützes</b>. Solange ein Schütz angezogen ist, kann das andere nicht anziehen.</div>
+    <table>
+      <tr><th>Verriegelung</th><th>Aufbau</th><th>Wirkung</th></tr>
+      <tr><td><b>Schützverriegelung</b></td><td>Öffner 21-22 von Q2 vor Spule Q1 und umgekehrt</td><td>Richtungswechsel nur über AUS (S1)</td></tr>
+      <tr><td><b>Tasterverriegelung</b></td><td>Öffner von S3 im Pfad von Q1 und Öffner von S2 im Pfad von Q2</td><td>Beide Taster gleichzeitig: kein Schütz zieht an. Direktes Umschalten ist möglich (Zusatz d)</td></tr>
+      <tr><td><b>mechanische Verriegelung</b></td><td>Sperre zwischen den beiden Schützen</td><td>zusätzlicher Schutz, der Anker des zweiten Schützes wird blockiert</td></tr>
+    </table>
+    <div class="hinweis"><b>Zusatz d) Direktes Umschalten:</b> Mit Schütz- und Tasterverriegelung zusammen kann man die Drehrichtung wechseln, ohne S1 zu drücken. Das spart Zeit, belastet aber Motor, Getriebe und Netz: Der noch drehende Motor wird mit hohem Strom abgebremst. Bei großen Antrieben baut man deshalb eine Umschaltpause ein, z. B. mit einem Zeitrelais. <b>Für das Kinderförderband ist direktes Umschalten nicht geeignet</b>, weil Personen auf dem Band stürzen können. Hier gilt: erst S1, Stillstand abwarten, dann die andere Richtung.</div>
+    <div class="hinweis"><b>Die Tasterverriegelung ersetzt die Schützverriegelung nicht.</b> Verschweißen die Hauptkontakte eines Schützes, bleibt es angezogen. Nur sein eigener Öffner sperrt dann noch das andere Schütz.</div>
+    <p style="font-size:.9rem;color:var(--grau)">Hinweis zu den Bezeichnungen: Im Infoblatt 04 a heißt die Sicherung im Steuerstromkreis F1. Hier heißt sie F2, weil F1 schon im Hauptstromkreis vorkommt. B1 95-96 ist der Öffner des Motorschutzrelais. Er schaltet bei Überlast ab und ist im Infoblatt noch nicht eingezeichnet.</p>
+  </div>
+  </div>
+
+  <!-- Schritt 5 -->
+  <div class="s4" data-n="5" hidden>
+  <div class="karte">
+    <h3>Übung A: Ablauf ordnen</h3>
+    <p>Das Band steht. Jemand drückt S3 (Linkslauf), lässt los und drückt später S1. Tippen Sie die Vorgänge in der richtigen Reihenfolge an.</p>
+    <div id="o4Liste"></div><p id="o4Erg" style="font-weight:600"></p><button class="btn sek" id="o4Neu">Neu mischen</button>
+  </div>
+  <div class="karte">
+    <h3>Übung B: Was macht der Motor?</h3>
+    <p>Schaltung mit <b>Schützverriegelung</b>, zu Beginn steht der Motor. Gehen Sie die Handlungen im Kopf durch.</p>
+    <div id="b4Aufgabe"></div><div id="b4Opt"></div><div class="erkl" id="b4Erkl"></div>
+    <button class="btn" id="b4Neu" style="margin-top:8px">Nächste Aufgabe</button><p id="b4Stand" style="color:var(--grau);font-size:.9rem"></p>
+  </div>
+  <div class="karte">
+    <h3>Übung C: Fehlersuche am Förderband</h3>
+    <div id="f4Aufgabe"></div><div id="f4Opt"></div><div class="erkl" id="f4Erkl"></div>
+    <button class="btn" id="f4Neu" style="margin-top:8px">Nächster Fall</button><p id="f4Stand" style="color:var(--grau);font-size:.9rem"></p>
+  </div>
+  <button class="btn" data-go="karten" data-filter="04">Lernkarten Thema 04</button>
+  <button class="btn sek" data-go="quiz" data-filter="04">Quiz Thema 04</button>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:12px"><button class="btn sek" id="s4Zur">Zurück</button><button class="btn" id="s4Vor">Weiter</button></div>
+</section>
 <section id="t05"><h2>05 Abschlussaufgabe Torsteuerung · SEE Electrical</h2><div class="hinweis">Dieser Abschnitt folgt.</div></section>
 
 <!-- ================= LERNKARTEN ================= -->
@@ -491,6 +678,7 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
     <button class="btn sek" data-f="01">Thema 01</button>
     <button class="btn sek" data-f="02">Thema 02</button>
     <button class="btn sek" data-f="03">Thema 03</button>
+    <button class="btn sek" data-f="04">Thema 04</button>
   </div>
   <div class="faecher">
     <div class="fach f1">Fach 1 · neu / nicht gewusst<b id="n1">0</b></div>
@@ -519,6 +707,7 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
     <button class="btn sek" data-f="01">Thema 01</button>
     <button class="btn sek" data-f="02">Thema 02</button>
     <button class="btn sek" data-f="03">Thema 03</button>
+    <button class="btn sek" data-f="04">Thema 04</button>
   </div>
   <div class="balken"><div id="qBalken" style="width:0"></div></div>
   <p id="qStand" style="color:var(--grau)"></p>
@@ -979,7 +1168,19 @@ const KARTEN=[
 ['03','Wie schließen Sie einen <b>zweiten EIN-Taster</b> und einen <b>zweiten AUS-Taster</b> an?','Zweiter EIN-Taster (Schließer) <b>parallel</b> zu S1. Zweiter AUS-Taster (Öffner) <b>in Reihe</b> zu S2.'],
 ['03','Warum wird der AUS-Taster als <b>Öffner</b> ausgeführt?','<b>Drahtbruchsicherheit</b>: Bricht die Leitung, fällt das Schütz ab. Mit einem Schließer könnte man bei Drahtbruch nicht mehr ausschalten.'],
 ['03','Darf der Not-Halt zum normalen Ausschalten benutzt werden?','Nein. Der Not-Halt ist nur für den Notfall. Für den Betrieb gehört ein eigener <b>AUS-Taster</b> in die Schaltung.'],
-['03','Ändert sich beim Umbau von Tippbetrieb auf Selbsthaltung der <b>Hauptstromkreis</b>?','Nein. Hauptstromkreis (L1/L2/L3 → Hauptkontakte Q1 → Motor) bleibt gleich. Geändert wird nur der <b>Steuerstromkreis</b>.']
+['03','Ändert sich beim Umbau von Tippbetrieb auf Selbsthaltung der <b>Hauptstromkreis</b>?','Nein. Hauptstromkreis (L1/L2/L3 → Hauptkontakte Q1 → Motor) bleibt gleich. Geändert wird nur der <b>Steuerstromkreis</b>.'],
+['04','Wie ändert man die Drehrichtung eines Drehstromasynchronmotors?','Man vertauscht <b>genau zwei Außenleiter</b> der Motorzuleitung, z. B. L1 und L3. Welche zwei, ist egal.'],
+['04','Welche Außenleiter liegen bei <b>Rechtslauf</b> an U1, V1 und W1?','L1 an U1, L2 an V1, L3 an W1.<br>Blick auf das Wellenende: im Uhrzeigersinn (Netz mit Rechtsdrehfeld).'],
+['04','Alle drei Außenleiter werden um eine Klemme weitergeschoben. Was passiert mit der Drehrichtung?','Sie bleibt <b>gleich</b>. Die Reihenfolge der Höchstwerte ändert sich dadurch nicht.'],
+['04','Was ist eine <b>Wendeschützschaltung</b>?','Zwei Schütze schalten <b>einen</b> Motor: Q1 für Rechtslauf, Q2 mit zwei getauschten Außenleitern für Linkslauf.'],
+['04','Was passiert im Hauptstromkreis, wenn Q1 und Q2 gleichzeitig anziehen?','<b>Kurzschluss</b> zwischen den beiden getauschten Außenleitern (hier L1 und L3). F1 löst aus.'],
+['04','Was ist eine <b>Schützverriegelung</b> und wie wird sie verdrahtet?','Sie verhindert, dass beide Schütze zugleich anziehen. Ein <b>Öffner (21-22) von Q2</b> liegt vor der Spule Q1 und ein Öffner von Q1 vor der Spule Q2.'],
+['04','Was ist eine <b>Tasterverriegelung</b>?','Der EIN-Taster der einen Richtung unterbricht mit einem <b>Öffner</b> den Strompfad der anderen Richtung.'],
+['04','Warum reicht die Tasterverriegelung allein nicht aus?','Verschweißen die Hauptkontakte eines Schützes, bleibt es angezogen. Die Taster merken das nicht, der Öffner des Schützes schon.'],
+['04','Wie wechselt man bei reiner Schützverriegelung die Drehrichtung?','Erst <b>AUS (S1)</b> drücken, damit das angezogene Schütz abfällt. Dann den Taster der anderen Richtung drücken.'],
+['04','Welche Aufgaben haben die Hilfskontakte <b>13-14, 21-22 und 33-34</b> in der Wendeschützschaltung?','13-14: Selbsthaltung<br>21-22: Verriegelung des anderen Schützes<br>33-34: Meldeleuchte'],
+['04','Wo liegen Not-Halt S0 und AUS-Taster S1 und warum?','Als Öffner im <b>gemeinsamen Pfad</b> vor beiden Selbsthaltungen. So schalten sie jede Drehrichtung ab.'],
+['04','Was passiert beim <b>direkten Umschalten</b> von Rechts- auf Linkslauf (Schütz- und Tasterverriegelung)?','Der Öffner von S3 schaltet Q1 ab. Erst wenn Q1 abgefallen ist, schließt Q1 21-22 und Q2 zieht an. Der Motor wird mit hohem Strom abgebremst und läuft dann links.']
 ];
 const LS='tfe1sur_skilift_karten_v1';
 let fachVon={};try{fachVon=JSON.parse(localStorage.getItem(LS))||{};}catch(e){fachVon={};}
@@ -1056,7 +1257,22 @@ const QUIZ=[
 ['03','Muss beim Umbau von Tippbetrieb auf Selbsthaltung der Hauptstromkreis des Lüftermotors geändert werden?',['Ja, es kommt ein weiterer Hauptkontakt dazu.','Nein, nur der Steuerstromkreis ändert sich.','Ja, der Motor braucht einen eigenen Taster.','Ja, die Sicherung muss größer werden.'],1,'Der Hauptstromkreis bleibt gleich, der Selbsthaltekontakt ist ein Hilfskontakt im Steuerstromkreis.'],
 ['03','Meldeleuchte P5 soll leuchten, wenn S8 NICHT betätigt und gleichzeitig S9 betätigt ist. Welche Schaltung passt?',['S8 Öffner und S9 Schließer in Reihe','S8 Schließer und S9 Öffner in Reihe','S8 Öffner und S9 Schließer parallel','S8 und S9 als Schließer parallel'],0,'„nicht betätigt“ → Öffner, „betätigt“ → Schließer, „und gleichzeitig“ → Reihe.'],
 ['03','Meldeleuchte P6 soll leuchten, wenn S7 NICHT betätigt ist und S5 ODER S6 betätigt ist. Welche Schaltung passt?',['S7 Öffner in Reihe mit der Parallelschaltung aus S5 und S6 (Schließer)','S5, S6, S7 als Schließer in Reihe','S7 Schließer parallel zu S5 und S6','S5 und S6 Öffner in Reihe mit S7 Schließer'],0,'ODER → parallel, UND → Reihe, NICHT → Öffner.'],
-['03','Warum wird der AUS-Taster als Öffner ausgeführt?',['Öffner sind billiger.','Bei Drahtbruch fällt das Schütz ab: drahtbruchsicher.','Öffner haben größere Kontakte.','Damit der Taster rastet.'],1,'Ein unterbrochener AUS-Kreis schaltet ab – die Anlage geht in den sicheren Zustand.']
+['03','Warum wird der AUS-Taster als Öffner ausgeführt?',['Öffner sind billiger.','Bei Drahtbruch fällt das Schütz ab: drahtbruchsicher.','Öffner haben größere Kontakte.','Damit der Taster rastet.'],1,'Ein unterbrochener AUS-Kreis schaltet ab – die Anlage geht in den sicheren Zustand.'],
+['04','Wie kehrt man die Drehrichtung eines Drehstromasynchronmotors um?',['Zwei Außenleiter vertauschen','Alle drei Außenleiter weiterschieben','Einen Außenleiter und PE vertauschen','Die Spannung halbieren'],0,'Beim Tausch von zwei Außenleitern dreht sich das Drehfeld um. PE darf nie vertauscht werden.'],
+['04','Ein Motor läuft mit L1-L2-L3 an U1-V1-W1 rechts. Wie läuft er mit L2-L3-L1?',['links','rechts','gar nicht','abwechselnd rechts und links'],1,'Alle drei sind weitergeschoben, die Reihenfolge ist dieselbe: Rechtslauf.'],
+['04','Ein Motor läuft mit L1-L2-L3 an U1-V1-W1 rechts. Welche Belegung ergibt Linkslauf?',['L3-L1-L2','L2-L3-L1','L1-L3-L2','L1-L2-L3'],2,'Bei L1-L3-L2 sind genau zwei Außenleiter getauscht. L3-L1-L2 und L2-L3-L1 sind nur weitergeschoben.'],
+['04','U1 und V1 liegen versehentlich beide an L1, W1 liegt an L3. Was passiert beim Einschalten?',['Der Motor läuft links.','Der Motor läuft langsamer rechts.','Es entsteht kein Drehfeld, der Motor läuft nicht an.','L1 und L3 sind kurzgeschlossen.'],2,'Für ein Drehfeld braucht der Motor drei verschiedene Außenleiter. Ein Kurzschluss ist es nicht, denn zwischen L1 und L3 liegen die Wicklungen.'],
+['04','Zwei gleiche Motoren haben je ein eigenes Schütz. Dürfen beide Schütze gleichzeitig angezogen sein?',['Ja, die Motorleitungen sind nicht miteinander verbunden.','Nein, das ergibt immer einen Kurzschluss.','Nein, das verbietet die Schützverriegelung.','Ja, aber nur bei gleicher Drehrichtung.'],0,'Erst wenn beide Schütze auf denselben Motor arbeiten, entsteht die Kurzschlussgefahr.'],
+['04','In der Wendeschützschaltung tauscht Q2 die Leiter L1 und L3. Q1 und Q2 ziehen gleichzeitig an. Was passiert?',['Der Motor bleibt einfach stehen.','L1 und L3 werden kurzgeschlossen, F1 löst aus.','Der Motor läuft mit doppelter Drehzahl.','Die Sicherung im Steuerstromkreis löst aus.'],1,'Über die Hauptkontakte beider Schütze sind L1 und L3 direkt verbunden. Der Fehler liegt im Hauptstromkreis.'],
+['04','Welcher Kontakt verriegelt die Spule Q1?',['der Öffner 21-22 von Q2','der Öffner 21-22 von Q1','der Schließer 13-14 von Q2','der Schließer 33-34 von Q1'],0,'Der Öffner gehört immer dem anderen Schütz. Mit dem eigenen Öffner würde Q1 sich selbst abschalten und flattern.'],
+['04','Der Motor läuft rechts, die Schaltung hat nur eine Schützverriegelung. S3 (Links) wird gedrückt. Was passiert?',['Der Motor wechselt sofort auf Linkslauf.','Der Motor bleibt stehen.','Der Motor läuft weiter rechts.','F1 löst aus.'],2,'Der Öffner Q1 21-22 ist offen, Q2 bekommt keinen Strom. Erst nach S1 (AUS) ist der Wechsel möglich.'],
+['04','Wie viele Selbsthaltungen enthält der Steuerstromkreis der Wendeschützschaltung?',['keine','eine gemeinsame','zwei, eine je Drehrichtung','drei, eine je Außenleiter'],2,'Jede Drehrichtung hat einen EIN-Taster mit eigenem Selbsthaltekontakt 13-14.'],
+['04','Warum liegt der AUS-Taster S1 vor der Verzweigung zu S2 und S3?',['Damit er beide Drehrichtungen abschaltet','Damit er nur den Rechtslauf abschaltet','Damit er die Meldeleuchten einschaltet','Damit der Motor schneller anläuft'],0,'Der gemeinsame Pfad versorgt beide Selbsthaltungen. Ein Öffner dort wirkt auf Q1 und Q2.'],
+['04','Welchen Vorteil bringt die zusätzliche Tasterverriegelung?',['Der Not-Halt kann entfallen.','Beim gleichzeitigen Drücken von S2 und S3 zieht kein Schütz an.','Der Motor braucht keinen Überlastschutz mehr.','Die Schützverriegelung kann entfallen.'],1,'Jeder Taster unterbricht den Pfad der anderen Richtung. Die Schützverriegelung bleibt trotzdem nötig.'],
+['04','Die Hauptkontakte von Q1 sind verschweißt. Was verhindert jetzt, dass Q2 anzieht?',['der offene Öffner Q1 21-22','der Öffner im Taster S3','die Meldeleuchte P1','der Schließer Q2 13-14'],0,'Q1 bleibt angezogen, also bleibt auch sein Öffner 21-22 offen und sperrt die Spule Q2.'],
+['04','Der Kunde will beim Kinderförderband direkt von vorwärts auf rückwärts schalten. Was antworten Sie?',['Kein Problem, die Sicherung F1 schützt ja.','Besser erst stoppen: Ein plötzlicher Richtungswechsel gefährdet die Personen auf dem Band.','Das geht technisch mit keiner Schaltung.','Dafür braucht er einen zweiten Motor.'],1,'Mit Tasterverriegelung wäre es technisch möglich. Bei Personen auf dem Band ist der Weg über AUS sicherer, auch die Mechanik wird geschont.'],
+['04','Welche Aufgabe hat Q2 33-34 in der Schaltung?',['Selbsthaltung von Q2','Verriegelung von Q1','Meldeleuchte P2 einschalten','Überlastschutz des Motors'],2,'33-34 ist ein Schließer. Er schaltet die Meldeleuchte für Linkslauf.'],
+['04','Schütz- und Tasterverriegelung, der Motor läuft rechts. S3 wird gedrückt. Was passiert zuerst?',['Q2 zieht an, danach fällt Q1 ab.','Der Öffner von S3 unterbricht den Pfad von Q1, Q1 fällt ab.','Beide Schütze sind kurz gleichzeitig angezogen.','Nichts, zuerst muss S1 gedrückt werden.'],1,'Q2 kann erst anziehen, wenn Q1 abgefallen ist und sein Öffner 21-22 wieder geschlossen hat.']
 ];
 let qListe=[],qPos=0,qPunkte=0,qFilter='alle';
 function startQuiz(f){qFilter=f||qFilter;document.querySelectorAll('#qFilter button').forEach(b=>b.className='btn'+(b.dataset.f===qFilter?'':' sek'));
@@ -1098,7 +1314,7 @@ function kz(x,y,art,n1,n2,akt,bz,bet,bzRechts){
     if(hand){const ax=x-26;
       g+=`<line x1="${ax+6}" y1="${my}" x2="${mx}" y2="${my}" stroke="#ef6c00" stroke-width="2" stroke-dasharray="4 3"/>`+betaet(akt,ax,my).replace(/stroke="#1b2630"/g,'stroke="#ef6c00"')
         +`<path d="M${ax-16} ${my} h10 m-4 -4 l4 4 l-4 4" stroke="#ef6c00" stroke-width="2" fill="none"/>`
-        +T(ax-2,my-13,(document.getElementById('s3Fest')&&document.getElementById('s3Fest').checked)?'gehalten':'gedrückt','middle',10,'#ef6c00');
+        +T(ax-2,my-13,(document.getElementById(window.surFest||'s3Fest')||{}).checked?'gehalten':'gedrückt','middle',10,'#ef6c00');
     } else {const ax=x-34;g+=`<line x1="${ax+6}" y1="${my}" x2="${mx}" y2="${my}" stroke="#1b2630" stroke-width="1.5" stroke-dasharray="4 3"/>`+betaet(akt,ax,my);}
   }
   if(bz){ if(bzRechts) g+=T(x+(art==='NO'?24:30),y+29,bz,'start',12); else g+=T(x-(akt?44:16),y+29,bz,'end',12); }
@@ -1128,7 +1344,7 @@ function plan(m,z,mitStrom=true){
   }
   return svg(300,H,g+strom);
 }
-window.sur3Plan=plan;
+window.sur3Plan=plan;window.sur3Hilf={kz,L,P,ST};
 /* Logik */
 function schritt(m,z){
   if(m==='tipp') z.q=z.s1?1:0;
@@ -1239,6 +1455,266 @@ const UC=[['a','Tippbetrieb: S1 EIN-Taster, Q1 Hauptschütz',()=>plan('tipp',nul
  ['d','Vorrang AUS mit zwei Bedienstellen: zusätzlich EIN-Taster S3 und AUS-Taster S4',planZwei]];
 $('ucListe').innerHTML=UC.map(([n,t])=>`<div class="karte" style="margin:8px 0"><b>${n})</b> ${t}<br><button class="btn sek" data-uc="${n}" style="margin-top:6px">Lösung aufdecken</button><div class="fig" id="uc_${n}" style="display:none"></div></div>`).join('');
 $('ucListe').querySelectorAll('[data-uc]').forEach(b=>b.onclick=()=>{const n=b.dataset.uc,f=$('uc_'+n);if(f.style.display==='none'){f.innerHTML=UC.find(x=>x[0]===n)[2]();f.style.display='block';b.textContent='Lösung ausblenden';}else{f.style.display='none';b.textContent='Lösung aufdecken';}});
+})();
+
+/* ================= THEMA 04: Wendeschützschaltung ================= */
+(function(){
+const $=id=>document.getElementById(id);const {kz,L,P,ST}=window.sur3Hilf;
+const FA=['#a0522d','#1b2630','#8a949e'],PH=['L1','L2','L3'],TOT='#c9d0d6',SCHW='#1b2630';
+/* ---------- Schrittnavigation ---------- */
+let N=1;
+function gehe(n,oben){N=Math.max(1,Math.min(5,n));
+  document.querySelectorAll('#t04 .s4').forEach(d=>d.hidden=+d.dataset.n!==N);
+  document.querySelectorAll('#s4Schritte button').forEach(b=>b.className='btn'+(+b.dataset.n===N?'':' sek'));
+  $('s4Zur').style.visibility=N===1?'hidden':'visible';$('s4Vor').style.visibility=N===5?'hidden':'visible';
+  if(oben)$('s4Schritte').scrollIntoView({block:'center'});}
+document.querySelectorAll('#s4Schritte button').forEach(b=>b.onclick=()=>gehe(+b.dataset.n));
+$('s4Zur').onclick=()=>gehe(N-1,true);$('s4Vor').onclick=()=>gehe(N+1,true);
+
+/* Drehrichtung aus der Belegung [U,V,W]: 1 rechts, -1 links, 0 kein Drehfeld, null unvollständig */
+function richtung(m){if(m.some(x=>x===null))return null;if(new Set(m).size<3)return 0;return (m[1]-m[0]+3)%3===1?1:-1;}
+window.sur4Richtung=richtung;
+
+/* ---------- Schritt 1: Drehfeld ---------- */
+let map=[0,1,2],wt=20,fq=25,pause=false,letzt=null;
+const pol=(r,g)=>[150+r*Math.sin(g*Math.PI/180),150-r*Math.cos(g*Math.PI/180)];
+const strom=(k,w)=>Math.cos((w-120*map[k])*Math.PI/180);
+function feld(w){let x=0,y=0;for(let k=0;k<3;k++){const i=strom(k,w),g=120*k*Math.PI/180;x+=i*Math.sin(g);y+=i*Math.cos(g);}return Math.atan2(x,y)*180/Math.PI;}
+window.sur4Feld=(m,w)=>{const a=map;map=m;const f=feld(w);map=a;return f;};
+function dfBild(){
+  // Ständer mit drei Spulen; Strom > 0: Nordpol an der Innenseite, Größe = Stromstärke
+  let g=`<circle cx="150" cy="150" r="128" fill="none" stroke="#b8c1c9" stroke-width="10"/>`;
+  ['U1','V1','W1'].forEach((n,k)=>{const a=120*k,i=strom(k,wt),q=Math.abs(i),c=FA[map[k]],[x,y]=pol(112,a),[px,py]=pol(86,a),[tx,ty]=pol(152,a);
+    g+=`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-20" y="-14" width="40" height="22" rx="3" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M-14 -10 h28 M-14 -4 h28 M-14 2 h28" stroke="${c}" stroke-width="2"/></g>`
+     +`<circle cx="${px}" cy="${py}" r="${6+16*q}" fill="${i>=0?'#e53935':'#43a047'}" fill-opacity="${.25+.75*q}"/>`+(q>.25?`<text x="${px}" y="${py+5}" text-anchor="middle" font-size="${8+8*q}" font-weight="bold" fill="#fff" font-family="Arial">${i>=0?'N':'S'}</text>`:'')
+     +T(tx+(k===1?6:k===2?-6:0),ty+(k?24:4),`${n} – ${PH[map[k]]}`,'middle',12);});
+  // Feld zeigt vom Nordpol weg: Der Nordpol des Läufers stellt sich zu den Südpolen
+  g+=`<g id="dfMagnet" transform="rotate(${feld(wt)+180} 150 150)"><circle cx="150" cy="150" r="52" fill="#f5f5f5" stroke="#555"/><path d="M138 150 v-34 a12 12 0 0 1 24 0 v34 z" fill="#e53935"/><path d="M138 150 v34 a12 12 0 0 0 24 0 v-34 z" fill="#43a047"/><text x="150" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="Arial">N</text><text x="150" y="188" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="Arial">S</text><circle cx="150" cy="150" r="4" fill="#333"/></g>`;
+  $('dfFig').innerHTML=`<svg viewBox="-20 -14 340 308" width="380" xmlns="http://www.w3.org/2000/svg">${g}</svg><small>Rot: Nordpol · Grün: Südpol · Polgröße: Stromstärke in der Spule</small>`;
+  let z=`<line x1="20" y1="50" x2="300" y2="50" stroke="${TOT}" stroke-width="1"/>`;
+  for(let k=0;k<3;k++){let d='';for(let x=0;x<=280;x+=4){const v=strom(k,x/280*540);d+=(x?'L':'M')+(20+x)+' '+(50-36*v).toFixed(1);}z+=`<path d="${d}" fill="none" stroke="${FA[map[k]]}" stroke-width="2.5"/>`;
+    const px=20+(120*map[k]+(map[k]===0?360:0))/540*280;z+=T(px,10,['U1','V1','W1'][k],'middle',11);}
+  const c=20+((wt%360)+360)%360/540*280;z+=`<line x1="${c}" y1="14" x2="${c}" y2="88" stroke="#c0392b" stroke-width="2"/>`;
+  $('dfZeit').innerHTML=svg(310,96,z)+'<small>Zeitlicher Verlauf: Reihenfolge der Höchstwerte an den Klemmen</small>';
+}
+function dfText(){const r=richtung(map);
+  $('dfText').innerHTML=`<p style="margin:.2em 0">Belegung: <b>U1 – ${PH[map[0]]}</b>, <b>V1 – ${PH[map[1]]}</b>, <b>W1 – ${PH[map[2]]}</b></p><p class="ergebnis" style="margin:.2em 0">${r>0?'Rechtslauf ↻':'Linkslauf ↺'}</p><p style="margin:.2em 0">${r>0?'Die Wicklungen erreichen ihren Höchstwert in der Reihenfolge U1, V1, W1. Das Feld dreht im Uhrzeigersinn.':'Die Wicklungen erreichen ihren Höchstwert in der Reihenfolge U1, W1, V1. Das Feld dreht gegen den Uhrzeigersinn.'}</p>`;}
+$('dfKnoepfe').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;
+  if(t==='p'){pause=!pause;b.textContent=pause?'Weiterlaufen':'Pause';return;}
+  if(t==='0')map=[0,1,2];else if(t==='z')map=map.map(x=>(x+1)%3);else{const a=+t[0],c=+t[1];map=map.map(x=>x===a?c:x===c?a:x);}
+  dfText();dfBild();});
+function tick(t){const dt=letzt===null?0:Math.min(60,t-letzt);letzt=t;
+  if(!pause&&$('t04').classList.contains('aktiv')&&N===1){wt+=dt*fq*.00288;dfBild();}
+  requestAnimationFrame(tick);}
+function regler(){fq=+$('dfF').value;$('dfWerte').innerHTML=`<b>${fq} Hz</b> · Drehfelddrehzahl n<sub>s</sub> = ${fq*60} min⁻¹ · Spannung ca. ${400*fq/50} V`;}
+$('dfF').oninput=regler;regler();
+dfText();dfBild();requestAnimationFrame(tick);
+
+/* ---------- Hauptstromkreis ---------- */
+const RY=[30,50,70];
+const w=(d,c,an)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${c===TOT?2:3.5}"/>`+(an?`<path d="${d}" class="fluss4"/>`:'');
+const pkt=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`;
+function hk(x,y,zu,c1,c2,n,an){ // Hauptkontakt eines Schützes, y bis y+50
+  return w(`M${x} ${y} V${y+17}`,c1,an)+w(`M${x} ${y+33} V${y+50}`,c2,an)+`<path d="M${x} ${y+17} a4 4 0 0 1 0 -8" ${S}/>`
+   +(zu?`<line x1="${x}" y1="${y+34}" x2="${x}" y2="${y+16}" stroke="${SCHW}" stroke-width="3"/>`:`<line x1="${x}" y1="${y+33}" x2="${x-11}" y2="${y+15}" ${S}/>`)
+   +T(x+6,y+10,n[0],'start',10)+T(x+6,y+47,n[1],'start',10);}
+function qsatz(xs,y,name,zu,c1,c2,an){let g='';xs.forEach((x,i)=>g+=hk(x,y,zu,c1[i],c2[i],[2*i+1,2*i+2],an));
+  const o=zu?0:-6;return g+`<line x1="${xs[0]-16}" y1="${y+24}" x2="${xs[2]+o}" y2="${y+24}" stroke="${SCHW}" stroke-width="1.5" stroke-dasharray="5 4"/>`+T(xs[0]-22,y+28,name,'end',13);}
+const fsatz=(xs,y,name,aus)=>xs.map(x=>`<rect x="${x-6}" y="${y}" width="12" height="26" fill="${aus?'#fdecea':'none'}" stroke="${aus?'#c0392b':SCHW}" stroke-width="2"/>`).join('')+T(xs[0]-22,y+17,name,'end',13,aus?'#c0392b':SCHW);
+function bsatz(xs,y,name,c,an){return `<rect x="${xs[0]-16}" y="${y}" width="${xs[2]-xs[0]+26}" height="28" fill="#fff" stroke="${SCHW}" stroke-width="2"/>`+xs.map((x,i)=>w(`M${x} ${y} v8 h-9 v12 h9 v8`,c[i],an)).join('')+T(xs[0]-22,y+18,name,'end',13);}
+function mot(xs,name,kl,dreh,xW,xPE){ // kl: Außenleiter je Klemme oder null; dreh 1,-1,0
+  const X=xs[1],Y=385;let g=`<circle cx="${X}" cy="${Y}" r="46" fill="#fff" stroke="${SCHW}" stroke-width="2"/>`+T(X,Y+2,'M','middle',18)+T(X,Y+20,'3 ~','middle',13)+T(X-52,Y+34,name,'end',13);
+  ['U1','V1','W1'].forEach((n,i)=>{g+=T(xs[i]+(i===0?-5:6),i===1?333:350,n,i===0?'end':'start',11);
+    g+=T(xs[i],452,kl[i]===null?'–':PH[kl[i]],'middle',13,kl[i]===null?'#5f6b76':FA[kl[i]===2?1:kl[i]]);});
+  g+=T(xs[0]-22,452,'an U1 / V1 / W1:','end',10,'#5f6b76');
+  g+=`<path d="M${xPE} 90 V${Y} H${X-46}" fill="none" stroke="#2e7d32" stroke-width="2.5"/><path d="M${xPE} 90 V${Y} H${X-46}" fill="none" stroke="#f6c343" stroke-width="2.5" stroke-dasharray="6 6"/>`+pkt(xPE,90,'#2e7d32');
+  g+=`<g transform="translate(${xW} ${Y})"><g class="rotor${dreh?' an':''}${dreh<0?' links':''}"><circle r="26" fill="#dfe5ea" stroke="${SCHW}" stroke-width="2"/><line x1="-18" y1="0" x2="18" y2="0" stroke="#90a4ae" stroke-width="4"/><line x1="0" y1="18" x2="0" y2="-18" stroke="#90a4ae" stroke-width="4"/><rect x="-4" y="-25" width="8" height="12" fill="#c0392b"/></g>`
+    +(dreh?`<path d="${dreh>0?'M-25 -25 A35 35 0 0 1 25 -25':'M25 -25 A35 35 0 0 0 -25 -25'}" fill="none" stroke="#c0392b" stroke-width="3"/><path d="M0 -6 L10 0 L0 6 z" fill="#c0392b" transform="translate(${dreh>0?24:-24} -26) rotate(${dreh>0?45:135})"/>`:'')+'</g>'
+    +T(xW,Y+45,dreh>0?'Rechtslauf':dreh<0?'Linkslauf':'steht','middle',12);
+  return g;}
+function schienen(){return RY.map((y,i)=>`<line x1="40" y1="${y}" x2="590" y2="${y}" stroke="${FA[i]}" stroke-width="3"/>`+T(34,y+4,PH[i],'end',12)).join('')+`<line x1="40" y1="90" x2="590" y2="90" stroke="#2e7d32" stroke-width="3"/><line x1="40" y1="90" x2="590" y2="90" stroke="#f6c343" stroke-width="3" stroke-dasharray="8 8"/>`+T(34,94,'PE','end',12);}
+const X1=[150,190,230],X2=[410,450,490];
+function strang(xs,m,q,nr,xW,xPE){const r=richtung(m),an=q&&r!==null&&new Set(m).size>1;
+  const c=m.map(p=>p===null?TOT:FA[p]),cu=c.map(x=>q?x:TOT);let g='';
+  xs.forEach((x,i)=>{if(m[i]===null){g+=T(x,104,'?','middle',14,'#c0392b')+w(`M${x} 110 V170`,TOT);}else g+=w(`M${x} ${RY[m[i]]} V170`,c[i],an)+pkt(x,RY[m[i]],c[i]);});
+  g+=fsatz(xs,118,'-F'+nr)+qsatz(xs,170,'-Q'+nr,q,c,cu,an);
+  xs.forEach((x,i)=>g+=w(`M${x} 220 V290`,cu[i],an)+w(`M${x} 318 V${i===1?339:363}`,cu[i],an));
+  return g+bsatz(xs,290,'-B'+nr,cu,an)+mot(xs,'-M'+nr,m.map(p=>q?p:null),q&&r?r:0,xW,xPE);}
+function planZweiM(m2,q1,q2){return svg(620,465,schienen()+strang(X1,[0,1,2],q1,1,310,72)+strang(X2,m2,q2,2,570,356));}
+function planEinM(q1,q2,kurz){
+  const an=(q1||q2)&&!kurz,m=q1?[0,1,2]:[2,1,0],F1aus=kurz;let g=schienen();
+  const o=[0,1,2].map(i=>F1aus?TOT:FA[i]);                       // nach F1
+  const u=[0,1,2].map(i=>an?FA[m[i]]:TOT);
+  X1.forEach((x,i)=>g+=w(`M${x} ${RY[i]} V${118}`,FA[i],an)+w(`M${x} 118 V144`,o[i],an)+w(`M${x} 144 V${[156,166,176][i]}`,o[i],an)+pkt(x,RY[i],FA[i]));
+  X1.forEach((x,i)=>{const y=[156,166,176][i],x2=X2[2-i];g+=w(`M${x} ${y} V196`,o[i],an&&q1)+w(`M${x} ${y} H${x2} V196`,o[i],an&&q2)+pkt(x,y,o[i]===TOT?'#9aa5b1':o[i]);});
+  g+=fsatz(X1,118,'-F1',F1aus);
+  const c2=[2,1,0].map(i=>o[i]);
+  g+=qsatz(X1,196,'-Q1',q1,o,u,an&&q1)+qsatz(X2,196,'-Q2',q2,c2,u,an&&q2);
+  X1.forEach((x,i)=>{const y=[254,264,274][i];g+=w(`M${X2[i]} 246 V${y} H${x}`,u[i],an&&q2)+w(`M${x} 246 V${y}`,u[i],an&&q1)+w(`M${x} ${y} V290`,u[i],an)+w(`M${x} 318 V${i===1?339:363}`,u[i],an)+pkt(x,y,u[i]===TOT?'#9aa5b1':u[i]);});
+  g+=bsatz(X1,290,'-B1',u,an)+mot(X1,'-M1',an?m:[null,null,null],an?richtung(m):0,310,72);
+  if(kurz){const d=`M${X1[0]} 30 V254 H${X2[0]} V176 H${X1[2]} V70`;g+=`<path d="${d}" fill="none" stroke="#e53935" stroke-width="6" stroke-opacity=".55"/><path d="${d}" fill="none" stroke="#e53935" stroke-width="2.5" stroke-dasharray="6 6"/>`
+    +`<path d="M${340} 196 l-12 22 h10 l-8 20 l22 -27 h-11 l9 -15 z" fill="#f6c343" stroke="#c0392b" stroke-width="1.5"/>`+T(450,300,'Kurzschluss L1 – L3','middle',15,'#c0392b')+T(450,320,'F1 hat ausgelöst','middle',13,'#c0392b');}
+  return svg(620,465,g);}
+window.sur4Haupt={planEinM,planZweiM};
+
+/* ---------- Schritt 2 ---------- */
+const kl=['k4U','k4V','k4W'];let z2={q1:0,q2:0};
+kl.forEach(i=>{$(i).innerHTML='<option value="">wählen</option>'+PH.map((p,k)=>`<option value="${k}">${p}</option>`).join('');$(i).onchange=z4;});
+function schalter(id,name,an){const b=$(id);b.className='btn'+(an?'':' sek');b.textContent=name+(an?' ausschalten':' einschalten');}
+function z4(){const m=kl.map(i=>$(i).value===''?null:+$(i).value),r=richtung(m);
+  if(r===null)z2.q2=0;$('z4Q2').disabled=r===null;schalter('z4Q1','Q1',z2.q1);schalter('z4Q2','Q2',z2.q2);
+  let t;
+  if(r===null)t='<div class="hinweis">Belegen Sie alle drei Klemmen von M2. Erst dann lässt sich Q2 einschalten.</div>';
+  else if(!z2.q2)t='<div class="hinweis">M2 ist angeschlossen. Überlegen Sie zuerst: In welche Richtung wird er laufen? Schalten Sie dann Q2 ein.</div>';
+  else if(r===-1)t=`<div class="merke"><b>Richtig: M2 läuft links.</b> Gegenüber M1 sind genau zwei Außenleiter vertauscht (${[0,1,2].filter(i=>m[i]!==i).map(i=>PH[i]).join(' und ')}). Es gibt drei richtige Lösungen. Finden Sie auch die anderen beiden?</div>`;
+  else if(r===1)t='<div class="hinweis"><b>M2 läuft rechts, genau wie M1.</b> '+(m[0]===0?'Es ist noch nichts vertauscht.':'Hier sind alle drei Außenleiter weitergeschoben, die Reihenfolge bleibt dadurch gleich.')+' Vertauschen Sie genau zwei.</div>';
+  else t='<div class="hinweis"><b>M2 läuft nicht an.</b> '+(new Set(m).size===2?'Zwei Klemmen liegen am selben Außenleiter. Es entsteht kein Drehfeld, der Motor brummt und wird heiß.':'Alle drei Klemmen liegen am selben Außenleiter. Zwischen den Klemmen liegt keine Spannung.')+' Jede Klemme braucht einen eigenen Außenleiter.</div>';
+  $('z4Text').innerHTML=t;$('z4Plan').innerHTML=planZweiM(m,z2.q1,z2.q2);}
+$('z4Q1').onclick=()=>{z2.q1^=1;z4();};$('z4Q2').onclick=()=>{z2.q2^=1;z4();};z4();
+
+/* ---------- Schritt 3 ---------- */
+let e={u:'ein',q1:0,q2:0,kurz:0};
+function e4(){const zwei=e.u==='zwei';if(!zwei&&e.q1&&e.q2)e.kurz=1;
+  $('e4Umbau').querySelectorAll('button').forEach(b=>b.className='btn'+(b.dataset.u===e.u?'':' sek'));
+  schalter('e4Q1','Q1',e.q1);schalter('e4Q2','Q2',e.q2);$('e4Q1').disabled=$('e4Q2').disabled=!!e.kurz;
+  $('e4Plan').innerHTML=zwei?planZweiM([2,1,0],e.q1,e.q2):planEinM(e.q1,e.q2,e.kurz);
+  $('e4Text').innerHTML=zwei?'<div class="tech"><b>Vorher:</b> Q1 schaltet M1 (rechts), Q2 schaltet M2 (links, L1 und L3 getauscht). Vergleichen Sie mit „nachher“: Wo geht der Abgang von Q2 hin?</div>'
+   :e.kurz?'<div class="hinweis"><b>Kurzschluss!</b> Verfolgen Sie die rote Linie: von L1 über F1 und Q1 (1-2) zur Klemme U1, dann rückwärts über Q2 (2-1) nach L3. F1 hat ausgelöst. Setzen Sie die Schaltung zurück.</div>'
+   :e.q1?'<div class="tech"><b>Q1 angezogen:</b> L1 an U1, L2 an V1, L3 an W1. Der Motor läuft <b>rechts</b>. Was passiert, wenn Sie jetzt auch Q2 einschalten? Verfolgen Sie zuerst die Leitungen, dann probieren Sie es aus.</div>'
+   :e.q2?'<div class="tech"><b>Q2 angezogen:</b> L3 an U1, L2 an V1, L1 an W1. Zwei Außenleiter sind getauscht, der Motor läuft <b>links</b>.</div>'
+   :'<div class="tech"><b>Beide Schütze abgefallen:</b> Der Motor steht. Schalten Sie Q1 und Q2 nacheinander ein, nicht gleichzeitig.</div>';}
+$('e4Umbau').querySelectorAll('button').forEach(b=>b.onclick=()=>{e={u:b.dataset.u,q1:0,q2:0,kurz:0};e4();});
+$('e4Q1').onclick=()=>{e.q1^=1;e4();};$('e4Q2').onclick=()=>{e.q2^=1;e4();};$('e4Reset').onclick=()=>{e={u:e.u,q1:0,q2:0,kurz:0};e4();};e4();
+
+/* ---------- Schritt 4: Steuerstromkreis ---------- */
+const NULL4=()=>({s0:0,s1:0,s2:0,s3:0,q1:0,q2:0,kurz:0});
+function logik(m,z){
+  const f=!z.s0&&!z.s1;
+  const e1=()=>f&&(z.s2||z.q1)&&(m==='ohne'||!z.q2)&&(m!=='taster'||!z.s3)?1:0;
+  const e2=()=>f&&(z.s3||z.q2)&&(m==='ohne'||!z.q1)&&(m!=='taster'||!z.s2)?1:0;
+  // Beide zugleich aus der Ruhe: Zufall, welches Schütz schneller ist
+  const zuerst2=!z.q1&&!z.q2&&e1()&&e2()&&Math.random()<.5;
+  for(let i=0;i<3;i++){if(zuerst2){z.q2=e2();z.q1=e1();}else{z.q1=e1();z.q2=e2();}}
+  if(z.q1&&z.q2)z.kurz=1;return z;}
+window.sur4Logik=logik;
+function steuer(m,z){
+  const A=140,A2=215,B=355,B2=430,C=530,D=600,H=450,U=H-20;window.surFest='s4Fest';
+  const sp=(x,n,q)=>`<rect x="${x-14}" y="374" width="28" height="18" fill="${q?'#fdecea':'#fff'}"/>`+spule(x,362,n);
+  const la=(x,n,q)=>(q?`<circle cx="${x}" cy="383" r="10" fill="#ffd54f"/>`:'')+lampe(x,362,n);
+  let g=L(44,20,620,20)+L(44,U,620,U)+T(38,24,'+24 V','end')+T(38,U+4,'0 V','end')+`<rect x="62" y="14" width="26" height="12" ${S}/>`+T(75,42,'-F2','middle')+[A,C,D].map(x=>P(x,20)).join('')+[A,B,C,D].map(x=>P(x,U)).join('');
+  g+=kz(A,20,'NC','95','96',null,'-B1',0)+kz(A,70,'NC','1','2','pilz','-S0',z.s0)+kz(A,120,'NC','1','2','druck','-S1',z.s1);
+  g+=L(A,170,A,184)+L(A,184,B2,184)+[A,A2,B].map(x=>P(x,184)).join('');
+  const pfad=(x,x2,s,sz,q,qz,os,osz,oq,oqz)=>{
+    let h=kz(x,184,'NO',...(['3','4']),'druck',s,sz)+kz(x2,184,'NO','13','14',null,q,qz,true)+L(x2,234,x,234)+P(x,234)+L(x,234,x,246);
+    if(m==='taster')h+=`<rect x="${x-90}" y="248" width="122" height="50" fill="#e3f2fd"/>`+kz(x,246,'NC','1','2','druck',os,osz);else h+=L(x,246,x,296);
+    h+=L(x,296,x,304);
+    if(m!=='ohne')h+=`<rect x="${x-90}" y="306" width="122" height="50" fill="#fff3cd"/>`+kz(x,304,'NC','21','22',null,oq,oqz);else h+=L(x,304,x,354);
+    return h+L(x,354,x,362)+sp(x,q,q==='-Q1'?z.i1??z.q1:z.i2??z.q2)+L(x,404,x,U);};
+  g+=pfad(A,A2,'-S2',z.s2,'-Q1',z.q1,'-S3',z.s3,'-Q2',z.q2)+pfad(B,B2,'-S3',z.s3,'-Q2',z.q2,'-S2',z.s2,'-Q1',z.q1);
+  [[C,'-Q1','-P1',z.q1],[D,'-Q2','-P2',z.q2]].forEach(([x,q,p,a])=>g+=L(x,20,x,60)+kz(x,60,'NO','33','34',null,q,a)+L(x,110,x,362)+la(x,p,a)+L(x,404,x,U));
+  g+=T(A,H-4,'rechts','middle',11,'#5f6b76')+T(B,H-4,'links','middle',11,'#5f6b76')+T(C,H-4,'Rechtslauf','middle',11,'#5f6b76')+T(D,H-4,'Linkslauf','middle',11,'#5f6b76');
+  if(m!=='ohne')g+=T(A+38,334,'Schützverriegelung','start',10,'#8a4b00');if(m==='taster')g+=T(A+38,276,'Tasterverriegelung','start',10,'#1f4e79');
+  const i1=z.i1??z.q1,i2=z.i2??z.q2; // Spulenstrom, in der Zeitlupe getrennt vom Schaltzustand
+  g+=ST(`M44 20 H${A}`,i1||i2||z.q1||z.q2)+ST(`M${A} 20 V184`,i1||i2);
+  [[A,A2,i1,z.s2,z.q1],[B,B2,i2,z.s3,z.q2]].forEach(([x,x2,q,s,halt])=>{g+=ST(`M${A} 184 H${x}`,q&&x!==A)+ST(`M${x} 184 V234`,q&&s)+ST(`M${x} 184 H${x2} V234 H${x}`,q&&halt)+ST(`M${x} 234 V${U}`,q);});
+  g+=ST(`M${A} 20 H${C} V${U}`,z.q1)+ST(`M${A} 20 H${D} V${U}`,z.q2);
+  window.surFest=null;return svg(640,H,g);}
+window.sur4Steuer=steuer;
+function band(z){const d=z.kurz?0:z.q1?1:z.q2?-1:0;
+  return svg(460,120,`<g transform="rotate(-6 230 60)"><rect x="60" y="42" width="340" height="36" rx="18" fill="#eceff1" stroke="#1b2630" stroke-width="2"/><rect x="60" y="42" width="340" height="36" rx="18" fill="none" stroke="#c0392b" stroke-width="4" stroke-dasharray="10 14" class="bandlauf${d?' an':''}${d<0?' links':''}"/><circle cx="78" cy="60" r="9" fill="#90a4ae"/><circle cx="382" cy="60" r="9" fill="#90a4ae"/>${T(230,65,z.txt?z.txt:z.kurz?'Band steht: F1 ausgelöst':d>0?'Band vorwärts  →':d<0?'←  Band rückwärts':'Band steht','middle',14)}</g>`)+'<small>Kinderförderband, links die Talstation</small>';}
+const TX={
+ ohne:{r:'<b>Ohne Verriegelung:</b> Zwei Selbsthaltungen nebeneinander. Schalten Sie den Rechtslauf mit S2 ein und drücken Sie dann S3.'},
+ schuetz:{r:'<b>Schützverriegelung:</b> Der Öffner Q2 21-22 liegt im Pfad von Q1, der Öffner Q1 21-22 im Pfad von Q2 (gelb). Schalten Sie S2 ein und drücken Sie dann S3.'},
+ taster:{r:'<b>Zusätzliche Tasterverriegelung:</b> S2 und S3 haben je einen zweiten Kontakt, einen Öffner im Pfad der anderen Drehrichtung (blau). Halten Sie S2 und S3 gleichzeitig fest.'},
+ direkt:{r:'<b>Direktes Umschalten:</b> Die Schaltung ist dieselbe wie in Stufe c). Schalten Sie S2 ein und drücken Sie danach sofort S3, ohne S1. Was dabei nacheinander passiert, zeigt die Zeitlupe.'}};
+function text4(m,z){
+  if(z.kurz)return '<b>Kurzschluss!</b> Q1 und Q2 sind gleichzeitig angezogen, L1 und L3 sind im Hauptstromkreis direkt verbunden. F1 hat ausgelöst. Genau das muss die Verriegelung verhindern. Setzen Sie zurück und testen Sie Stufe b).';
+  if(z.s0)return '<b>Not-Halt S0 ist betätigt und verriegelt.</b> Beide Spulen sind stromlos. Nach dem Entriegeln läuft der Motor nicht von selbst wieder an.';
+  if(z.s1)return '<b>S1 (AUS) ist gedrückt.</b> Der gemeinsame Pfad ist unterbrochen, beide Schütze sind abgefallen.';
+  if((m==='taster'||m==='direkt')&&z.s2&&z.s3)return '<b>S2 und S3 gleichzeitig:</b> Jeder Taster unterbricht mit seinem Öffner den Pfad der anderen Richtung. Kein Schütz zieht an.';
+  const r=z.q1?['Q1','Q2','Rechtslauf','P1','S3','S2',z.s3]:z.q2?['Q2','Q1','Linkslauf','P2','S2','S3',z.s2]:null;
+  if(!r)return TX[m].r;
+  let t=`<b>${r[2]}:</b> ${r[0]} ist angezogen und hält sich über ${r[0]} 13-14 selbst, ${r[3]} leuchtet. `;
+  if(m==='schuetz'&&r[6])return t+`${r[4]} ist gedrückt, aber der Öffner <b>${r[0]} 21-22</b> ist offen: ${r[1]} kann nicht anziehen. Für den Richtungswechsel erst S1 drücken.`;
+  if(m==='schuetz')return t+`Der Öffner ${r[0]} 21-22 ist offen und sperrt ${r[1]}.`;
+  if(m==='direkt')return t+`Drücken Sie jetzt ${r[4]}, ohne vorher S1 zu betätigen.`;
+  if(m==='taster')return t+`${r[4]} würde ${r[0]} abschalten und ${r[1]} direkt einschalten.`;
+  return t+`Nichts hindert ${r[1]} daran, ebenfalls anzuziehen.`;}
+/* Stufe d: direktes Umschalten in Zeitlupe */
+let zl=-1,zlVon=1;
+const LM=()=>M==='direkt'?'taster':M;
+function zlBild(n,von){ // von 1: Rechtslauf nach Linkslauf, von 2: umgekehrt
+  const a='q'+von,b='q'+(3-von),ia='i'+von,ib='i'+(3-von),t=von===1?'s3':'s2',z=NULL4();
+  z.i1=z.i2=0;
+  if(n===0){z[a]=1;z[ia]=1;}
+  if(n===1){z[a]=1;z[t]=1;}
+  if(n===2){z[t]=1;z[ib]=1;z.txt='Motor stromlos, läuft aus';}
+  if(n===3){z[t]=1;z[b]=1;z[ib]=1;z.txt='Motor wird abgebremst und kehrt um';}
+  if(n===4){z[b]=1;z[ib]=1;}
+  return z;}
+function zlText(n,von){const A='Q'+von,B='Q'+(3-von),t=von===1?'S3':'S2',ra=von===1?'Rechtslauf':'Linkslauf',rb=von===1?'Linkslauf':'Rechtslauf';
+  return [`<b>${ra}:</b> ${A} ist angezogen und hält sich selbst. Der Öffner ${A} 21-22 ist offen.`,
+   `<b>${t} wird gedrückt:</b> Sein Öffner 1-2 unterbricht den Pfad von ${A}, die Spule ${A} ist stromlos. Der Anker braucht noch einige Millisekunden zum Abfallen. So lange bleibt ${A} 21-22 offen und sperrt ${B}, obwohl ${t} schon gedrückt ist.`,
+   `<b>${A} ist abgefallen:</b> Die Hauptkontakte von ${A} sind offen, der Motor ist stromlos. Erst jetzt schließt ${A} 21-22 und die Spule ${B} bekommt Strom.`,
+   `<b>${B} zieht an:</b> Zwei Außenleiter sind jetzt getauscht. Der Motor dreht noch in der alten Richtung, das Drehfeld schon in der neuen. Er wird mit hohem Strom abgebremst (Gegenstrombremsen) und läuft dann andersherum an.`,
+   `<b>${t} wird losgelassen:</b> ${B} hält sich über ${B} 13-14 selbst. Der ${rb} ist erreicht, ohne dass S1 gedrückt wurde.`][n];}
+window.sur4Zeitlupe=zlBild;
+let M='ohne',Z=NULL4();
+function kn(id,t,an,rast){return `<button class="btn${an?'':' sek'}" id="${id}" style="touch-action:none;user-select:none">${t}${an?(rast?' (verriegelt)':' – gedrückt'):''}</button>`;}
+function zeichne(){
+  $('s4Modus').querySelectorAll('button').forEach(b=>b.className='btn'+(b.dataset.m===M?'':' sek'));
+  $('s4Knoepfe').innerHTML=kn('t4s2','S2 Rechts',Z.s2)+kn('t4s3','S3 Links',Z.s3)+kn('t4s1','S1 AUS',Z.s1)+kn('t4s0','S0 Not-Halt',Z.s0,true)+'<button class="btn sek" id="t4R">Zurücksetzen</button>';
+  const D=M==='direkt',mitZl=D&&zl>=0;if(mitZl)Z=zlBild(zl,zlVon);
+  $('s4Zl').innerHTML=D?`<div class="karte" style="margin:8px 0;padding:10px 14px"><b>Umschalten in Zeitlupe</b>${mitZl?` · Schritt ${zl+1} von 5`:''}<br><button class="btn${mitZl&&zlVon===1?'':' sek'}" id="zlR">Rechts → Links</button><button class="btn${mitZl&&zlVon===2?'':' sek'}" id="zlL">Links → Rechts</button>${mitZl?`<button class="btn sek" id="zlZ"${zl?'':' disabled'}>Schritt zurück</button><button class="btn" id="zlV"${zl<4?'':' disabled'}>Nächster Schritt</button>`:''}</div>`:'';
+  if(D){$('zlR').onclick=()=>{zl=0;zlVon=1;zeichne();};$('zlL').onclick=()=>{zl=0;zlVon=2;zeichne();};
+    if(mitZl){$('zlZ').onclick=()=>{zl--;zeichne();};$('zlV').onclick=()=>{zl++;zeichne();};}}
+  $('s4Plan').innerHTML=steuer(LM(),Z);$('s4Text').innerHTML=mitZl?zlText(zl,zlVon):text4(M,Z);$('s4Band').innerHTML=band(Z);$('s4Haupt').innerHTML=planEinM(Z.q1,Z.q2,Z.kurz);
+  const fest=$('s4Fest').checked;
+  ['s1','s2','s3'].forEach(k=>{const b=$('t4'+k);if(fest)b.onclick=()=>{raus();Z[k]^=1;logik(LM(),Z);zeichne();};else b.onpointerdown=ev=>{ev.preventDefault();raus();Z[k]=1;logik(LM(),Z);zeichne();};});
+  $('t4s0').onclick=()=>{raus();Z.s0^=1;logik(LM(),Z);zeichne();};
+  $('t4R').onclick=()=>{zl=-1;Z=NULL4();zeichne();};}
+// Zeitlupe verlassen: Schaltzustand übernehmen, Hilfswerte und Taster zurücksetzen
+function raus(){if(zl<0)return;zl=-1;const q=Z;Z=NULL4();Z.q1=q.q1;Z.q2=q.q2;}
+const los=()=>{if(zl<0&&!$('s4Fest').checked&&(Z.s1||Z.s2||Z.s3)){Z.s1=Z.s2=Z.s3=0;logik(LM(),Z);zeichne();}};
+document.addEventListener('pointerup',los);document.addEventListener('pointercancel',los);
+$('s4Fest').onchange=()=>{raus();Z.s1=Z.s2=Z.s3=0;logik(LM(),Z);zeichne();};
+$('s4Modus').querySelectorAll('button').forEach(b=>b.onclick=()=>{M=b.dataset.m;zl=-1;Z=NULL4();zeichne();});
+zeichne();
+
+/* ---------- Schritt 5: Übungen ---------- */
+const AB=['S3 wird gedrückt. Strom fließt über S3 und den Öffner Q1 21-22 zur Spule Q2.','Die Spule Q2 baut ihr Magnetfeld auf und zieht den Anker an.','Der Öffner Q2 21-22 öffnet und sperrt den Strompfad von Q1.','Der Schließer Q2 13-14 und die Hauptkontakte von Q2 schließen.','S3 wird losgelassen. Der Motor läuft links weiter, der Spulenstrom fließt über Q2 13-14.','S1 wird gedrückt. Die Spule Q2 wird stromlos, das Band bleibt stehen.'];
+function oNeu(){let pos=0,fehl=0;$('o4Erg').textContent='';
+  $('o4Liste').innerHTML=mischen(AB.map((t,i)=>[t,i])).map(([t,i])=>`<button class="opt" data-i="${i}">${t}</button>`).join('');
+  $('o4Liste').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===pos){pos++;b.classList.remove('falsch');b.classList.add('richtig');b.disabled=true;b.innerHTML=`<b>${pos}.</b> `+b.innerHTML;
+      if(pos===AB.length)[...$('o4Liste').children].sort((a,c)=>a.dataset.i-c.dataset.i).forEach(k=>$('o4Liste').appendChild(k));
+      $('o4Erg').textContent=pos===AB.length?(fehl?`Geschafft, mit ${fehl} Fehlversuch${fehl>1?'en':''}.`:'Fehlerfrei geordnet.'):'';}
+    else{fehl++;b.classList.add('falsch');setTimeout(()=>b.classList.remove('falsch'),700);$('o4Erg').textContent='Davor passiert noch etwas anderes.';}});}
+$('o4Neu').onclick=oNeu;oNeu();
+function mc(pre,opts,richtig,erkl,stand){let fertig=false;$(pre+'Erkl').style.display='none';
+  $(pre+'Opt').innerHTML=opts.map(([v,t])=>`<button class="opt" data-v="${v}">${t}</button>`).join('');
+  $(pre+'Opt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(fertig)return;fertig=true;stand.n++;const ok=b.dataset.v===String(richtig);if(ok)stand.r++;
+    $(pre+'Opt').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.v===String(richtig))o.classList.add('richtig');});if(!ok)b.classList.add('falsch');
+    $(pre+'Erkl').style.display='block';$(pre+'Erkl').innerHTML=(ok?'<b>Richtig.</b> ':'<b>Leider falsch.</b> ')+erkl;$(pre+'Stand').textContent=`richtig: ${stand.r} von ${stand.n}`;});}
+const HA={s2:'S2 (Rechts) kurz drücken',s3:'S3 (Links) kurz drücken',s1:'S1 (AUS) kurz drücken',s0:'Not-Halt S0 betätigen und wieder entriegeln'};
+const zust=z=>z.q1?'läuft rechts':z.q2?'läuft links':'steht',bSt={r:0,n:0},fSt={r:0,n:0};
+function bNeu(){const n=3+Math.floor(Math.random()*2),seq=[];while(seq.length<n){const a=seq.length?['s2','s3','s2','s3','s1','s0'][Math.floor(Math.random()*6)]:['s2','s3'][Math.floor(Math.random()*2)];if(a!==seq[seq.length-1])seq.push(a);}
+  const z=NULL4(),log=seq.map(a=>{const v=z.q1||z.q2;z[a]=1;logik('schuetz',z);z[a]=0;logik('schuetz',z);return `${HA[a]}: Motor <b>${zust(z)}</b>${v&&(a==='s2'&&z.q2||a==='s3'&&z.q1)?' weiter, die Verriegelung sperrt':''}`;});
+  $('b4Aufgabe').innerHTML='<ol>'+seq.map(a=>`<li>${HA[a]}</li>`).join('')+'</ol>';
+  mc('b4',['läuft rechts','läuft links','steht'].map(t=>[t,'Der Motor '+t+'.']),zust(z),'Schritt für Schritt:<ol>'+log.map(x=>`<li>${x}</li>`).join('')+'</ol>',bSt);}
+$('b4Neu').onclick=bNeu;bNeu();
+const FF=[
+['Mit S2 und mit S3 läuft das Band vorwärts. Q1 und Q2 ziehen jeweils richtig an.',['An Q2 sind keine Außenleiter vertauscht.','Der Öffner Q1 21-22 ist unterbrochen.','Der Schließer Q2 13-14 ist unterbrochen.','Die Sicherung F2 hat ausgelöst.'],'Der Steuerstromkreis arbeitet richtig. Der Fehler liegt im Hauptstromkreis: Q2 muss zwei Außenleiter tauschen.'],
+['Das Band fährt vorwärts nur, solange S2 gedrückt ist. Rückwärts bleibt es nach kurzem Druck an.',['Der Schließer Q1 13-14 schließt nicht.','Der Schließer Q2 13-14 schließt nicht.','Der Öffner Q2 21-22 öffnet nicht.','Der AUS-Taster S1 ist unterbrochen.'],'Vorwärts fehlt die Selbsthaltung. Zuständig ist der Schließer 13-14 von Q1.'],
+['Q1 ist abgefallen. Beim Drücken von S3 zieht Q2 nie an. Der Rechtslauf funktioniert, S3 wurde geprüft und ist in Ordnung.',['Der Öffner Q1 21-22 ist unterbrochen.','Der Öffner Q2 21-22 ist unterbrochen.','Der Schließer Q2 13-14 ist unterbrochen.','Der AUS-Taster S1 ist unterbrochen.'],'Im Pfad der Spule Q2 liegt der Öffner Q1 21-22. Ist er unterbrochen, bekommt Q2 keinen Strom. Q2 21-22 liegt dagegen im Pfad von Q1.'],
+['Das Band fährt vorwärts. S3 wird gedrückt, und nichts passiert.',['Kein Fehler: Die Schützverriegelung arbeitet.','Der Taster S3 ist defekt.','Die Spule Q2 ist unterbrochen.','Die Sicherung F1 hat ausgelöst.'],'Der Öffner Q1 21-22 ist offen, solange Q1 angezogen ist. Zum Richtungswechsel erst S1 drücken.'],
+['Weder S2 noch S3 zeigt eine Wirkung. F2 ist in Ordnung, und an S0 liegt eingangsseitig Spannung an.',['Der Not-Halt S0 ist noch verriegelt.','Der Öffner Q1 21-22 ist unterbrochen.','Die Meldeleuchte P1 ist defekt.','Der Schließer Q2 13-14 ist unterbrochen.'],'Wenn beide Richtungen ausfallen, liegt der Fehler im gemeinsamen Pfad: B1, S0 oder S1.'],
+['Das Band fährt normal vorwärts und hält auch an. P1 bleibt aber immer dunkel.',['P1 oder der Schließer Q1 33-34 ist defekt.','Der Schließer Q1 13-14 ist defekt.','Die Sicherung F2 hat ausgelöst.','Der Öffner Q2 21-22 ist unterbrochen.'],'Die Selbsthaltung und der Motor arbeiten. Es bleibt nur der eigene Pfad der Meldeleuchte: Q1 33-34 und P1.'],
+['S1 wird gedrückt. Die Spule Q1 ist nachweislich stromlos, trotzdem läuft der Motor weiter.',['Die Hauptkontakte von Q1 sind verschweißt.','Der Schließer Q1 13-14 ist verschweißt.','Der Öffner Q2 21-22 ist unterbrochen.','Der Taster S2 klemmt.'],'Ohne Spulenstrom müsste Q1 abfallen. Verschweißte Hauptkontakte halten es fest. Jetzt ist die Schützverriegelung wichtig: Der Öffner Q1 21-22 bleibt offen und sperrt Q2.']];
+window.sur4F=FF;let fR=[];
+function fNeu(){if(!fR.length)fR=mischen(FF.map((_,i)=>i));const f=FF[fR.pop()];$('f4Aufgabe').innerHTML=`<p class="frage">${f[0]}</p>`;mc('f4',mischen(f[1].map((t,i)=>[i,t])),0,f[2],fSt);}
+$('f4Neu').onclick=fNeu;fNeu();
+gehe(1);
 })();
 
 </script>
