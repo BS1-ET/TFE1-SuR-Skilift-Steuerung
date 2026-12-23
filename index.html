@@ -90,8 +90,8 @@ svg{max-width:100%;height:auto}
 .bandlauf.an{animation:band .9s linear infinite}.bandlauf.an.links{animation-direction:reverse}
 @keyframes band{to{stroke-dashoffset:-24}}
 .breit{overflow-x:auto;text-align:center;margin:10px 0}.breit svg{max-width:100%;min-width:560px}
-#t04 .opt:disabled{color:inherit}#t04 .zwei>*{min-width:0}#t04 .btn{max-width:100%}
-@media(max-width:700px){#t04 table{display:block;overflow-x:auto}#t04 .karte{padding:14px 12px}}
+#t04 .opt:disabled,#t05 .opt:disabled{color:inherit}#t04 .zwei>*{min-width:0}#t04 .btn,#t05 .btn{max-width:100%}
+@media(max-width:700px){#t04 table,#t05 table{display:block;overflow-x:auto}#t04 .karte,#t05 .karte{padding:14px 12px}}
 #t04 select{font-size:1rem;padding:5px 8px;margin:6px 14px 0 4px}
 footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 .schritte{counter-reset:s;list-style:none;padding:0}
@@ -184,7 +184,7 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
   <button data-s="t02">02 Schütz</button>
   <button data-s="t03">03 Selbsthaltung</button>
   <button data-s="t04">04 Wendeschütz</button>
-  <button data-s="t05" class="zu">05 Torsteuerung</button>
+  <button data-s="t05">05 Torsteuerung</button>
   <button data-s="karten">Lernkarten</button>
   <button data-s="quiz">Quiz</button>
   <button data-s="arena">🎮 Arena</button>
@@ -195,7 +195,7 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
 <!-- ================= START ================= -->
 <section id="start" class="aktiv">
   <h2>Willkommen zur Lern-App Skilift-Steuerung</h2>
-  <div class="hinweis"><b>Aktuell: Thema 03 Tippbetrieb zu Selbsthaltung.</b> Üben Sie mit dem Simulator den Unterschied zwischen Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN. <b>Neu: Thema 04 Wendeschützschaltung.</b> Es baut auf der Selbsthaltung auf, bearbeiten Sie also zuerst Thema 03. Die Themen 01 und 02 bleiben zum Wiederholen freigeschaltet.</div>
+  <div class="hinweis"><b>Aktuell: Thema 03 Tippbetrieb zu Selbsthaltung.</b> Üben Sie mit dem Simulator den Unterschied zwischen Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN. <b>Neu: Thema 04 Wendeschützschaltung und Thema 05 Torsteuerung.</b> Beide bauen aufeinander auf, bearbeiten Sie also zuerst Thema 03 und dann 04. Die Themen 01 und 02 bleiben zum Wiederholen freigeschaltet.</div>
   <div class="hinweis">🎮 <b>Neu: Gaming-Modus.</b> Mit Lernkarten, Quiz und Übungen sammeln Sie ⚡ Volt, halten Ihre 🔥 Uptime und laden mit der Klasse den 🔋 Klassen-Akku. Regeln und Abschalten: <a href="#" onclick="zeige('arena');return false">Arena</a>.</div>
   <div class="karte">
     <h3>So bereiten Sie sich vor</h3>
@@ -212,7 +212,7 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
     <div class="kachel" data-go="t02"><div class="nr">02</div><b>Schütz</b><p>Haupt- und Hilfsschütz, Aufbau, Funktionsweise, Kontaktbezeichnungen, Fehlersuche und Austausch</p><span class="badge ka">Kurzarbeit</span></div>
     <div class="kachel" data-go="t03"><div class="nr">03</div><b>Tippbetrieb zu Selbsthaltung</b><p>Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN – mit Simulator und Übungen</p><span class="badge">aktuell</span></div>
     <div class="kachel" data-go="t04"><div class="nr">04</div><b>Wendeschütz und Schützverriegelung</b><p>Rechtslauf und Linkslauf, zwei Motoren, ein Motor mit zwei Schützen, Verriegelung – in fünf Schritten mit Simulator</p><span class="badge">neu</span></div>
-    <div class="kachel zu"><div class="nr">05</div><b>Abschlussaufgabe Torsteuerung · SEE Electrical</b><p>folgt</p></div>
+    <div class="kachel" data-go="t05"><div class="nr">05</div><b>Torsteuerung · Praxiseinheit</b><p>Schiebetor im Labor aufbauen, Fehler suchen, erweitern – mit Arbeitsblättern, Tor-Simulator und Fehlersuche</p><span class="badge">neu</span></div>
   </div>
   <div class="karte">
     <h3>Nachschlagen</h3>
@@ -737,7 +737,58 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
 
   <div style="display:flex;justify-content:space-between;margin-top:12px"><button class="btn sek" id="s4Zur">Zurück</button><button class="btn" id="s4Vor">Weiter</button></div>
 </section>
-<section id="t05"><h2>05 Abschlussaufgabe Torsteuerung · SEE Electrical</h2><div class="hinweis">Dieser Abschnitt folgt.</div></section>
+<section id="t05">
+  <h2>05 Torsteuerung · Praxiseinheit</h2>
+  <p><span class="badge">05 Abschlussaufgabe Torsteuerung</span><span class="badge">Praxis: 8 UStd. im Labor</span></p>
+  <div class="karte">
+    <h3>Der Auftrag: Schiebetor der Raupengarage</h3>
+    <p>Das Schiebetor soll per Taster auf- und zufahren, an den Endlagen von selbst stehen bleiben und beim Fahren mit einer Rundumleuchte warnen. Die Steuerung ist eine Wendeschützschaltung (Thema 04) mit zwei Endtastern. Im Labor bauen Sie sie mit den ETS-Bausteinen auf.</p>
+    <table>
+      <tr><th>Schritt</th><th>Was Sie tun</th><th>Material (PDF)</th></tr>
+      <tr><td><b>1 Aufbauen</b></td><td>planen, verdrahten, prüfen, in Betrieb nehmen</td><td><a href="pdf/050_SuR_Arbeitsblatt1-Torsteuerung-Aufbau_26.pdf" target="_blank">Arbeitsblatt 1</a></td></tr>
+      <tr><td><b>2 Fehler suchen</b></td><td>eingebaute Fehler durch Messen finden</td><td><a href="pdf/051_SuR_Arbeitsblatt2-Torsteuerung-Fehlersuche_26.pdf" target="_blank">Arbeitsblatt 2</a></td></tr>
+      <tr><td><b>3 Erweitern</b></td><td>Sicherheitsleiste und Wahlaufgabe</td><td><a href="pdf/052_SuR_Arbeitsblatt3-Torsteuerung-Erweiterung_26.pdf" target="_blank">Arbeitsblatt 3</a></td></tr>
+      <tr><td><b>Hilfen</b></td><td>nachschlagen, sich einschätzen</td><td><a href="pdf/040_SuR_Infoblatt-Motorschutz_26.pdf" target="_blank">Infoblatt Motorschutz</a> · <a href="pdf/090_SuR_Hilfekarten-Torsteuerung_26.pdf" target="_blank">Hilfekarten</a> · <a href="pdf/091_SuR_Punktmatrix-Torsteuerung_26.pdf" target="_blank">Punktmatrix</a></td></tr>
+    </table>
+    <div class="hinweis"><b>Sicherheit im Labor:</b> Verdrahtet wird nur spannungsfrei. Zuerst wird der Steuerstromkreis mit 24 V DC allein geprüft. Den Lastkreis (400 V) schaltet nur die Lehrkraft nach der Sichtprüfung frei. Am eingeschalteten Lastkreis messen Sie nicht selbst.</div>
+  </div>
+  <div class="karte">
+    <h3>Betriebsmittel und ihre Aufgabe</h3>
+    <table>
+      <tr><th>Kennzeichen</th><th>Betriebsmittel</th><th>Aufgabe</th></tr>
+      <tr><td><b>T1, F2</b></td><td>Netzteil 24 V DC, Sicherung</td><td>versorgt und schützt den Steuerstromkreis</td></tr>
+      <tr><td><b>S0, S1</b></td><td>NOT-AUS, AUS-Taster</td><td>schalten beide Richtungen ab</td></tr>
+      <tr><td><b>S2, S3</b></td><td>EIN-Taster</td><td>Tor auf (Rechtslauf, Q1), Tor zu (Linkslauf, Q2)</td></tr>
+      <tr><td><b>B1, B2</b></td><td>Endtaster</td><td>melden „Tor offen“ und „Tor zu“</td></tr>
+      <tr><td><b>B3</b></td><td>Sicherheitsleiste</td><td>erkennt ein Hindernis beim Schließen</td></tr>
+      <tr><td><b>B0</b></td><td>Motorschutzrelais</td><td>schaltet bei Überlast über 95-96 ab</td></tr>
+      <tr><td><b>P1</b></td><td>Rundumleuchte</td><td>warnt, solange sich das Tor bewegt</td></tr>
+    </table>
+  </div>
+  <div class="karte">
+    <h3>Simulator: So soll sich das Tor verhalten</h3>
+    <p>Probieren Sie alle Funktionen aus, bevor Sie im Labor bauen. Sagen Sie jedes Mal zuerst voraus, was passiert.</p>
+    <div id="v5Knoepfe"></div>
+    <div class="breit" id="v5Bild"></div>
+    <div class="tech" id="v5Text"></div>
+  </div>
+  <div class="karte">
+    <h3>Übung A: Verhalten vorhersagen</h3>
+    <div id="a5Aufgabe"></div><div id="a5Opt"></div><div class="erkl" id="a5Erkl"></div>
+    <button class="btn" id="a5Neu" style="margin-top:8px">Nächste Aufgabe</button><p id="a5Stand" style="color:var(--grau);font-size:.9rem"></p>
+  </div>
+  <div class="karte">
+    <h3>Übung B: Ein Fehler ist eingebaut</h3>
+    <p>In dieser Torsteuerung steckt <b>ein</b> Fehler. Probieren Sie alle Funktionen, grenzen Sie ein und wählen Sie erst dann die Ursache.</p>
+    <div id="w5Knoepfe"></div>
+    <div class="breit" id="w5Bild"></div>
+    <div class="tech" id="w5Text"></div>
+    <div id="e5Opt"></div><div class="erkl" id="e5Erkl"></div>
+    <button class="btn" id="e5Neu" style="margin-top:8px">Nächster Fehler</button><p id="e5Stand" style="color:var(--grau);font-size:.9rem"></p>
+  </div>
+  <button class="btn" data-go="karten" data-filter="05">Lernkarten Thema 05</button>
+  <button class="btn sek" data-go="quiz" data-filter="05">Quiz Thema 05</button>
+</section>
 
 <!-- ================= LERNKARTEN ================= -->
 <section id="karten">
@@ -748,6 +799,7 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
     <button class="btn sek" data-f="02">Thema 02</button>
     <button class="btn sek" data-f="03">Thema 03</button>
     <button class="btn sek" data-f="04">Thema 04</button>
+    <button class="btn sek" data-f="05">Thema 05</button>
   </div>
   <div class="faecher">
     <div class="fach f1">Fach 1 · neu / nicht gewusst<b id="n1">0</b></div>
@@ -777,6 +829,7 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
     <button class="btn sek" data-f="02">Thema 02</button>
     <button class="btn sek" data-f="03">Thema 03</button>
     <button class="btn sek" data-f="04">Thema 04</button>
+    <button class="btn sek" data-f="05">Thema 05</button>
   </div>
   <div class="balken"><div id="qBalken" style="width:0"></div></div>
   <p id="qStand" style="color:var(--grau)"></p>
@@ -1255,7 +1308,15 @@ const KARTEN=[
 ['04','Welche Aufgaben haben die Hilfskontakte <b>13-14, 21-22 und 33-34</b> in der Wendeschützschaltung?','13-14: Selbsthaltung<br>21-22: Verriegelung des anderen Schützes<br>33-34: Meldeleuchte'],
 ['04','Wo liegen Not-Halt S0 und AUS-Taster S1 und warum?','Als Öffner im <b>gemeinsamen Pfad</b> vor beiden Selbsthaltungen. So schalten sie jede Drehrichtung ab.'],
 ['04','Was passiert beim <b>direkten Umschalten</b> von Rechts- auf Linkslauf (Schütz- und Tasterverriegelung)?','Der Öffner von S3 schaltet Q1 ab. Erst wenn Q1 abgefallen ist, schließt Q1 21-22 und Q2 zieht an. Der Motor wird mit hohem Strom abgebremst und läuft dann links.'],
-['04','Was ist der Unterschied zwischen einem <b>Motorschutzrelais (B0)</b> und einem <b>Motorschutzschalter</b>?','Das Motorschutzrelais schützt nur bei Überlast und schaltet über seinen Öffner 95-96 das Schütz ab. Der Motorschutzschalter schützt auch bei Kurzschluss und trennt den Hauptstromkreis selbst.']
+['04','Was ist der Unterschied zwischen einem <b>Motorschutzrelais (B0)</b> und einem <b>Motorschutzschalter</b>?','Das Motorschutzrelais schützt nur bei Überlast und schaltet über seinen Öffner 95-96 das Schütz ab. Der Motorschutzschalter schützt auch bei Kurzschluss und trennt den Hauptstromkreis selbst.'],
+['05','Welche Aufgabe haben die Endtaster <b>B1</b> und <b>B2</b> der Torsteuerung?','B1 meldet „Tor offen“ und schaltet Q1 ab. B2 meldet „Tor zu“ und schaltet Q2 ab. Beide wirken als <b>Öffner</b> im Pfad des jeweiligen Schützes.'],
+['05','Warum bleibt das Tor nach dem Entriegeln von NOT-AUS stehen?','Die Selbsthaltung ist abgefallen. Erst S2 oder S3 startet das Tor neu. So läuft nichts unerwartet an.'],
+['05','Wie wird die Rundumleuchte P1 angeschlossen, damit sie bei jeder Bewegung leuchtet?','Über je einen Schließer von Q1 und Q2, <b>parallel</b> geschaltet (ODER-Verknüpfung).'],
+['05','Wie wirkt die Sicherheitsleiste <b>B3</b> beim Schließen?','Ihr Öffner schaltet Q2 ab, ihr Schließer schaltet Q1 ein: Das Tor stoppt und öffnet wieder.'],
+['05','In welcher Reihenfolge nehmen Sie eine Schützschaltung in Betrieb?','1. Sichtprüfung und Durchgang spannungsfrei<br>2. Steuerstromkreis (24 V DC) allein<br>3. Lastkreis erst nach Freigabe'],
+['05','Beide Drehrichtungen fallen aus. Wo suchen Sie zuerst?','Im <b>gemeinsamen Pfad</b>: Netzteil T1, F2, B0 95-96, S0, S1.'],
+['05','An A1 eines Schützes liegen 24 V gegen 0 V, es zieht aber nicht an. Was messen Sie als Nächstes?','<b>A2 gegen 0 V.</b> Liegen dort auch 24 V, fehlt die Verbindung von A2 nach 0 V. Sind es 0 V, ist die Spule verdächtig.'],
+['05','Warum wiederholen Sie nach einer Reparatur die ganze Funktionsprüfung?','Es kann ein zweiter Fehler vorhanden sein, oder beim Umstecken ist ein neuer entstanden.']
 ];
 const LS='tfe1sur_skilift_karten_v1';
 let fachVon={};try{fachVon=JSON.parse(localStorage.getItem(LS))||{};}catch(e){fachVon={};}
@@ -1349,7 +1410,17 @@ const QUIZ=[
 ['04','Welche Aufgabe hat Q2 33-34 in der Schaltung?',['Selbsthaltung von Q2','Verriegelung von Q1','Meldeleuchte P2 einschalten','Überlastschutz des Motors'],2,'33-34 ist ein Schließer. Er schaltet die Meldeleuchte für Linkslauf.'],
 ['04','Schütz- und Tasterverriegelung, der Motor läuft rechts. S3 wird gedrückt. Was passiert zuerst?',['Q2 zieht an, danach fällt Q1 ab.','Der Öffner von S3 unterbricht den Pfad von Q1, Q1 fällt ab.','Beide Schütze sind kurz gleichzeitig angezogen.','Nichts, zuerst muss S1 gedrückt werden.'],1,'Q2 kann erst anziehen, wenn Q1 abgefallen ist und sein Öffner 21-22 wieder geschlossen hat.'],
 ['04','Der Motor ist überlastet, das Motorschutzrelais B0 löst aus. Wie wird der Motor abgeschaltet?',['Die Hauptkontakte von B0 trennen den Motor.','Der Öffner B0 95-96 öffnet, das Schütz fällt ab.','B0 schließt L1 und L3 kurz, F1 löst aus.','Der Motor muss an B0 von Hand ausgeschaltet werden.'],1,'Ein Motorschutzrelais hat keine Hauptkontakte zum Abschalten. Es unterbricht den Steuerstromkreis, und das Schütz trennt den Motor.'],
-['04','Welches Gerät schützt den Motor bei Überlast und bei Kurzschluss und schaltet selbst ab?',['das Motorschutzrelais','das Leistungsschütz','der Motorschutzschalter','die Meldeleuchte'],2,'Der Motorschutzschalter hat einen thermischen und einen magnetischen Auslöser und eigene Hauptkontakte. Das Motorschutzrelais B0 braucht dafür die Sicherung F1 und ein Schütz.']
+['04','Welches Gerät schützt den Motor bei Überlast und bei Kurzschluss und schaltet selbst ab?',['das Motorschutzrelais','das Leistungsschütz','der Motorschutzschalter','die Meldeleuchte'],2,'Der Motorschutzschalter hat einen thermischen und einen magnetischen Auslöser und eigene Hauptkontakte. Das Motorschutzrelais B0 braucht dafür die Sicherung F1 und ein Schütz.'],
+['05','Wo liegt der Öffner des Endtasters B1 (Tor offen)?',['im Pfad der Spule Q1','im Pfad der Spule Q2','parallel zu S2','im Lastkreis vor dem Motor'],0,'Q1 öffnet das Tor. Ist das Tor offen, muss Q1 abfallen.'],
+['05','Was passiert, wenn B1 als Schließer statt als Öffner angeschlossen ist?',['Das Tor fährt bei halber Öffnung nicht auf.','Das Tor fährt nicht mehr zu.','F2 löst sofort aus.','Die Rundumleuchte leuchtet dauernd.'],0,'Der Schließer ist unbetätigt offen. Der Pfad von Q1 ist unterbrochen, solange das Tor nicht ganz offen ist.'],
+['05','Welcher Stromkreis wird zuerst in Betrieb genommen?',['der Lastkreis mit 400 V','beide gleichzeitig','der Steuerstromkreis mit 24 V DC','nur der Motor allein'],2,'Bei 24 V lassen sich alle Funktionen gefahrlos prüfen, während der Lastkreis noch aus ist.'],
+['05','Eine Schützspule trägt die Angabe 24 V DC, 4,8 W. Welcher Strom fließt?',['0,1 A','0,2 A','0,5 A','5 A'],1,'I = P/U = 4,8 W / 24 V = 0,2 A.'],
+['05','S2 wird gedrückt gehalten. Hinter S1 messen Sie 24 V, hinter S2 0 V gegen 0 V. Wo liegt der Fehler?',['an S2 oder seiner Verdrahtung','an der Sicherung F2','an der Spule Q1','am NOT-AUS S0'],0,'Bis vor S2 liegt Spannung an, dahinter nicht. Der Fehler liegt zwischen den beiden Messpunkten.'],
+['05','Warum ist der NOT-AUS als Öffner ausgeführt?',['Ein Leitungsbruch wirkt dann wie Betätigen, die Anlage stoppt.','Öffner sind billiger als Schließer.','Er darf nur einmal betätigt werden.','So leuchtet P1 weiter.'],0,'Bei Drahtbruch oder gelöster Klemme fällt das Schütz ab. Ein Schließer würde bei Drahtbruch im Notfall nicht wirken.'],
+['05','Zwei Personen haben eine Torsteuerung verdrahtet. Wer schaltet den Lastkreis ein?',['die Person, die verdrahtet hat','die Lehrkraft nach der Sichtprüfung','wer zuerst fertig ist','niemand, der Motor läuft mit 24 V'],1,'Der Lastkreis mit 400 V wird erst nach Prüfung und Freigabe durch die Lehrkraft eingeschaltet.'],
+['05','Die Leitung am Schließer der Sicherheitsleiste B3 bricht unbemerkt. Was passiert beim nächsten Hindernis?',['Das Tor stoppt, öffnet aber nicht.','Das Tor schließt weiter.','Das Tor öffnet wie vorgesehen.','F1 löst aus.'],0,'Der Öffner schaltet Q2 noch ab. Das Öffnen über den Schließer fällt aus. Echte Tore brauchen deshalb geprüfte Schutzeinrichtungen.'],
+['05','Das Tor fährt beim Öffnen über die Endlage hinaus, beim Schließen hält es richtig. Was prüfen Sie?',['den Kontakt von B1 im Pfad von Q1','den Kontakt von B2 im Pfad von Q2','die Rundumleuchte P1','die Selbsthaltung von Q2'],0,'Nur das Abschalten beim Öffnen fehlt. Zuständig ist B1.'],
+['05','Welche Verknüpfung haben die beiden Kontakte für P1?',['UND','ODER','NICHT','keine'],1,'P1 leuchtet, wenn Q1 oder Q2 angezogen ist: zwei Schließer parallel.']
 ];
 let qListe=[],qPos=0,qPunkte=0,qFilter='alle';
 function startQuiz(f){qFilter=f||qFilter;document.querySelectorAll('#qFilter button').forEach(b=>b.className='btn'+(b.dataset.f===qFilter?'':' sek'));
@@ -1532,6 +1603,88 @@ const UC=[['a','Tippbetrieb: S1 EIN-Taster, Q1 Hauptschütz',()=>plan('tipp',nul
  ['d','Vorrang AUS mit zwei Bedienstellen: zusätzlich EIN-Taster S3 und AUS-Taster S4',planZwei]];
 $('ucListe').innerHTML=UC.map(([n,t])=>`<div class="karte" style="margin:8px 0"><b>${n})</b> ${t}<br><button class="btn sek" data-uc="${n}" style="margin-top:6px">Lösung aufdecken</button><div class="fig" id="uc_${n}" style="display:none"></div></div>`).join('');
 $('ucListe').querySelectorAll('[data-uc]').forEach(b=>b.onclick=()=>{const n=b.dataset.uc,f=$('uc_'+n);if(f.style.display==='none'){f.innerHTML=UC.find(x=>x[0]===n)[2]();f.style.display='block';b.textContent='Lösung ausblenden';}else{f.style.display='none';b.textContent='Lösung aufdecken';}});
+})();
+
+/* ================= THEMA 05: Torsteuerung ================= */
+(function(){
+const $=id=>document.getElementById(id),SW='#1b2630';
+const neu=(pos=50)=>({s0:0,s1:0,s2:0,s3:0,b3:0,q1:0,q2:0,pos,f:null});
+/* Fehler f: h1/h2 Selbsthaltung fehlt, b1/b2 Endtaster schaltet nicht ab, p Leuchte nur bei Q2, b0 ausgelöst, a2 Spule Q2 ohne 0 V */
+function logik(z){const b1=z.pos>=100&&z.f!=='b1',b2=z.pos<=0&&z.f!=='b2',frei=!z.s0&&!z.s1&&z.f!=='b0';
+  for(let i=0;i<4;i++){
+    z.q1=frei&&(z.s2||z.b3||(z.q1&&z.f!=='h1'))&&!b1&&!z.q2?1:0;
+    z.q2=frei&&(z.s3||(z.q2&&z.f!=='h2'))&&!b2&&!z.b3&&!z.q1&&z.f!=='a2'?1:0;}
+  z.p1=(z.q1&&z.f!=='p')||z.q2?1:0;return z;}
+function fahr(z,ds){z.pos=Math.max(-6,Math.min(106,z.pos+(z.q1-z.q2)*ds*22));
+  if(z.f!=='b1'&&z.pos>100)z.pos=100;if(z.f!=='b2'&&z.pos<0)z.pos=0;return logik(z);}
+window.tor5={neu,logik,fahr};
+const lampe=(x,n,an,c)=>`<circle cx="${x}" cy="34" r="12" fill="${an?c:'#fff'}" stroke="${SW}" stroke-width="2"/>`+T(x,64,n,'middle',12);
+function bild(z){const x=170+z.pos*1.7;
+  return svg(620,250,`<rect x="0" y="222" width="620" height="28" fill="#dfe5ea"/><path d="M150 222 V96 H350 V222" fill="#f4f6f8" stroke="${SW}" stroke-width="3"/><path d="M130 96 L250 58 L370 96 z" fill="#90a4ae" stroke="${SW}" stroke-width="2"/>`
+   +`<rect x="165" y="118" width="170" height="104" fill="#455a64"/>`+T(250,176,'Raupengarage','middle',14,'#fff')
+   +`<line x1="150" y1="113" x2="530" y2="113" stroke="${SW}" stroke-width="4"/><g><rect x="${x-5}" y="118" width="170" height="102" fill="#cfd8dc" stroke="${SW}" stroke-width="2.5"/>${[1,2,3,4].map(i=>`<line x1="${x-5+i*34}" y1="118" x2="${x-5+i*34}" y2="220" stroke="#90a4ae" stroke-width="2"/>`).join('')}</g>`
+   +`<circle cx="520" cy="98" r="8" fill="${z.pos>=100?'#ffd54f':'#fff'}" stroke="${SW}" stroke-width="2"/>`+T(534,102,'B1 (Tor offen)','start',12)
+   +`<circle cx="140" cy="113" r="8" fill="${z.pos<=0?'#ffd54f':'#fff'}" stroke="${SW}" stroke-width="2"/>`+T(126,117,'B2 (Tor zu)','end',12)
+   +lampe(430,'Q1 auf',z.q1,'#66bb6a')+lampe(495,'Q2 zu',z.q2,'#66bb6a')+lampe(560,'P1',z.p1,'#ffa726')
+   +(z.b3?T(20,205,'Hindernis: B3 betätigt','start',12,'#c0392b'):''));}
+function text(z,mitFehler){
+  if(z.pos>=104||z.pos<=-4)return '<b>Achtung:</b> Das Tor fährt über die Endlage hinaus. Drücken Sie S1.';
+  if(z.s0)return '<b>NOT-AUS ist verriegelt.</b> Nach dem Entriegeln bleibt das Tor stehen, bis S2 oder S3 neu gedrückt wird.';
+  if(z.b3&&!mitFehler)return '<b>B3 betätigt:</b> Das Schließen ist gesperrt, das Tor öffnet.';
+  if(z.q1)return '<b>Q1 angezogen:</b> Das Tor öffnet.'+(mitFehler?'':' Die Rundumleuchte warnt. S3 bleibt wegen der Schützverriegelung ohne Wirkung.');
+  if(z.q2)return '<b>Q2 angezogen:</b> Das Tor schließt.'+(mitFehler?'':' Die Rundumleuchte warnt. S2 bleibt wegen der Schützverriegelung ohne Wirkung.');
+  if(!mitFehler&&z.pos>=100)return '<b>Tor offen:</b> B1 ist betätigt und hat Q1 abgeschaltet.';
+  if(!mitFehler&&z.pos<=0)return '<b>Tor zu:</b> B2 ist betätigt und hat Q2 abgeschaltet.';
+  return 'Das Tor steht. Beide Schütze sind abgefallen.';}
+function anlage(p,mitFehler){const o={z:neu()};let alt='';
+  const K=[['s2','S2 Tor auf'],['s3','S3 Tor zu'],['s1','S1 AUS'],['b3','Hindernis (B3)']];
+  $(p+'Knoepfe').innerHTML=K.map(([k,t])=>`<button class="btn sek" data-k="${k}" style="touch-action:none;user-select:none">${t}</button>`).join('')+`<button class="btn sek" data-k="s0">S0 NOT-AUS</button><button class="btn sek" data-k="neu">Tor halb öffnen</button>`;
+  const B={};$(p+'Knoepfe').querySelectorAll('button').forEach(b=>B[b.dataset.k]=b);
+  const druck=(k,v)=>{o.z[k]=v;logik(o.z);o.mal();};
+  K.forEach(([k])=>{B[k].onpointerdown=e=>{e.preventDefault();druck(k,1);};
+    B[k].onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();druck(k,1);}};B[k].onkeyup=()=>druck(k,0);B[k].onblur=()=>{if(o.z[k])druck(k,0);};});
+  const los=()=>{if(o.z.s1||o.z.s2||o.z.s3||o.z.b3){o.z.s1=o.z.s2=o.z.s3=o.z.b3=0;logik(o.z);o.mal();}};
+  document.addEventListener('pointerup',los);document.addEventListener('pointercancel',los);
+  B.s0.onclick=()=>druck('s0',o.z.s0?0:1);
+  B.neu.onclick=()=>{const f=o.z.f;o.z=neu();o.z.f=f;logik(o.z);o.mal();};
+  o.mal=()=>{$(p+'Bild').innerHTML=bild(o.z);const t=text(o.z,mitFehler);if(t!==alt){alt=t;$(p+'Text').innerHTML=t;}
+    Object.keys(B).forEach(k=>{if(k!=='neu')B[k].className='btn'+(o.z[k]?'':' sek');});B.s0.textContent='S0 NOT-AUS'+(o.z.s0?' (verriegelt)':'');};
+  logik(o.z);o.mal();return o;}
+const V=anlage('v5',false),W=anlage('w5',true);let last=null;
+function tick(t){const ds=last===null?0:Math.min(.06,(t-last)/1000);last=t;
+  if($('t05').classList.contains('aktiv'))[V,W].forEach(o=>{if(o.z.q1||o.z.q2){fahr(o.z,ds);o.mal();}});
+  requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+function mc(p,opts,richtig,erkl,st,id){let fertig=false;$(p+'Erkl').style.display='none';
+  $(p+'Opt').innerHTML=opts.map(([v,t])=>`<button class="opt" data-v="${v}">${t}</button>`).join('');
+  $(p+'Opt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(fertig)return;fertig=true;st.n++;const ok=b.dataset.v===String(richtig);if(ok)st.r++;gmUebung(id,ok);
+    $(p+'Opt').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.v===String(richtig))o.classList.add('richtig');});if(!ok)b.classList.add('falsch');
+    $(p+'Erkl').style.display='block';$(p+'Erkl').innerHTML=(ok?'<b>Richtig.</b> ':'<b>Leider falsch.</b> ')+erkl;$(p+'Stand').textContent=`richtig: ${st.r} von ${st.n}`;});}
+/* Übung A */
+const VA=[
+['Das Tor fährt auf. S3 wird kurz gedrückt.',['Das Tor fährt weiter auf.','Das Tor stoppt.','Das Tor fährt sofort zu.'],'Q1 ist angezogen, sein Öffner 21-22 sperrt den Pfad von Q2 (Schützverriegelung).'],
+['Das Tor ist ganz offen. S2 wird gedrückt.',['Nichts passiert.','Q1 zieht an, der Motor brummt.','Das Tor fährt zu.'],'B1 ist betätigt, sein Öffner unterbricht den Pfad von Q1.'],
+['Das Tor schließt und trifft auf ein Hindernis (B3 vorhanden).',['Das Tor stoppt und öffnet wieder.','Das Tor stoppt und bleibt stehen.','Das Tor drückt weiter gegen das Hindernis.'],'Der Öffner von B3 schaltet Q2 ab, der Schließer von B3 schaltet Q1 ein.'],
+['Während der Fahrt wird NOT-AUS gedrückt und gleich wieder entriegelt.',['Das Tor bleibt stehen.','Das Tor fährt in derselben Richtung weiter.','Das Tor fährt automatisch auf.'],'Die Selbsthaltung ist abgefallen. Erst S2 oder S3 startet das Tor neu.'],
+['Beim Schließen erreicht das Tor die Endlage „zu“.',['Q2 fällt ab, P1 erlischt.','Q2 bleibt angezogen, nur P1 erlischt.','Q1 zieht an.'],'Der Öffner von B2 unterbricht den Pfad von Q2. Damit öffnet auch der Schließer für P1.'],
+['Das Tor fährt auf, der Motor wird überlastet und B0 löst aus.',['Q1 fällt ab, das Tor stoppt.','Nur P1 erlischt, das Tor fährt weiter.','F1 löst aus.'],'B0 ist ein Motorschutzrelais. Sein Öffner 95-96 unterbricht den Steuerstromkreis.'],
+['Das Tor ist zu. S2 wird kurz gedrückt.',['Das Tor fährt bis zur Endlage auf.','Das Tor fährt nur, solange S2 gedrückt ist.','Nichts passiert, weil B2 betätigt ist.'],'B2 liegt nur im Pfad von Q2. Q1 zieht an und hält sich über 13-14 selbst.']];
+let ra=[];const sa={r:0,n:0},se={r:0,n:0};
+function aNeu(){if(!ra.length)ra=mischen(VA.map((_,i)=>i));const v=VA[ra.pop()];$('a5Aufgabe').innerHTML=`<p class="frage">${v[0]}</p>`;mc('a5',mischen(v[1].map((t,i)=>[i,t])),0,v[2],sa,'a5');}
+$('a5Neu').onclick=aNeu;aNeu();
+/* Übung B */
+const FE={
+h1:['Der Schließer Q1 13-14 schließt nicht.','Das Tor öffnet nur, solange S2 gedrückt ist. Es fehlt die Selbsthaltung von Q1.'],
+h2:['Der Schließer Q2 13-14 schließt nicht.','Das Tor schließt nur, solange S3 gedrückt ist. Es fehlt die Selbsthaltung von Q2.'],
+b1:['Der Öffner von B1 ist überbrückt.','Beim Öffnen fährt das Tor über die Endlage hinaus. B1 schaltet Q1 nicht ab.'],
+b2:['Der Öffner von B2 ist überbrückt.','Beim Schließen fährt das Tor über die Endlage hinaus. B2 schaltet Q2 nicht ab.'],
+p:['Der Schließer Q1 33-34 für P1 schließt nicht.','P1 leuchtet beim Schließen, aber nicht beim Öffnen. Das Tor selbst arbeitet richtig.'],
+b0:['Das Motorschutzrelais B0 hat ausgelöst.','Beide Richtungen fallen aus, also liegt der Fehler im gemeinsamen Pfad. Der Öffner B0 95-96 ist offen.'],
+a2:['Die Leitung von A2 (Q2) nach 0 V fehlt.','Das Tor öffnet normal, Q2 zieht aber nie an. Der Fehler liegt im Pfad von Q2.']};
+let re=[];window.tor5.FE=FE;
+function eNeu(){if(!re.length)re=mischen(Object.keys(FE));const f=re.pop();W.z=neu();W.z.f=f;logik(W.z);W.mal();window.tor5.akt=f;
+  const andere=mischen(Object.keys(FE).filter(k=>k!==f)).slice(0,3);mc('e5',mischen([f,...andere]).map(k=>[k,FE[k][0]]),f,FE[f][1],se,'e5');}
+$('e5Neu').onclick=eNeu;eNeu();
 })();
 
 /* ================= THEMA 04: Wendeschützschaltung ================= */
@@ -1802,7 +1955,7 @@ const gmEl=s=>document.querySelector(s), gmWahl=a=>a[Math.floor(Math.random()*a.
 /* bestes Quiz-Ergebnis je Thema; „alle“ (gemischtes Quiz) zählt als Abschlusstest */
 const SPEICHER="lernfit_tfe1_sur_v1";
 let stand={quiz:{},serie:{}}; try{stand=Object.assign(stand,JSON.parse(localStorage.getItem(SPEICHER))||{});}catch(e){}
-const STATIONEN=[{id:"q01"},{id:"q02"},{id:"q03"},{id:"q04"},{id:"qtest",test:true}], THEMEN=[{id:"ski",aktiv:true}], THEMA_ST={ski:STATIONEN};
+const STATIONEN=[{id:"q01"},{id:"q02"},{id:"q03"},{id:"q04"},{id:"q05"},{id:"qtest",test:true}], THEMEN=[{id:"ski",aktiv:true}], THEMA_ST={ski:STATIONEN};
 function gmStandSichern(){try{localStorage.setItem(SPEICHER,JSON.stringify(stand));}catch(e){}}
 function gmQuizFertig(filter,pz){const id=filter==="alle"?"qtest":"q"+filter, vorher=stand.quiz[id]; stand.quiz[id]=Math.max(pz,vorher||0); gmStandSichern(); gmQuizEnde(pz,id==="qtest",vorher);}
 function gmUebung(id,ok){stand.serie[id]=ok?(stand.serie[id]||0)+1:0; gmStandSichern(); gmTrainer(id,ok,ok?GM.TRAINER:0,stand.serie[id]);}
