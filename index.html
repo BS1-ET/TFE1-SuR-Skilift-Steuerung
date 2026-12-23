@@ -97,9 +97,53 @@ footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
 .schritte{counter-reset:s;list-style:none;padding:0}
 .schritte li{counter-increment:s;margin:8px 0;padding-left:42px;position:relative}
 .schritte li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--blau);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+/* Gaming-Modus: Namen der BS1-Farben auf das TFE-Rot gelegt */
+:root{--schule:#C62828;--schule-hell:#fdecea;--linie:#d5dde5;--gruen-hell:#e8f5e9;--gelb-hell:#fff8e1;--gelb:#f6c343}
+.klein{font-size:.85rem;color:var(--grau)}.btn{background:var(--schule);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:.95rem;cursor:pointer;margin:4px 4px 4px 0}.btn.zweit{background:#fff;color:var(--schule);border:1px solid var(--schule)}.btn.klein{padding:4px 10px;font-size:.85rem;color:#C62828}.btn:disabled{opacity:.4;cursor:default}
+.balken{height:10px;background:var(--linie);border-radius:6px;overflow:hidden;margin:8px 0}.balken div{height:100%;background:var(--schule)}
+#arenaBox table,#arenaInnen table{border-collapse:collapse;width:100%}#arenaBox th,#arenaBox td{border:1px solid var(--linie);padding:6px 9px;text-align:left}#arenaBox th{background:var(--schule-hell)}
+#arenaBox{overflow-wrap:anywhere}#arenaBox .karte{overflow-x:auto}.modal .btn{font-family:inherit}
+#gmleiste{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px 18px;background:linear-gradient(90deg,#8e1b1b,#C62828);color:#fff;font-size:14px}
+#gmleiste .btn.zweit{background:#fff}
+#gmleiste .klein{color:#fdecea}
+#gmleiste .gmname{font-weight:bold;cursor:pointer;background:rgba(255,255,255,.15);padding:2px 10px;border-radius:12px}
+#gmleiste .heute{display:flex;align-items:center;gap:6px}
+#gmleiste .mini{display:inline-block;width:70px;height:8px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden}
+#gmleiste .mini span{display:block;height:100%;background:#ffca28}
+#toast{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:50;align-items:flex-end;pointer-events:none}
+.toast{background:#C62828;color:#fff;padding:8px 14px;border-radius:20px;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:opacity .5s,transform .5s}
+.toast.gross{background:#8e1b1b;font-size:16px;padding:12px 18px;border-radius:10px;border-left:5px solid #ffca28}
+.toast.weg{opacity:0;transform:translateY(10px)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.arena-kopf{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-top:4px solid var(--schule)}
+.gross{font-size:24px;font-weight:bold;margin:4px 0}
+.schalter{display:inline-flex;align-items:center;gap:8px;font-weight:bold;cursor:pointer}
+.schalter input{transform:scale(1.4)}
+.akku{position:relative;height:34px;border:3px solid #333;border-radius:6px;background:#eee;max-width:520px;margin:8px 0}
+.akku:after{content:"";position:absolute;right:-10px;top:8px;width:7px;height:12px;background:#333;border-radius:0 3px 3px 0}
+.akku div{height:100%;background:linear-gradient(90deg,#43a047,#7cb342);transition:width .6s}
+.akku span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.abz{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.abz div{border:1px solid var(--linie);border-radius:10px;padding:8px;text-align:center;opacity:.55;background:#fafafa}
+.abz div.hat{opacity:1;background:var(--gelb-hell);border-color:var(--gelb)}
+.abz span{font-size:26px;display:block}.abz b{display:block;font-size:14px}.abz small{color:var(--grau);font-size:11px}
+.leiter{display:flex;flex-wrap:wrap;gap:6px}
+.leiter div{flex:1;min-width:95px;border:1px solid var(--linie);border-radius:8px;padding:6px;text-align:center;font-size:13px}
+.leiter div.geschafft{background:var(--gruen-hell)}
+.leiter div.aktiv{background:var(--schule);color:#fff;border-color:var(--schule)}
+.leiter span{font-size:20px;display:block}.leiter small{display:block;font-size:11px}
+tr.ich td{background:var(--schule-hell);font-weight:bold}
+.regeln li{margin:6px 0}
+/* Boni und Tages-Einblendung */
+.bonuszeile{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--linie);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--gelb-hell,#fff8e1)}
+.bonuscode{text-align:center;min-width:64px}.bonuscode small{display:block;font-size:11px;color:var(--grau,#666)}.bonuscode b{font-size:20px;letter-spacing:2px;font-family:monospace}
+.tagesinfo h3{margin:12px 0 4px;font-size:15px}.tagesinfo .regeln{margin:4px 0}
+.ti-zeile{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.ti-gross{font-size:18px;font-weight:bold}
+.modal .karte{max-height:88vh;overflow:auto}
+html[data-theme=dark] .bonuszeile{background:#2e2814;border-color:#5a4a1a}
 </style>
 <meta name="color-scheme" content="light dark">
-<script>/*BS1-DARKMODE*/try{var t=localStorage.getItem("lernfit_thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}function themaWechseln(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("lernfit_thema",t)}catch(e){}document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})}document.addEventListener("DOMContentLoaded",function(){var t=document.documentElement.dataset.theme;document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})});</script>
+<script>/*BS1-DARKMODE-2*/function themaSys(){try{return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){return "light"}}function themaKnopf(){var t=document.documentElement.dataset.theme;document.querySelectorAll(".themaknopf").forEach(function(b){b.innerHTML=t==="dark"?'<span class="ti">☀️</span><span class="tt"> Hell</span>':'<span class="ti">🌙</span><span class="tt"> Dunkel</span>';b.title=t==="dark"?"Auf hell umschalten":"Auf dunkel umschalten"})}(function(){var t=null;try{t=sessionStorage.getItem("lernfit_thema")}catch(e){}document.documentElement.dataset.theme=t||themaSys();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){var s=null;try{s=sessionStorage.getItem("lernfit_thema")}catch(e){}if(!s){document.documentElement.dataset.theme=themaSys();themaKnopf()}})}catch(e){}})();function themaWechseln(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{sessionStorage.setItem("lernfit_thema",t)}catch(e){}themaKnopf()}document.addEventListener("DOMContentLoaded",themaKnopf);</script>
 <style>
 /* BS1-DARKMODE */
 html[data-theme=dark]{color-scheme:dark;--hell:#351b18;--grau:#e3e6e8;--rand:#343b41;--bg:#1c2126}
@@ -114,6 +158,11 @@ html[data-theme=dark] [style*="color:#ef6c00"]{color:#f7a664!important}
 html[data-theme=dark] [style*="background:#fafcfe"]{background:#161f28!important}
 html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:#1c1f25;color:#e6e8eb;border-color:#59606b}html[data-theme=dark] input::placeholder{color:#7d838c}html[data-theme=dark] a{color:#90caf9}html[data-theme=dark] main svg:not(.icon):not([width="16"]):not([width="20"]):not([width="24"]),html[data-theme=dark] canvas{background-color:#fff;border-radius:6px;filter:brightness(.92)}html[data-theme=dark] header img,html[data-theme=dark] header .logo{background:#fff;border-radius:8px;padding:3px 6px}html[data-theme=dark] header .logo svg{background:none;filter:none}
 .themaknopf{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:18px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap}header .themaknopf{margin-left:auto}.themaknopf.schwebend{position:fixed;top:8px;right:10px;z-index:99;background:rgba(255,255,255,.92);color:#202124}html[data-theme=dark] .themaknopf.schwebend{background:rgba(28,31,37,.92);color:#e6e8eb}@media print{.themaknopf{display:none}}
+html[data-theme=dark]{--linie:#343b41;--schule-hell:#351b18;--gruen-hell:#233324;--gelb-hell:#3c3417}
+html[data-theme=dark] .btn.zweit{background:#1c1c1c;color:#de7d7d}html[data-theme=dark] #gmleiste .btn.zweit{background:#1c1c1c}html[data-theme=dark] .abz div{background:#212121}
+html[data-theme=dark] #gmleiste{background:linear-gradient(90deg,#4a1212,#8e1b1b)}
+html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
+.logospalte{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0}.logospalte .themaknopf{margin:0;padding:2px 10px;font-size:12px;line-height:1.4}@media(max-width:600px){header .logospalte img{height:auto;max-width:120px}.logospalte .themaknopf .tt{display:none}}
 </style>
 </head>
 <body>
@@ -122,12 +171,12 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
 <div id="tfeLeiste"><a href="https://bs1-et.github.io/TFE1/sur.html" title="Zur Übersicht aller Seiten der TFE 1">🏠 TFE 1 › Steuerungs- und Regelungstechnik</a></div>
 
 <header>
-  <img src="img/logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="logospalte"><img src="img/logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität"><button type="button" class="themaknopf" onclick="themaWechseln()" title="Hell/Dunkel umschalten"><span class="ti">🌙</span><span class="tt"> Dunkel</span></button></div>
   <div class="t">
     <h1>Steuerungs- und Regelungstechnik · Skilift-Steuerung</h1>
     <p>TFE 1 · SuR · Lern-App zum Skript Skilift-Steuerung</p>
   </div>
-<button type="button" class="themaknopf" onclick="themaWechseln()" title="Hell/Dunkel umschalten">🌙 Dunkel</button></header>
+</header>
 <nav id="nav">
   <button data-s="start" class="aktiv">Start</button>
   <button data-s="t01">01 Bauteile · Steuern/Regeln</button>
@@ -137,13 +186,16 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
   <button data-s="t05" class="zu">05 Torsteuerung</button>
   <button data-s="karten">Lernkarten</button>
   <button data-s="quiz">Quiz</button>
+  <button data-s="arena">🎮 Arena</button>
 </nav>
+<div id="gmleiste"></div>
 <main>
 
 <!-- ================= START ================= -->
 <section id="start" class="aktiv">
   <h2>Willkommen zur Lern-App Skilift-Steuerung</h2>
   <div class="hinweis"><b>Aktuell: Thema 03 Tippbetrieb zu Selbsthaltung.</b> Üben Sie mit dem Simulator den Unterschied zwischen Tippbetrieb, Selbsthaltung, Vorrang AUS und Vorrang EIN. <b>Neu: Thema 04 Wendeschützschaltung.</b> Es baut auf der Selbsthaltung auf, bearbeiten Sie also zuerst Thema 03. Die Themen 01 und 02 bleiben zum Wiederholen freigeschaltet.</div>
+  <div class="hinweis">🎮 <b>Neu: Gaming-Modus.</b> Mit Lernkarten, Quiz und Übungen sammeln Sie ⚡ Volt, halten Ihre 🔥 Uptime und laden mit der Klasse den 🔋 Klassen-Akku. Regeln und Abschalten: <a href="#" onclick="zeige('arena');return false">Arena</a>.</div>
   <div class="karte">
     <h3>So bereiten Sie sich vor</h3>
     <ol class="schritte">
@@ -164,7 +216,7 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
   <div class="karte">
     <h3>Nachschlagen</h3>
     <p>Fachkunde Elektrotechnik: Kapitel Steuerungstechnik (Schütze, Schaltzeichen, Steuern und Regeln). Tabellenbuch Elektrotechnik, Auflage ____: Schaltzeichen Schaltglieder und Betätigungen, S. ____ · Kennbuchstaben nach DIN EN IEC 81346-2, S. ____ · Grundbegriffe der Regelungstechnik, S. ____ (selbst eintragen).</p>
-    <p style="font-size:.85rem;color:var(--grau)">Ihr Lernstand der Lernkarten wird nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten übertragen.</p>
+    <p style="font-size:.85rem;color:var(--grau)">Ihr Lernstand der Lernkarten wird nur in diesem Browser auf diesem Gerät gespeichert. Nur mit Lernkarte (QR-Code) werden Pseudonym, Volt, Rang, Uptime, Lerntage je Woche, Boni und das beste Quiz-Ergebnis je Thema übertragen – kein Name. Geben Sie nirgends personenbezogene Daten ein.</p>
   </div>
 </section>
 
@@ -713,6 +765,9 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
   <p id="qStand" style="color:var(--grau)"></p>
   <div class="karte" id="qBox"></div>
 </section>
+
+<!-- ================= ARENA (Gaming-Modus) ================= -->
+<section id="arena"><h2>🎮 Arena</h2><div id="arenaBox"></div></section>
 </main>
 <footer>Technikerschule Bayreuth · Fachschule für Fahrzeugtechnik und Elektromobilität · TFE 1 · Steuerungs- und Regelungstechnik · Schaltzeichen nach DIN EN 60617</footer>
 
@@ -1099,19 +1154,21 @@ ein('svgSchuetzK',schuetz('-K1',[],[['NO','13','14'],['NC','21','22'],['NC','31'
    else{const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest('#ddPool')){const s=quelle.parentElement;if(s.classList.contains('slot'))s.classList.remove('ok','nok');pool.appendChild(quelle);}}
    ueber=null;
  }
+ let ddVorbei=false;
  document.getElementById('ddPruefen').onclick=()=>{
    const sl=[...document.querySelectorAll('#ddBuehne .slot')];let r=0;
    sl.forEach(s=>{const c=s.querySelector('.chip');const ok=c&&c.textContent===s.dataset.soll;s.classList.toggle('ok',!!ok);s.classList.toggle('nok',!ok);if(ok)r++;});
+   if(!ddVorbei&&sl.every(x=>x.querySelector('.chip'))){ddVorbei=true;gmUebung('dd',r===sl.length);}
    document.getElementById('ddErg').textContent=r===sl.length?`Alles richtig: ${r} von ${sl.length}. Probieren Sie eine neue Aufgabe!`:`${r} von ${sl.length} richtig. Rote Felder korrigieren und erneut prüfen.`;
  };
- document.getElementById('ddLoesung').onclick=()=>{
+ document.getElementById('ddLoesung').onclick=()=>{ddVorbei=true;
    const pool=document.getElementById('ddPool');
    document.querySelectorAll('#ddBuehne .slot').forEach(s=>{const c=s.querySelector('.chip');if(c)pool.appendChild(c);});
    document.querySelectorAll('#ddBuehne .slot').forEach(s=>{const c=[...pool.children].find(k=>k.textContent===s.dataset.soll);if(c)s.appendChild(c);s.classList.remove('nok');s.classList.add('ok');});
    document.getElementById('ddErg').textContent='Lösung angezeigt. Starten Sie eine neue Aufgabe und versuchen Sie es selbst.';
  };
- document.getElementById('ddNeu').onclick=zeichne;
- document.querySelectorAll('#ddArt button').forEach(b=>b.onclick=()=>{art=b.dataset.a;document.querySelectorAll('#ddArt button').forEach(x=>x.className='btn'+(x===b?'':' sek'));zeichne();});
+ document.getElementById('ddNeu').onclick=()=>{ddVorbei=false;zeichne();};
+ document.querySelectorAll('#ddArt button').forEach(b=>b.onclick=()=>{art=b.dataset.a;document.querySelectorAll('#ddArt button').forEach(x=>x.className='btn'+(x===b?'':' sek'));ddVorbei=false;zeichne();});
  zeichne();
 })();
 
@@ -1206,7 +1263,7 @@ function naechsteKarte(){
 }
 function knoepfe(an){document.getElementById('kJa').disabled=!an;document.getElementById('kNein').disabled=!an;}
 document.getElementById('flip').onclick=()=>{if(kAkt===null)return;document.getElementById('flip').classList.toggle('um');knoepfe(true);};
-document.getElementById('kJa').onclick=()=>{fachVon[kAkt]=Math.min(3,fach(kAkt)+1);speichere();naechsteKarte();};
+document.getElementById('kJa').onclick=()=>{if(fach(kAkt)<3)gmKarte();fachVon[kAkt]=Math.min(3,fach(kAkt)+1);speichere();naechsteKarte();if(kAkt===null)gmAbzeichen('kasten');};
 document.getElementById('kNein').onclick=()=>{fachVon[kAkt]=1;speichere();naechsteKarte();};
 document.getElementById('kReset').onclick=()=>{if(confirm('Alle Karten zurück in Fach 1?')){fachVon={};speichere();naechsteKarte();}};
 naechsteKarte();
@@ -1281,7 +1338,7 @@ document.querySelectorAll('#qFilter button').forEach(b=>b.onclick=()=>startQuiz(
 function zeigeFrage(){
   const box=document.getElementById('qBox');
   document.getElementById('qBalken').style.width=(qPos/qListe.length*100)+'%';
-  if(qPos>=qListe.length){const p=Math.round(qPunkte/qListe.length*100);
+  if(qPos>=qListe.length){const p=Math.round(qPunkte/qListe.length*100);gmQuizFertig(qFilter,p);
     document.getElementById('qStand').textContent='';
     box.innerHTML=`<p class="ergebnis">${qPunkte} von ${qListe.length} richtig (${p} %)</p>`+(p>=80?'<div class="merke"><b>Bestanden!</b> Sie sind gut vorbereitet. Wiederholen Sie die Lernkarten aus Fach 1 und 2 noch einmal.</div>':'<div class="hinweis"><b>Noch nicht bestanden (ab 80 %).</b> Lesen Sie die Zusammenfassung erneut, arbeiten Sie mit den Lernkarten und starten Sie das Quiz noch einmal.</div>')+'<button class="btn" id="qNeu">Quiz neu starten</button>';
     document.getElementById('qNeu').onclick=()=>startQuiz();return;}
@@ -1289,7 +1346,7 @@ function zeigeFrage(){
   const opts=mischen(q[2].map((t,i)=>[t,i]));
   box.innerHTML=`<div class="frage">${q[1]}</div>`+opts.map(([t,i])=>`<button class="opt" data-i="${i}">${t}</button>`).join('')+`<div class="erkl" id="qErkl"></div><button class="btn" id="qWeiter" style="display:none;margin-top:10px">Weiter</button>`;
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const ok=+b.dataset.i===q[3];if(ok)qPunkte++;
+    const ok=+b.dataset.i===q[3];if(ok){qPunkte++;gmPunkte(GM.QUIZ_RICHTIG,'richtige Antwort');}
     box.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.i===q[3])o.classList.add('richtig');});
     if(!ok)b.classList.add('falsch');
     const e=document.getElementById('qErkl');e.style.display='block';e.innerHTML=(ok?'<b>Richtig.</b> ':'<b>Leider falsch.</b> ')+q[4];
@@ -1409,7 +1466,7 @@ function uaNeu(){
   $('uaOpt').innerHTML=mischen(MODI.slice()).map(x=>`<button class="opt" data-m="${x}">${NAMEN[x]}</button>`).join('');
   $('uaErkl').style.display='none';
   $('uaOpt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(ua.fertig)return;ua.fertig=true;ua.n++;const ok=b.dataset.m===ua.akt;if(ok)ua.r++;
+    if(ua.fertig)return;ua.fertig=true;ua.n++;const ok=b.dataset.m===ua.akt;if(ok)ua.r++;gmUebung('ua',ok);
     $('uaOpt').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.m===ua.akt)o.classList.add('richtig');});if(!ok)b.classList.add('falsch');
     const tipp={tipp:'Nur S1 in Reihe mit der Spule, kein Selbsthaltekontakt.',halt:'Selbsthaltekontakt Q1 13-14 parallel zu S1, zum Ausschalten nur der Not-Halt S0 (Pilztaster).',aus:'Der AUS-Taster S2 liegt vor der Parallelschaltung aus S1 und Q1 13-14.',ein:'Der AUS-Taster S2 liegt nur im Selbsthaltezweig, S1 führt direkt zur Spule.'};
     $('uaErkl').style.display='block';$('uaErkl').innerHTML=(ok?'<b>Richtig.</b> ':'<b>Leider falsch.</b> ')+tipp[ua.akt];
@@ -1434,7 +1491,7 @@ function ubNeu(){
   $('ubOpt').innerHTML=`<button class="opt" data-v="1">Q1 ist angezogen (Lüfter läuft)</button><button class="opt" data-v="0">Q1 ist abgefallen (Lüfter steht)</button>`;
   $('ubErkl').style.display='none';
   $('ubOpt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(ub.fertig)return;ub.fertig=true;ub.n++;const ok=+b.dataset.v===ub.loes;if(ok)ub.r++;
+    if(ub.fertig)return;ub.fertig=true;ub.n++;const ok=+b.dataset.v===ub.loes;if(ok)ub.r++;gmUebung('ub',ok);
     $('ubOpt').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.v===ub.loes)o.classList.add('richtig');});if(!ok)b.classList.add('falsch');
     $('ubErkl').style.display='block';$('ubErkl').innerHTML=(ok?'<b>Richtig.</b>':'<b>Leider falsch.</b>')+' Schritt für Schritt:<ol>'+log.map(x=>`<li>${x}</li>`).join('')+'</ol>';
     $('ubStand').textContent=`richtig: ${ub.r} von ${ub.n}`;
@@ -1688,12 +1745,13 @@ function oNeu(){let pos=0,fehl=0;$('o4Erg').textContent='';
   $('o4Liste').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(+b.dataset.i===pos){pos++;b.classList.remove('falsch');b.classList.add('richtig');b.disabled=true;b.innerHTML=`<b>${pos}.</b> `+b.innerHTML;
       if(pos===AB.length)[...$('o4Liste').children].sort((a,c)=>a.dataset.i-c.dataset.i).forEach(k=>$('o4Liste').appendChild(k));
+      if(pos===AB.length)gmUebung('o4',!fehl);
       $('o4Erg').textContent=pos===AB.length?(fehl?`Geschafft, mit ${fehl} Fehlversuch${fehl>1?'en':''}.`:'Fehlerfrei geordnet.'):'';}
     else{fehl++;b.classList.add('falsch');setTimeout(()=>b.classList.remove('falsch'),700);$('o4Erg').textContent='Davor passiert noch etwas anderes.';}});}
 $('o4Neu').onclick=oNeu;oNeu();
 function mc(pre,opts,richtig,erkl,stand){let fertig=false;$(pre+'Erkl').style.display='none';
   $(pre+'Opt').innerHTML=opts.map(([v,t])=>`<button class="opt" data-v="${v}">${t}</button>`).join('');
-  $(pre+'Opt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(fertig)return;fertig=true;stand.n++;const ok=b.dataset.v===String(richtig);if(ok)stand.r++;
+  $(pre+'Opt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(fertig)return;fertig=true;stand.n++;const ok=b.dataset.v===String(richtig);if(ok)stand.r++;gmUebung(pre,ok);
     $(pre+'Opt').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.v===String(richtig))o.classList.add('richtig');});if(!ok)b.classList.add('falsch');
     $(pre+'Erkl').style.display='block';$(pre+'Erkl').innerHTML=(ok?'<b>Richtig.</b> ':'<b>Leider falsch.</b> ')+erkl;$(pre+'Stand').textContent=`richtig: ${stand.r} von ${stand.n}`;});}
 const HA={s2:'S2 (Rechts) kurz drücken',s3:'S3 (Links) kurz drücken',s1:'S1 (AUS) kurz drücken',s0:'Not-Halt S0 betätigen und wieder entriegeln'};
@@ -1717,6 +1775,369 @@ $('f4Neu').onclick=fNeu;fNeu();
 gehe(1);
 })();
 
+</script>
+<script>
+/* ===== Gaming-Modus der TFE 1 (Konto gemeinsam mit der Startseite TFE1) ===== */
+const gmEl=s=>document.querySelector(s), gmWahl=a=>a[Math.floor(Math.random()*a.length)], gmZufall=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+/* bestes Quiz-Ergebnis je Thema; „alle“ (gemischtes Quiz) zählt als Abschlusstest */
+const SPEICHER="lernfit_tfe1_sur_v1";
+let stand={quiz:{},serie:{}}; try{stand=Object.assign(stand,JSON.parse(localStorage.getItem(SPEICHER))||{});}catch(e){}
+const STATIONEN=[{id:"q01"},{id:"q02"},{id:"q03"},{id:"q04"},{id:"qtest",test:true}], THEMEN=[{id:"ski",aktiv:true}], THEMA_ST={ski:STATIONEN};
+function gmStandSichern(){try{localStorage.setItem(SPEICHER,JSON.stringify(stand));}catch(e){}}
+function gmQuizFertig(filter,pz){const id=filter==="alle"?"qtest":"q"+filter, vorher=stand.quiz[id]; stand.quiz[id]=Math.max(pz,vorher||0); gmStandSichern(); gmQuizEnde(pz,id==="qtest",vorher);}
+function gmUebung(id,ok){stand.serie[id]=ok?(stand.serie[id]||0)+1:0; gmStandSichern(); gmTrainer(id,ok,ok?GM.TRAINER:0,stand.serie[id]);}
+/* =========================================================
+   GAMING-MODUL · TFE 1 (Stand 23.12.2026, aus EIE 12 übernommen)
+   Volt · Uptime · Ränge · Abzeichen · Klassen-Akku · Impulse
+   Ohne Server: alles lokal. Mit Server (Supabase): nur Pseudonym,
+   Volt, Rang, Uptime und Lerntage je Woche – kein Name.
+   ========================================================= */
+
+/* Server-Zugang: nach Einrichtung eintragen. Leer = nur lokal. */
+const GM_CFG = { url:"https://ofcxwfleflwrfcuqscdg.supabase.co", key:"sb_publishable_MU5yatFMkOrxqi5P4X8YJQ_RCU8BCpr", klasse:"tfe1" };
+
+const GM = {
+ TAGESZIEL:60,          // Volt pro Tag = 1 Lerntag
+ WOCHENZIEL:4,          // Lerntage pro Woche für die Uptime
+ TAGESLIMIT:300,        // mehr Volt pro Tag gibt es nicht (Abzeichen ausgenommen)
+ KARTEN_LIMIT:30,       // höchstens 30 V pro Tag aus Karteikarten
+ QUIZ_RICHTIG:2, QUIZ_BESTANDEN:10, QUIZ_100:5, TEST_ERST:50, TEST_WIEDER:10,
+ KARTE:1, TRAINER:3, ABZEICHEN:15, IMPULS:5, IMPULSE_PRO_WOCHE:3
+};
+/* Ferienwochen (ISO-Kalenderwoche): zählen nicht und reißen die Uptime nicht ab.
+   Weihnachtsferien 2026/27 – bitte mit dem Ferienkalender abgleichen und ergänzen. */
+const GM_FERIEN=["2026-W45","2026-W52","2026-W53","2027-W01","2027-W06","2027-W12","2027-W13","2027-W20","2027-W21","2027-W31"]; /* unterrichtsfreie Wochen laut Blockplan 2026/27 */
+const RAENGE=[["Funke",0,"✨"],["Leiter",500,"〰️"],["Schaltkreis",1200,"🔌"],["Spannungsprofi",2500,"⚡"],["Hochvolt",4000,"🔆"],["Netzmeister",6000,"🏭"],["Legende",9000,"👑"]];
+/* keine Altwerte: Gaming startet hier mit den Zielen vom 21.12.2026 */
+const GM_ALT={BIS_TAG:"2000-01-01",TAGESZIEL:60,BIS_WOCHE:"2000-W01",WOCHENZIEL:4};
+const gmZielTag=t=>t<GM_ALT.BIS_TAG?GM_ALT.TAGESZIEL:GM.TAGESZIEL;
+const gmZielWoche=w=>w<GM_ALT.BIS_WOCHE?GM_ALT.WOCHENZIEL:GM.WOCHENZIEL;
+const ABZEICHEN={
+ funke:["✨","Erster Funke","Ihr erster Lerntag"],
+ dauer2:["🔥","Dauerstrom","2 Wochen Uptime"],
+ dauer4:["⚙️","Netzstabil","4 Wochen Uptime"],
+ dauer8:["🏭","Kraftwerk","8 Wochen Uptime"],
+ kasten:["🗂️","Kasten leer","alle Karten eines Themas in Fach 3"],
+ voll:["🎯","Volltreffer","ein Quiz mit 100 %"],
+ profi:["🏁","Themen-Profi","das gemischte Quiz bestanden"],
+ serie10:["🧮","Serientäter","10 richtige Übungsaufgaben in Folge"],
+ comeback:["🔁","Comeback","Lerntag nach mindestens 14 Tagen Pause"],
+ team:["🤝","Teamplayer","3 Impulse eingelöst"]
+};
+/* ---------- Bonusziele ----------
+   Hauptränge, Uptime und gemischtes Quiz. */
+const GM_BLOECKE=[]; /* TFE 1 ist Vollzeit: keine Betriebsphasen, kein Bonus „Lerntage im Betrieb“ */
+const GM_B={RANG_AB:2, UPTIME:4, FREI:3, KLASSE:0.8, KLASSE_MIN:5};
+const VORNE=["Turbo","Blitz","Hyper","Mega","Ultra","Neon","Quanten","Plasma","Laser","Nitro","Funken","Pixel","Photon","Atom","Sonic","Cyber","Flux","Giga","Tera","Omega"];
+const HINTEN=["Diode","Ohm","Relais","Spule","Ampere","Watt","Tesla","Farad","Transistor","Thyristor","Sensor","Melder","Loop","Bus","Akku","Trafo","Zener","Kabel","Volt","Platine"];
+
+/* gemeinsames Konto für alle Lern-Apps der TFE 1 mit Gaming (gleiche Domain → gleicher Speicher) */
+const GM_SPEICHER="lernfit_tfe1_gm";
+let gm={an:true,start:false,volt:0,tage:{},karten:{},abz:{},karte:null,pseudo:null,wserver:{},team:0,wuerfel:0};
+try{const s=JSON.parse(localStorage.getItem(GM_SPEICHER));if(s)gm=Object.assign(gm,s);}catch(e){}
+function gmSichern(){try{localStorage.setItem(GM_SPEICHER,JSON.stringify(gm));}catch(e){} gmSyncBald();}
+
+/* ---------- Datum und Kalenderwoche ---------- */
+const gmHeute=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const gmDatum=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+function gmWoche(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const tag=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-tag);
+ const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+"-W"+String(w).padStart(2,"0");}
+function gmMontag(d){const m=new Date(d);const tag=m.getDay()||7;m.setDate(m.getDate()-tag+1);m.setHours(0,0,0,0);return m;}
+function gmMonat(montag){const do_=new Date(montag);do_.setDate(do_.getDate()+3);return do_.getFullYear()+"-"+String(do_.getMonth()+1).padStart(2,"0");}
+
+/* ---------- Pseudonym ---------- */
+const gmNeuesPseudo=()=>`${gmWahl(VORNE)}-${gmWahl(HINTEN)} ${gmZufall(10,99)}`;
+
+/* ---------- Auswertung ---------- */
+function gmLerntage(){return Object.keys(gm.tage).filter(t=>gm.tage[t]>=gmZielTag(t)).sort();}
+function gmWochen(){const W={};gmLerntage().forEach(t=>{const w=gmWoche(gmDatum(t));W[w]=(W[w]||0)+1;});
+ Object.entries(gm.wserver||{}).forEach(([w,n])=>{W[w]=Math.max(W[w]||0,n);});return W;}
+function gmUptime(){
+ const W=gmWochen(), heute=new Date(), akt=gmWoche(heute), mon=gmMontag(heute);
+ const lt=gmLerntage(); let erst=lt.length?gmMontag(gmDatum(lt[0])):null;
+ Object.keys(W).forEach(w=>{ /* Wochen vom Server: Montag zurückrechnen */
+  for(let d=new Date(mon),i=0;i<80;i++,d.setDate(d.getDate()-7)){ if(gmWoche(d)===w){ if(!erst||d<erst)erst=new Date(d); break; } } });
+ const verlauf=[]; let up=0; const joker={};
+ if(erst){ for(let d=new Date(erst);d<=mon;d.setDate(d.getDate()+7)){
+  const w=gmWoche(d),n=W[w]||0,monat=gmMonat(d),erste=d.getTime()===erst.getTime();
+  if(w===akt){ if(n>=gmZielWoche(w)){up++;verlauf.push([w,n,"ok"]);} else verlauf.push([w,n,GM_FERIEN.includes(w)?"Ferien":"läuft"]); }
+  else if(GM_FERIEN.includes(w)&&n<gmZielWoche(w)){verlauf.push([w,n,"Ferien"]);}
+  else if(n>=gmZielWoche(w)){up++;verlauf.push([w,n,"ok"]);}
+  else if(erste){verlauf.push([w,n,"Start"]);}
+  else if(!joker[monat]){joker[monat]=w;up++;verlauf.push([w,n,"Joker"]);}
+  else {up=0;verlauf.push([w,n,"aus"]);} } }
+ return {uptime:up,woche:W[akt]||0,akt,verlauf,jokerFrei:!joker[gmMonat(mon)]};
+}
+function gmRang(v=gm.volt){let i=0;RAENGE.forEach((r,j)=>{if(v>=r[1])i=j;});const r=RAENGE[i],n=RAENGE[i+1];
+ if(!n) return {name:r[0],icon:r[2],stufe:"",naechst:null,anteil:1,i};
+ const sp=(n[1]-r[1])/3,st=Math.min(2,Math.floor((v-r[1])/sp));
+ const ziel=st<2?r[1]+(st+1)*sp:n[1];
+ return {name:r[0],icon:r[2],stufe:["I","II","III"][st],naechst:Math.ceil(ziel),anteil:(v-(r[1]+st*sp))/sp,i};}
+const gmRangText=r=>`${r.name}${r.stufe?" "+r.stufe:""}`;
+
+/* ---------- Punkte vergeben ---------- */
+function gmPunkte(v,grund,ohneLimit){
+ if(!gm.an||v<=0) return 0;
+ const h=gmHeute(), vorher=gm.tage[h]||0, rangVor=gmRangText(gmRang());
+ if(!ohneLimit){ v=Math.max(0,Math.min(v,GM.TAGESLIMIT-vorher)); if(!v) return 0; }
+ if(!vorher){ const lt=gmLerntage(); if(lt.length){const letzte=gmDatum(lt[lt.length-1]);if((gmDatum(h)-letzte)/864e5>=14)gm._comeback=true;} }
+ gm.tage[h]=vorher+v; gm.volt+=v;
+ gmToast(`+${v} V ⚡ ${grund||""}`);
+ if(vorher<GM.TAGESZIEL&&gm.tage[h]>=GM.TAGESZIEL) gmTageszielErreicht();
+ const rangNach=gmRangText(gmRang()); if(rangNach!==rangVor) gmToast(`${gmRang().icon} Neuer Rang: <b>${rangNach}</b>!`,true);
+ gmSichern(); gmLeiste(); gmBonusPruefen(); return v;
+}
+function gmKarte(){ if(!gm.an)return; const h=gmHeute(); const k=gm.karten[h]||0; if(k>=GM.KARTEN_LIMIT)return; gm.karten[h]=k+GM.KARTE; gmPunkte(GM.KARTE,"Karte gewusst"); }
+function gmQuizEnde(pz,istTest,vorher){
+ if(!gm.an)return;
+ if(pz>=80){ if(istTest) gmPunkte((vorher||0)>=80?GM.TEST_WIEDER:GM.TEST_ERST,"Gemischtes Quiz bestanden"); else gmPunkte(GM.QUIZ_BESTANDEN,"Quiz bestanden"); }
+ if(pz===100){ gmPunkte(GM.QUIZ_100,"Volltreffer"); gmAbzeichen("voll"); }
+ if(istTest&&pz>=80) gmAbzeichen("profi");
+ gmBonusPruefen();
+}
+function gmTrainer(id,ok,v,serie){ if(!gm.an)return; if(ok&&v) gmPunkte(v,"Übung"); if(serie>=10) gmAbzeichen("serie10"); }
+function gmAbzeichen(id){ if(!gm.an||gm.abz[id])return; gm.abz[id]=gmHeute(); const a=ABZEICHEN[id];
+ gmToast(`${a[0]} Abzeichen <b>${a[1]}</b>!`,true); gmPunkte(GM.ABZEICHEN,"Abzeichen",true); }
+function gmTageszielErreicht(){
+ gmToast("✅ Tagesziel erreicht – heute ist ein Lerntag! Sie dürfen jetzt aufhören 😉",true);
+ gmAbzeichen("funke"); if(gm._comeback){delete gm._comeback;gmAbzeichen("comeback");}
+ const u=gmUptime().uptime; if(u>=2)gmAbzeichen("dauer2"); if(u>=4)gmAbzeichen("dauer4"); if(u>=8)gmAbzeichen("dauer8");
+ if(gmOnline()) gmRpc("gm_impulse_einloesen",{p_code:gm.karte.code}).then(n=>{n=+n||0; if(n>0){gmPunkte(n*GM.IMPULS,`${n} Impuls${n>1?'e':''} eingelöst`,true);gm.team+=n;if(gm.team>=3)gmAbzeichen("team");gmSichern();}}).catch(()=>{});
+}
+
+/* ---------- Bonusziele ---------- */
+const gmTT=s=>s.slice(8,10)+"."+s.slice(5,7)+".";
+function gmCode(id){ /* Prüfcode aus Kartencode + Bonus-ID (FNV-1a) – Lehrkraft prüft mit der Bonus-Prüfliste */
+ if(!gm.karte||!gm.karte.code) return null;
+ let h=0x811c9dc5; const s=gm.karte.code+"|"+id;
+ for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}
+ const A="ACDEFHJKLMNPRTUVWXY3479"; let c=""; for(let i=0;i<4;i++){c+=A[h%A.length];h=Math.floor(h/A.length);} return c;}
+function gmFreiPhase(tag){ if(!GM_BLOECKE.length) return null; let k="start"; for(const [v,b] of GM_BLOECKE){ if(tag>=v&&tag<=b) return null; if(tag>b) k=b; } return k; }
+function gmFreiText(k){return k==="start"?"bis "+gmTT(GM_BLOECKE[0][0]).replace(/^(\d+)/,d=>String(+d-1).padStart(2,"0")):"nach dem Block vom "+gmTT(k);}
+function gmTestStand(){ /* Abschlusstests der offenen Themen dieser App */
+ if(typeof THEMEN==="undefined"||typeof THEMA_ST==="undefined"||typeof stand==="undefined"||typeof SPEICHER==="undefined") return null;
+ const app=(SPEICHER.match(/lernfit_tfe1_([a-z]+)/)||[])[1]; if(!app) return null;
+ const ids=THEMEN.filter(t=>t.aktiv&&THEMA_ST[t.id]).map(t=>(THEMA_ST[t.id].find(x=>x.test)||{}).id).filter(Boolean);
+ if(!ids.length) return null;
+ return {app, ids, ok:ids.filter(i=>(stand.quiz[i]||0)>=80).length};
+}
+function gmBonusListe(){
+ const L=[], r=gmRang(), u=gmUptime();
+ for(let i=GM_B.RANG_AB;i<=r.i;i++) L.push(["rang-"+RAENGE[i][0].toLowerCase(),`${RAENGE[i][2]} Rang <b>${RAENGE[i][0]}</b> erreicht`]);
+ for(let k=GM_B.UPTIME;k<=u.uptime;k+=GM_B.UPTIME) L.push(["uptime-"+k,`🔥 <b>${k} Wochen Uptime</b>`]);
+ const t=gmTestStand(); if(t&&t.ok===t.ids.length) L.push([`tests-${t.app}-${t.ids.join("-")}`,`🏁 <b>Gemischtes Quiz</b> Skilift-Steuerung bestanden`]);
+ const F={}; gmLerntage().forEach(d=>{const k=gmFreiPhase(d); if(k!==null) F[k]=(F[k]||0)+1;});
+ Object.entries(F).forEach(([k,n])=>{ if(n>=GM_B.FREI) L.push(["frei-"+k,`🏠 <b>${GM_B.FREI} Lerntage im Betrieb</b> (${gmFreiText(k)})`]); });
+ return L;
+}
+function gmBonusPruefen(still){
+ if(!gm.an) return [];
+ gm.bonus=gm.bonus||{}; const neu=[];
+ gmBonusListe().forEach(([id,t])=>{ if(!gm.bonus[id]){ gm.bonus[id]={d:gmHeute(),t}; neu.push(id);} });
+ if(neu.length){ try{localStorage.setItem(GM_SPEICHER,JSON.stringify(gm));}catch(e){} if(!still&&gm.start) gmBonusModal(neu); }
+ return neu;
+}
+function gmBonusZeile(id){ const b=gm.bonus[id], c=gmCode(id);
+ return `<div class="bonuszeile"><div>${b.t}<div class="klein">erreicht am ${gmTT(b.d)}</div></div><div class="bonuscode">${c?`<small>Code</small><b>${c}</b>`:`<small>nur mit Lernkarte</small>`}</div></div>`; }
+function gmBonusModal(ids){
+ const d=document.createElement("div"); d.className="modal"; d.innerHTML=`<div class="karte" style="max-width:480px">
+  <h2>🎁 Bonus erreicht!</h2>${ids.map(gmBonusZeile).join("")}
+  <p><b>Kommen Sie damit zu Ihrer Lehrkraft</b> und zeigen Sie den Code – dafür gibt es einen kleinen Bonus. ${gm.karte?`Ihre Karte: <b>${String(gm.karte.nr).padStart(2,"0")}</b>`:""}</p>
+  <p class="klein">Der Bonus hat nichts mit Noten zu tun. Alle Codes finden Sie auch in der Arena.</p>
+  <p><button class="btn" onclick="this.closest('.modal').remove()">Super ⚡</button></p></div>`;
+ document.body.appendChild(d);
+}
+function gmNaechsteZiele(){ /* die nächsten Bonusziele mit Abstand */
+ const Z=[], r=gmRang(), u=gmUptime(), heute=gmHeute();
+ const nr=RAENGE.findIndex((x,i)=>i>=GM_B.RANG_AB&&gm.volt<x[1]); if(nr>=0) Z.push(`${RAENGE[nr][2]} Rang <b>${RAENGE[nr][0]}</b>: noch <b>${RAENGE[nr][1]-gm.volt} V</b>`);
+ const nu=(Math.floor(u.uptime/GM_B.UPTIME)+1)*GM_B.UPTIME; Z.push(`🔥 <b>${nu} Wochen Uptime</b>: noch ${nu-u.uptime} ${nu-u.uptime===1?"Woche":"Wochen"}`);
+ const k=gmFreiPhase(heute); if(k!==null&&!(gm.bonus||{})["frei-"+k]){ const n=gmLerntage().filter(d=>gmFreiPhase(d)===k).length; Z.push(`🏠 <b>${GM_B.FREI} Lerntage im Betrieb</b>: ${n} von ${GM_B.FREI}`); }
+ const t=gmTestStand(); if(t&&t.ok<t.ids.length) Z.push(`🏁 <b>Gemischtes Quiz</b> dieser App mit 80 % bestehen`);
+ return Z;
+}
+function gmKlassenbonus(d){ return d&&d.teilnehmer>=GM_B.KLASSE_MIN&&(d.akku||0)>=GM_B.KLASSE; }
+function gmKlasseText(d){ const a=Math.round((d.akku||0)*100);
+ return `<div class="akku"><div style="width:${a}%"></div><span>${a} %</span></div>`+
+  (gmKlassenbonus(d)?`<div class="hinweis" style="margin-top:8px">🎉 <b>Klassenbonus freigeschaltet!</b> Der Akku ist über ${Math.round(GM_B.KLASSE*100)} %. Sprechen Sie Ihre Lehrkraft an.</div>`
+   :`<p class="klein">🎁 Klassenbonus ab <b>${Math.round(GM_B.KLASSE*100)} %</b> in einer Woche${d.teilnehmer<GM_B.KLASSE_MIN?` (ab ${GM_B.KLASSE_MIN} Teilnehmenden)`:""} – jeder Lerntag lädt mit.</p>`); }
+
+/* ---------- Tages-Einblendung (1× pro Tag, gilt für alle Lern-Apps der TFE 1) ---------- */
+function gmTagesInfo(neu){
+ const r=gmRang(), u=gmUptime(), h=gm.tage[gmHeute()]||0, rest=Math.max(0,GM.WOCHENZIEL-u.woche), ferien=GM_FERIEN.includes(u.akt);
+ const d=document.createElement("div"); d.className="modal"; d.innerHTML=`<div class="karte tagesinfo" style="max-width:480px">
+  <h2>⚡ Hallo ${gm.pseudo||"Gast"}!</h2>
+  <div class="ti-zeile"><span class="ti-gross">${r.icon} ${gmRangText(r)}</span><span><b>${gm.volt} V</b></span></div>
+  ${r.naechst?`<div class="balken"><div style="width:${Math.round(r.anteil*100)}%"></div></div><p class="klein">▶ noch <b>${r.naechst-gm.volt} V</b> bis zur nächsten Stufe</p>`:`<p class="klein">Höchster Rang erreicht 👑</p>`}
+  <div class="ti-zeile"><span>🔥 Uptime <b>${u.uptime} ${u.uptime===1?"Woche":"Wochen"}</b></span><span>${gmPunkteWoche(u.woche)}</span></div>
+  <p class="klein">▶ ${rest?`diese Woche noch <b>${rest} Lerntag${rest>1?"e":""}</b> (je ${GM.TAGESZIEL} V)${ferien?" – Ferien: zählt freiwillig, die Uptime pausiert":""}`:"✅ Wochenziel geschafft – weitere Lerntage bringen Ihnen trotzdem Volt"} · heute ${Math.min(h,GM.TAGESZIEL)}/${GM.TAGESZIEL} V</p>
+  ${neu&&neu.length?`<h3>🎁 Neuer Bonus – kommen Sie zur Lehrkraft</h3>${neu.map(gmBonusZeile).join("")}`:""}
+  <h3>🎯 Ihre nächsten Ziele</h3><ul class="regeln">${gmNaechsteZiele().map(z=>`<li>${z}</li>`).join("")}</ul>
+  <h3>🔋 Klassen-Akku</h3><div id="tiKlasse">${gmOnline()?`<p class="klein">lädt …</p>`:`<p class="klein">Mit Ihrer Lernkarte sehen Sie hier den Klassen-Akku.</p>`}</div>
+  <p><button class="btn" onclick="this.closest('.modal').remove()">Los geht's ⚡</button> <button class="btn zweit" onclick="this.closest('.modal').remove();gmArenaOeffnen()">🎮 Arena</button></p></div>`;
+ document.body.appendChild(d);
+ if(gmOnline()) gmRpc("gm_klasse",{p_code:gm.karte.code}).then(k=>{const el=gmEl("#tiKlasse"); if(el) el.innerHTML=gmKlasseText(k);}).catch(()=>{const el=gmEl("#tiKlasse"); if(el) el.innerHTML=`<p class="klein">Gerade keine Verbindung.</p>`;});
+}
+
+/* ---------- Anzeige ---------- */
+function gmToast(t,gross){let el=gmEl("#toast");if(!el){el=document.createElement("div");el.id="toast";document.body.appendChild(el);}
+ const d=document.createElement("div");d.className="toast"+(gross?" gross":"");d.innerHTML=t;el.appendChild(d);while(el.children.length>4)el.firstChild.remove();setTimeout(()=>d.classList.add("weg"),gross?3200:1600);setTimeout(()=>d.remove(),gross?3800:2200);}
+function gmPunkteWoche(n){return Array.from({length:GM.WOCHENZIEL},(_,i)=>i<n?"🟧":"⬜").join("")+(n>GM.WOCHENZIEL?` +${n-GM.WOCHENZIEL}`:"");}
+function gmLeiste(){
+ const el=gmEl("#gmleiste"); if(!el) return;
+ if(!gm.an){el.innerHTML=`<span class="klein">🎮 Gaming-Modus ist aus – Sie lernen ohne Punkte.</span> <button class="btn zweit klein" onclick="gmSchalten(true)">einschalten</button>`;return;}
+ const r=gmRang(),u=gmUptime(),h=gm.tage[gmHeute()]||0;
+ el.innerHTML=`<span class="gmname" onclick="gmArenaOeffnen()">${gm.pseudo||"Gast"}</span>
+  <span title="Rang">${r.icon} ${gmRangText(r)}</span>
+  <span title="Volt gesamt"><b>⚡ ${gm.volt} V</b></span>
+  <span title="Uptime: Wochen in Folge mit mindestens ${GM.WOCHENZIEL} Lerntagen">🔥 Uptime ${u.uptime} Wo.</span>
+  <span title="Lerntage diese Woche">Woche ${gmPunkteWoche(u.woche)}</span>
+  <span title="Volt heute – ab ${GM.TAGESZIEL} V zählt der Tag als Lerntag" class="heute"><span class="mini"><span style="width:${Math.min(100,h/GM.TAGESZIEL*100)}%"></span></span> heute ${Math.min(h,GM.TAGESZIEL)}/${GM.TAGESZIEL} V${h>=GM.TAGESZIEL?" ✅":""}</span>`;
+}
+function gmSchalten(an){
+ if(!an&&!confirm("Gaming-Modus ausschalten? Solange er aus ist, sammeln Sie keine Volt und keine Lerntage, und Sie erscheinen nicht in Rangliste und Klassen-Akku. Sie können ihn jederzeit wieder einschalten."))return;
+ gm.an=an; gmSichern(); gmSyncJetzt(); seiteArena(); gmLeiste();
+}
+
+/* ---------- Arena ---------- */
+let GM_ZIEL=null;
+function gmArenaOeffnen(){ zeige("arena"); }
+function seiteArena(ziel){
+ if(ziel) GM_ZIEL=ziel; ziel=ziel||GM_ZIEL;
+ if(!ziel&&typeof nav==="function") nav("arena");
+ const r=gmRang(),u=gmUptime(),h=gm.tage[gmHeute()]||0;
+ const online=gmOnline();
+ (ziel?gmEl(ziel):gmEl("#app")).innerHTML=`<div id="arenaInnen">
+ <div class="karte arena-kopf">
+  <div><div class="klein">${gm.karte?`Karte ${String(gm.karte.nr).padStart(2,"0")} · ${gm.karte.klasse.toUpperCase()}`:"ohne Karte (nur dieses Gerät)"}</div>
+   <h2 style="margin:4px 0">${gm.an?(gm.pseudo||"Gast"):"🎮 Gaming-Modus aus"}</h2>
+   ${gm.an&&gm.pseudo?`<button class="btn zweit klein" onclick="gmWuerfeln()" ${gm.wuerfel>=3?"disabled":""}>🎲 neu würfeln (${3-gm.wuerfel}×)</button>`:""}</div>
+  <div style="text-align:right"><label class="schalter"><input type="checkbox" ${gm.an?"checked":""} onchange="gmSchalten(this.checked)"> <span>Gaming-Modus</span></label>
+   <div class="klein">${online?"🟢 mit der Klasse verbunden":"⚪ nur lokal"}</div></div></div>
+ ${gm.an?`
+ <div class="raster">
+  <div class="karte"><div class="klein">Rang</div><div class="gross">${r.icon} ${gmRangText(r)}</div>
+   ${r.naechst?`<div class="balken"><div style="width:${Math.round(r.anteil*100)}%"></div></div><div class="klein">noch ${r.naechst-gm.volt} V bis zur nächsten Stufe</div>`:`<div class="klein">Höchster Rang erreicht 👑</div>`}</div>
+  <div class="karte"><div class="klein">Volt gesamt</div><div class="gross">⚡ ${gm.volt} V</div><div class="klein">heute ${h} V · Tagesziel ${GM.TAGESZIEL} V ${h>=GM.TAGESZIEL?"✅":""}</div></div>
+  <div class="karte"><div class="klein">Uptime</div><div class="gross">🔥 ${u.uptime} ${u.uptime===1?"Woche":"Wochen"}</div><div class="klein">diese Woche ${gmPunkteWoche(u.woche)} · Joker im ${["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][new Date().getMonth()]}: ${u.jokerFrei?"🃏 frei":"verbraucht"}</div></div>
+ </div>
+ <div class="karte" id="klasse">${online?`<p class="klein">Lade Klassen-Akku und Rangliste …</p>`:`<h3>🔋 Klassen-Akku und Rangliste</h3><p class="klein">${gm.karte?"Die Verbindung zur Klasse ist noch nicht eingerichtet. Ihre Volt werden übertragen, sobald sie steht – nichts geht verloren.":"Scannen Sie den QR-Code Ihrer Lernkarte, dann sind Sie mit Ihrer Klasse verbunden. Ohne Karte zählt alles nur auf diesem Gerät."}</p>`}</div>
+ <div class="karte"><h3>🎁 Ihre Boni</h3>
+  ${Object.keys(gm.bonus||{}).length?Object.keys(gm.bonus).sort((a,b)=>gm.bonus[b].d.localeCompare(gm.bonus[a].d)).map(gmBonusZeile).join("")+`<p class="klein">Zeigen Sie den Code Ihrer Lehrkraft – sie hakt Ihren Bonus ab. Der Bonus hat nichts mit Noten zu tun.</p>`:`<p class="klein">Noch kein Bonus. Bei diesen Zielen dürfen Sie zur Lehrkraft kommen:</p>`}
+  <h3 style="margin-top:10px">🎯 Nächste Ziele</h3><ul class="regeln">${gmNaechsteZiele().map(z=>`<li>${z}</li>`).join("")}</ul></div>
+ <div class="karte"><h3>Abzeichen</h3><div class="abz">${Object.entries(ABZEICHEN).map(([id,a])=>`<div class="${gm.abz[id]?"hat":""}" title="${a[2]}"><span>${gm.abz[id]?a[0]:"🔒"}</span><b>${a[1]}</b><small>${a[2]}</small></div>`).join("")}</div></div>
+ <div class="karte"><h3>Rangleiter</h3><div class="leiter">${RAENGE.map((x,i)=>`<div class="${i===r.i?"aktiv":(i<r.i?"geschafft":"")}"><span>${x[2]}</span><b>${x[0]}</b><small>ab ${x[1]} V</small></div>`).join("")}</div></div>
+ <div class="karte"><h3>Ihre letzten Wochen</h3>${u.verlauf.length?`<table style="max-width:520px"><tr><th>Woche</th><th>Lerntage</th><th>Uptime</th></tr>${u.verlauf.slice(-8).reverse().map(([w,n,s])=>`<tr><td>${w.replace("-W"," · KW ")}</td><td>${gmPunkteWoche(n)}</td><td>${{ok:"✅ gehalten",Ferien:"🎄 Ferien – zählt nicht",Joker:"🃏 Joker",aus:"❌ abgerissen",läuft:"⏳ läuft",Start:"🚀 Start"}[s]}</td></tr>`).join("")}</table>`:`<p class="klein">Noch kein Lerntag. Sammeln Sie heute ${GM.TAGESZIEL} V – dann geht's los.</p>`}</div>
+ `:`<div class="karte"><p>Der Gaming-Modus ist aus. Sie lernen ganz normal weiter, es werden keine Volt und Lerntage gezählt, und Sie erscheinen nicht in Rangliste und Klassen-Akku.</p><p><button class="btn" onclick="gmSchalten(true)">🎮 Gaming-Modus einschalten</button></p></div>`}
+ <div class="karte"><h3>So funktioniert's</h3><ul class="regeln">
+  <li><b>⚡ Volt</b> gibt es für echtes Lernen: richtige Quizantwort +${GM.QUIZ_RICHTIG} V · Quiz bestanden +${GM.QUIZ_BESTANDEN} V · 100 % +${GM.QUIZ_100} V · Übungsaufgabe richtig +${GM.TRAINER} V · Karteikarte ein Fach weiter +${GM.KARTE} V (max. ${GM.KARTEN_LIMIT} V/Tag) · gemischtes Quiz zum ersten Mal bestanden +${GM.TEST_ERST} V · Abzeichen +${GM.ABZEICHEN} V. Höchstens ${GM.TAGESLIMIT} V pro Tag.</li>
+  <li><b>📘 Unterricht zählt nicht:</b> Volt gibt es nur in der Lern-App. Für Lernsituationen und ihre Tests gibt es keine – egal ob Sie online oder auf Papier arbeiten. So ist es für alle fair.</li>
+  <li><b>✅ Lerntag:</b> Ab <b>${GM.TAGESZIEL} V an einem Tag</b> zählt der Tag. Dafür brauchen Sie etwa 20–30 Minuten konzentriertes Lernen – danach dürfen Sie aufhören.</li>
+  <li><b>🔥 Uptime:</b> Wochen in Folge mit mindestens <b>${GM.WOCHENZIEL} Lerntagen</b> (Mo–So). Einmal pro Monat rettet Sie ein <b>🃏 Joker</b>. In den Ferien pausiert die Uptime.</li>
+  <li><b>🔋 Klassen-Akku:</b> Alle Lerntage der Klasse in dieser Woche. Voll ist er, wenn jede und jeder mit Gaming-Modus ${GM.WOCHENZIEL} Lerntage hat. Wer den Gaming-Modus ausschaltet, zählt nicht mit.</li>
+  <li><b>⚡ Impuls:</b> Schicken Sie bis zu ${GM.IMPULSE_PRO_WOCHE} Personen aus der Klasse pro Woche einen Impuls. Erreicht die Person innerhalb von 3 Tagen ein Tagesziel, bekommen Sie beide +${GM.IMPULS} V.</li>
+  <li><b>🎁 Boni:</b> Für jeden neuen Hauptrang ab ${RAENGE[GM_B.RANG_AB][0]}, alle ${GM_B.UPTIME} Wochen Uptime, und das bestandene gemischte Quiz der Lern-App bekommen Sie einen Code – damit dürfen Sie zur Lehrkraft. Ab ${Math.round(GM_B.KLASSE*100)} % Klassen-Akku in einer Woche gibt es einen Klassenbonus. Boni haben nichts mit Noten zu tun.</li>
+  <li><b>🔗 Ein Konto:</b> Volt, Uptime, Rang und Pseudonym gelten gemeinsam in allen Lern-Apps der TFE 1 (Startseite, Lern-App Skilift-Steuerung). Mit Ihrer Lernkarte sind Sie überall angemeldet – auf jedem Gerät mit demselben Namen.</li>
+  <li><b>🎲 Pseudonym:</b> Ihr Name wird zufällig erzeugt – niemand in der Klasse sieht, wer Sie sind. Sie können 3× neu würfeln.</li></ul></div>
+ </div>`;
+ if(online) gmKlasseLaden();
+}
+async function gmKlasseLaden(){
+ const el=gmEl("#klasse"); if(!el)return;
+ try{
+  const d=await gmRpc("gm_klasse",{p_code:gm.karte.code});
+  const ich=gm.pseudo, akku=Math.round((d.akku||0)*100);
+  const liste=(d.liste||[]); const pos=liste.findIndex(x=>x.p===ich);
+  const sichtbar=liste.slice(0,10); if(pos>=10) sichtbar.push(liste[pos]);
+  const imp=d.impulse||{erhalten:[],gesendet:0};
+  el.innerHTML=`<h3>🔋 Klassen-Akku ${d.klasse?d.klasse.toUpperCase():""}</h3>
+   ${gmKlasseText(d)}
+   <p class="klein">${d.teilnehmer} im Gaming-Modus · ${d.voll} davon haben ihr Wochenziel schon erreicht. ${akku>=100?"🎉 <b>Akku voll!</b>":""}</p>
+   ${imp.erhalten.length?`<div class="hinweis">${imp.erhalten.map(x=>`⚡ <b>${x.von}</b> hat Ihnen einen Impuls geschickt.`).join("<br>")}<br>Erreichen Sie innerhalb von 3 Tagen Ihr Tagesziel – dann bekommen Sie beide +${GM.IMPULS} V.</div>`:""}
+   <h3>🏆 Rangliste</h3>
+   <table><tr><th>#</th><th>Pseudonym</th><th>Rang</th><th>Volt</th><th>Uptime</th><th>Woche</th><th></th></tr>
+   ${sichtbar.map(x=>{const nr=liste.indexOf(x)+1;return `<tr class="${x.p===ich?"ich":""}"><td>${nr}</td><td>${x.p}${x.p===ich?" (Sie)":""}</td><td>${x.r||""}</td><td>${x.v}</td><td>${x.u} Wo.</td><td>${gmPunkteWoche(x.t)}</td>
+    <td>${x.p!==ich&&imp.gesendet<GM.IMPULSE_PRO_WOCHE&&!(imp.an||[]).includes(x.p)?`<button class="btn zweit klein" onclick="gmImpuls('${x.p}')">⚡ Impuls</button>`:((imp.an||[]).includes(x.p)?"⚡ gesendet":"")}</td></tr>`;}).join("")}</table>
+   <p class="klein">Impulse diese Woche: ${imp.gesendet} von ${GM.IMPULSE_PRO_WOCHE}</p>`;
+ }catch(e){ el.innerHTML=`<h3>🔋 Klassen-Akku und Rangliste</h3><p class="klein">Gerade keine Verbindung. Ihre Volt bleiben auf diesem Gerät gespeichert und werden später übertragen.</p>`; }
+}
+async function gmImpuls(p){ try{const r=await gmRpc("gm_impuls",{p_code:gm.karte.code,p_an:p}); gmToast(r&&r.ok?`⚡ Impuls an ${p} gesendet`:(r&&r.fehler)||"Impuls nicht möglich"); }catch(e){gmToast("Keine Verbindung");} gmKlasseLaden(); }
+async function gmWuerfeln(){
+ if(gm.wuerfel>=3)return;
+ for(let i=0;i<8;i++){ const v=gmNeuesPseudo();
+  if(!gmOnline()){gm.pseudo=v;gm.wuerfel++;break;}
+  try{const r=await gmRpc("gm_wuerfeln",{p_code:gm.karte.code,p_vorschlag:v}); if(r.ok){gm.pseudo=r.pseudonym;gm.wuerfel=r.wuerfel;break;} if(r.fehler==="limit"){gm.wuerfel=3;break;}}catch(e){gmToast("Keine Verbindung");return;} }
+ gmSichern(); seiteArena();
+}
+
+/* ---------- Server (Supabase) ---------- */
+const gmOnline=()=>!!(GM_CFG.url&&GM_CFG.key&&gm.karte&&gm.karte.code);
+async function gmRpc(fn,args){
+ const h={"apikey":GM_CFG.key,"Content-Type":"application/json"};
+ if(!GM_CFG.key.startsWith("sb_publishable_")) h.Authorization="Bearer "+GM_CFG.key;
+ const r=await fetch(GM_CFG.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args)});
+ if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+}
+let gmSyncTimer=null;
+function gmSyncBald(){ if(!gmOnline())return; clearTimeout(gmSyncTimer); gmSyncTimer=setTimeout(gmSyncJetzt,4000); }
+async function gmSyncJetzt(){
+ if(!gmOnline())return; clearTimeout(gmSyncTimer);
+ const u=gmUptime(), W=gmWochen(), wl={}; Object.keys(W).sort().slice(-12).forEach(k=>wl[k]=Math.min(7,W[k]));
+ try{ await gmRpc("gm_sync",{p_code:gm.karte.code,p_gaming:!!gm.an,p_volt:gm.volt,p_wochen:wl,p_uptime:u.uptime,p_rang:gmRangText(gmRang()),...gmLernstandSync()});
+  const b=await gmRpc("gm_bonus_abholen",{p_code:gm.karte.code}); const n=+b||0;
+  if(n>0&&gm.an){gmPunkte(n*GM.IMPULS,`Ihr Impuls hat gewirkt (${n}×)`,true);gm.team+=n;if(gm.team>=3)gmAbzeichen("team");try{localStorage.setItem(GM_SPEICHER,JSON.stringify(gm));}catch(e){}}
+ }catch(e){}
+}
+
+function gmLernstandSync(){ /* Lernstand dieser App (beste % je Station) und erreichte Boni – für die Übersicht der Lehrkraft */
+ const o={p_boni:Object.fromEntries(Object.entries(gm.bonus||{}).map(([k,v])=>[k,v.d]))};
+ if(typeof stand!=="undefined"&&typeof STATIONEN!=="undefined"&&typeof SPEICHER!=="undefined"){
+  const app=(SPEICHER.match(/lernfit_tfe1_([a-z]+)/)||[])[1];
+  if(app){ const ls={}; STATIONEN.forEach(x=>{const v=stand.quiz[x.id]; if(typeof v==="number") ls[x.id]=Math.round(v);}); o.p_app=app; o.p_lernstand=ls; } }
+ return o;
+}
+/* ---------- Anmeldung mit der QR-Karte ---------- */
+async function gmStart(){
+ const p=new URLSearchParams(location.search), k=p.get("k");
+ if(k&&/^[A-Z0-9-]{8,40}$/.test(k)){
+  const t=k.split("-");
+  if(t[0]==="TFE1") gm.karte={code:k,nr:+t[1]||0,klasse:GM_CFG.klasse};
+  else gmToast("Diese Lernkarte gehört zu einer anderen Klasse.",true);
+  p.delete("k"); history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:"")+location.hash);
+ }
+ if(gmOnline()){
+  try{
+   let r=null; for(let i=0;i<8;i++){ r=await gmRpc("gm_anmelden",{p_code:gm.karte.code,p_vorschlag:gm.pseudo||gmNeuesPseudo()}); if(r.ok||r.fehler!=="vergeben")break; gm.pseudo=null; }
+   if(r&&r.ok){ gm.pseudo=r.pseudonym; gm.karte.nr=r.nr; gm.karte.klasse=r.klasse; gm.wuerfel=r.wuerfel||0;
+    gm.volt=Math.max(gm.volt,r.volt||0); gm.wserver=r.wochen||{};
+    if(typeof r.gaming==="boolean"&&!gm.start) gm.an=r.gaming; }
+   else if(r&&r.fehler==="unbekannt"){ gmToast("Diese Lernkarte ist unbekannt – fragen Sie Ihre Lehrkraft.",true); gm.karte=null; }
+  }catch(e){}
+ }
+ if(!gm.pseudo) gm.pseudo=gmNeuesPseudo();
+ const neu=!gm.start; gm.start=true;
+ try{localStorage.setItem(GM_SPEICHER,JSON.stringify(gm));}catch(e){}
+ gmLeiste(); if(gmOnline()) gmSyncJetzt();
+ const boni=gmBonusPruefen(true);
+ if(neu){ gmWillkommen(); gm.tagesInfo=gmHeute(); }
+ else if(gm.an&&gm.tagesInfo!==gmHeute()){ gm.tagesInfo=gmHeute(); gmTagesInfo(boni); }
+ else if(boni.length) gmBonusModal(boni);
+ try{localStorage.setItem(GM_SPEICHER,JSON.stringify(gm));}catch(e){}
+}
+function gmWillkommen(){
+ const d=document.createElement("div"); d.className="modal"; d.innerHTML=`<div class="karte" style="max-width:520px">
+  <h2>🎮 Willkommen im Gaming-Modus!</h2>
+  <p>Ihr Pseudonym: <b style="font-size:20px">${gm.pseudo}</b></p>
+  <p class="klein">Niemand in der Klasse sieht, wer sich hinter dem Pseudonym verbirgt. Geben Sie nirgends Ihren echten Namen ein.</p>
+  <ul class="regeln"><li>⚡ Sammeln Sie <b>Volt</b> für echtes Lernen.</li><li>✅ <b>${GM.TAGESZIEL} V</b> an einem Tag = ein Lerntag (etwa 20–30 Minuten).</li><li>🔥 <b>${GM.WOCHENZIEL} Lerntage pro Woche</b> halten Ihre Uptime.</li><li>🔋 Laden Sie mit Ihrer Klasse den <b>Klassen-Akku</b>.</li></ul>
+  <p><button class="btn" onclick="this.closest('.modal').remove()">Los geht's ⚡</button> <button class="btn zweit" onclick="this.closest('.modal').remove();gm.an=false;gmSichern();gmSyncJetzt();gmLeiste()">Ohne Gaming lernen</button></p>
+  <p class="klein">Sie können den Gaming-Modus jederzeit in der Arena an- oder ausschalten.</p>
+  <p class="klein">📌 Tipp: Öffnen Sie die Seite nach dem Scannen in <b>Chrome oder Safari</b> und legen Sie ein Lesezeichen an. Im Fenster der Scanner-App bleibt die Anmeldung nicht immer gespeichert. Scannen Sie die Karte erneut, bekommen Sie wieder denselben Namen und Ihre Volt.</p></div>`;
+ document.body.appendChild(d);
+}
+
+document.querySelector('#nav button[data-s="arena"]').onclick=()=>{zeige("arena");seiteArena();};
+seiteArena("#arenaBox"); gmLeiste();
+gmStart().then(()=>seiteArena());
 </script>
 </body>
 </html>
