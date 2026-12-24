@@ -484,6 +484,7 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
 
   <div class="karte">
     <h3>2 Simulator: vier Grundschaltungen im Steuerstromkreis</h3>
+    <div class="hinweis"><b>Taster-Bezeichnungen:</b> Hier und in Blatt 022 ist <b>S1 der AUS-Taster</b> und <b>S2 der EIN-Taster</b>, genau wie später bei der Torsteuerung. In 030 und 031 ist S1 der EIN-Taster. Achten Sie immer auf die Angaben im jeweiligen Plan.</div>
     <p>Wählen Sie eine Schaltung und drücken Sie die Taster. Rot und bewegt: Hier fließt Strom. Mit „Taster festhalten“ bleiben Taster gedrückt, bis Sie erneut klicken – so können Sie S1 und S2 <b>gleichzeitig</b> betätigen. Betätigte Taster sind im Schaltbild <b style="color:#ef6c00">orange</b> und eingedrückt dargestellt.</p>
     <div class="filter" id="s3Modus">
       <button class="btn" data-m="tipp">a) Tippbetrieb</button>
@@ -506,16 +507,16 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
 
   <div class="karte">
     <h3>3 Die Schaltungen im Vergleich</h3>
-    <table>
+    <div style="overflow-x:auto"><table>
       <tr><th>Schaltung</th><th>Aufbau im Steuerstromkreis</th><th>Verhalten</th><th>Einsatz</th></tr>
-      <tr><td><b>Tippbetrieb</b></td><td>EIN-Taster S1 (Schließer) in Reihe mit der Spule Q1</td><td>Q1 ist nur angezogen, solange S1 gedrückt ist</td><td>Einrichten, Positionieren, Kran „tippen“</td></tr>
-      <tr><td><b>Selbsthaltung</b></td><td>Schließer <b>Q1 13-14</b> parallel zu S1</td><td>Nach Loslassen von S1 hält sich Q1 über den eigenen Kontakt</td><td>Dauerbetrieb: Lüfter, Pumpe, Förderband</td></tr>
-      <tr><td><b>Vorrang AUS</b></td><td>AUS-Taster S2 (Öffner) <b>vor</b> der Parallelschaltung aus S1 und Q1 13-14</td><td>S1 und S2 gleichzeitig: Q1 fällt ab bzw. zieht nicht an</td><td><b>Standardschaltung</b>: Im Zweifel schaltet die Anlage ab (sicherer Zustand)</td></tr>
-      <tr><td><b>Vorrang EIN</b></td><td>S2 (Öffner) nur im Selbsthaltezweig, in Reihe mit Q1 13-14; S1 direkt zur Spule</td><td>S1 und S2 gleichzeitig: Q1 zieht an bzw. bleibt angezogen</td><td>selten: wenn ungewolltes Abschalten gefährlich wäre (z. B. Lüftung, Kühlung)</td></tr>
-    </table>
+      <tr><td><b>Tippbetrieb</b></td><td>EIN-Taster S2 (Schließer) in Reihe mit der Spule Q1</td><td>Q1 ist nur angezogen, solange S2 gedrückt ist</td><td>Einrichten, Positionieren, Kran „tippen“</td></tr>
+      <tr><td><b>Selbsthaltung</b></td><td>Schließer <b>Q1 13-14</b> parallel zu S2</td><td>Nach Loslassen von S2 hält sich Q1 über den eigenen Kontakt</td><td>Dauerbetrieb: Lüfter, Pumpe, Förderband</td></tr>
+      <tr><td><b>Vorrang AUS</b></td><td>AUS-Taster S1 (Öffner) <b>vor</b> der Parallelschaltung aus S2 und Q1 13-14</td><td>S1 und S2 gleichzeitig: Q1 fällt ab bzw. zieht nicht an</td><td><b>Standardschaltung</b>: Im Zweifel schaltet die Anlage ab (sicherer Zustand)</td></tr>
+      <tr><td><b>Vorrang EIN</b></td><td>S1 (Öffner) nur im Selbsthaltezweig, in Reihe mit Q1 13-14; S2 direkt zur Spule</td><td>S1 und S2 gleichzeitig: Q1 zieht an bzw. bleibt angezogen</td><td>selten: wenn ungewolltes Abschalten gefährlich wäre (z. B. Lüftung, Kühlung)</td></tr>
+    </table></div>
     <div class="merke"><b>Merke:</b> Der Selbsthaltekontakt ist ein <b>Schließer des eigenen Schützes</b> (13-14) und liegt <b>parallel zum EIN-Taster</b>. Ob Vorrang AUS oder EIN gilt, entscheidet nur, <b>wo der AUS-Taster sitzt</b>: vor der Parallelschaltung (AUS) oder im Selbsthaltezweig (EIN).</div>
     <div class="zwei">
-      <div class="tech"><b>Zweite Bedienstelle:</b> Ein weiterer <b>EIN-Taster</b> (S3) kommt <b>parallel</b> zu S1 (ODER). Ein weiterer <b>AUS-Taster</b> (S4) kommt als Öffner <b>in Reihe</b> zu S2 (UND).</div>
+      <div class="tech"><b>Zweite Bedienstelle:</b> Ein weiterer <b>EIN-Taster</b> (S3) kommt <b>parallel</b> zu S2 (ODER). Ein weiterer <b>AUS-Taster</b> (S4) kommt als Öffner <b>in Reihe</b> zu S1 (UND).</div>
       <div class="tech"><b>Warum ist der AUS-Taster ein Öffner?</b> Bricht ein Draht im AUS-Kreis, fällt Q1 ab, die Anlage geht in den sicheren Zustand. Ein Schließer als AUS-Taster würde bei Drahtbruch gar nicht mehr abschalten.</div>
     </div>
     <div class="hinweis"><b>Not-Halt ist kein Betriebs-Aus.</b> Der Not-Halt (Pilzdrucktaster, rastend, Öffner) wirkt zusätzlich in Reihe und ist für den Notfall da. Zum normalen Ausschalten gehört ein eigener AUS-Taster.</div>
@@ -1290,12 +1291,12 @@ const KARTEN=[
 ['02','Was müssen Sie beim <b>Austausch</b> eines Schützes beachten?','Spannungsfrei arbeiten (5 Sicherheitsregeln) · richtiges Schütz (Spulenspannung, Stromart, Kontaktbestückung, Bemessungsstrom) · danach Isolations- und Funktionsprüfung'],
 ['02','Nennen Sie die <b>5 Sicherheitsregeln</b>.','1. Freischalten 2. Gegen Wiedereinschalten sichern 3. Spannungsfreiheit feststellen 4. Erden und kurzschließen 5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken'],['03','Was ist <b>Tippbetrieb</b>?','Das Schütz ist nur angezogen, <b>solange der Taster gedrückt</b> ist. Loslassen → Spule stromlos → Schütz fällt ab.'],
 ['03','Was ist eine <b>Selbsthaltung</b>?','Ein <b>Schließer des eigenen Schützes (Q1 13-14)</b> liegt parallel zum EIN-Taster. Nach dem Loslassen fließt der Spulenstrom über diesen Kontakt weiter.'],
-['03','Wo liegt der Selbsthaltekontakt und welche Funktionsziffern hat er?','Parallel zum EIN-Taster S1. Es ist ein Hilfsschließer des Schützes, z. B. <b>13-14</b>.'],
+['03','Wo liegt der Selbsthaltekontakt und welche Funktionsziffern hat er?','Parallel zum EIN-Taster S2. Es ist ein Hilfsschließer des Schützes, z. B. <b>13-14</b>.'],
 ['03','Woran erkennen Sie <b>Vorrang AUS</b> im Stromlaufplan?','Der AUS-Taster (Öffner) liegt <b>vor</b> der Parallelschaltung aus EIN-Taster und Selbsthaltekontakt.'],
 ['03','Woran erkennen Sie <b>Vorrang EIN</b> im Stromlaufplan?','Der AUS-Taster liegt <b>nur im Selbsthaltezweig</b> (in Reihe mit Q1 13-14). Der EIN-Taster führt direkt zur Spule.'],
-['03','S1 (EIN) und S2 (AUS) werden gleichzeitig gedrückt. Was passiert bei Vorrang AUS, was bei Vorrang EIN?','Vorrang AUS: Q1 <b>fällt ab</b> bzw. zieht nicht an.<br>Vorrang EIN: Q1 <b>zieht an</b> bzw. bleibt angezogen.'],
+['03','S1 (AUS) und S2 (EIN) werden gleichzeitig gedrückt. Was passiert bei Vorrang AUS, was bei Vorrang EIN?','Vorrang AUS: Q1 <b>fällt ab</b> bzw. zieht nicht an.<br>Vorrang EIN: Q1 <b>zieht an</b> bzw. bleibt angezogen.'],
 ['03','Welche Variante ist die Standardschaltung und warum?','<b>Vorrang AUS</b>: Bei Unklarheit schaltet die Anlage ab und geht in den sicheren Zustand.'],
-['03','Wie schließen Sie einen <b>zweiten EIN-Taster</b> und einen <b>zweiten AUS-Taster</b> an?','Zweiter EIN-Taster (Schließer) <b>parallel</b> zu S1. Zweiter AUS-Taster (Öffner) <b>in Reihe</b> zu S2.'],
+['03','Wie schließen Sie einen <b>zweiten EIN-Taster</b> und einen <b>zweiten AUS-Taster</b> an?','Zweiter EIN-Taster (Schließer) <b>parallel</b> zu S2. Zweiter AUS-Taster (Öffner) <b>in Reihe</b> zu S1.'],
 ['03','Warum wird der AUS-Taster als <b>Öffner</b> ausgeführt?','<b>Drahtbruchsicherheit</b>: Bricht die Leitung, fällt das Schütz ab. Mit einem Schließer könnte man bei Drahtbruch nicht mehr ausschalten.'],
 ['03','Darf der Not-Halt zum normalen Ausschalten benutzt werden?','Nein. Der Not-Halt ist nur für den Notfall. Für den Betrieb gehört ein eigener <b>AUS-Taster</b> in die Schaltung.'],
 ['03','Ändert sich beim Umbau von Tippbetrieb auf Selbsthaltung der <b>Hauptstromkreis</b>?','Nein. Hauptstromkreis (L1/L2/L3 → Hauptkontakte Q1 → Motor) bleibt gleich. Geändert wird nur der <b>Steuerstromkreis</b>.'],
@@ -1383,14 +1384,14 @@ const QUIZ=[
 ['02','Das Schütz zieht beim Laufband nicht mehr an. Was ist eine mögliche Ursache?',['Kontakte verschweißt','Spule unterbrochen oder Steuerspannung fehlt','Motor zu klein','Öffner ist geschlossen'],1,'Zieht das Schütz nicht an, liegt der Fehler im Steuerkreis oder an der Spule. Verschweißte Kontakte führen dazu, dass es nicht abschaltet.'],
 ['02','Was müssen Sie beim Austausch eines Schützes zuerst tun?',['das neue Schütz einbauen','die Anlage nach den 5 Sicherheitsregeln freischalten','eine Isolationsmessung unter Spannung','den Not-Halt überbrücken'],1,'Vor jeder Arbeit: freischalten, gegen Wiedereinschalten sichern, Spannungsfreiheit feststellen usw.'],
 ['02','Welche Angabe muss beim Ersatzschütz unbedingt übereinstimmen?',['die Farbe des Gehäuses','Spulenspannung und Stromart','der Hersteller','das Baujahr'],1,'Falsche Spulenspannung oder Stromart: Das Schütz zieht nicht an oder die Spule brennt durch. Außerdem müssen Kontaktbestückung und Bemessungsstrom passen.'],
-['03','Der Lüfter läuft nur, solange S1 gedrückt ist. Wie heißt diese Schaltung?',['Selbsthaltung','Tippbetrieb','Vorrang AUS','Verriegelung'],1,'Ohne Selbsthaltekontakt bleibt das Schütz nur angezogen, solange der Taster betätigt ist: Tippbetrieb.'],
+['03','Der Lüfter läuft nur, solange der EIN-Taster gedrückt ist. Wie heißt diese Schaltung?',['Selbsthaltung','Tippbetrieb','Vorrang AUS','Verriegelung'],1,'Ohne Selbsthaltekontakt bleibt das Schütz nur angezogen, solange der Taster betätigt ist: Tippbetrieb.'],
 ['03','Welcher Kontakt sorgt für die Selbsthaltung?',['ein Öffner des Schützes (21-22) in Reihe zur Spule','ein Schließer des Schützes (13-14) parallel zum EIN-Taster','ein Schließer des Schützes in Reihe zum AUS-Taster','der Not-Halt'],1,'Der Hilfsschließer 13-14 des eigenen Schützes überbrückt den EIN-Taster.'],
-['03','Bei einer Selbsthaltung mit Vorrang AUS werden S1 (EIN) und S2 (AUS) gleichzeitig gedrückt. Was passiert?',['Q1 zieht an.','Q1 fällt ab bzw. zieht nicht an.','Die Sicherung F1 löst aus.','Q1 flattert.'],1,'S2 liegt vor der Parallelschaltung und unterbricht den gesamten Stromweg.'],
-['03','Bei einer Selbsthaltung mit Vorrang EIN ist Q1 angezogen. S1 und S2 werden gleichzeitig gedrückt. Was passiert?',['Q1 fällt ab.','Q1 bleibt angezogen.','Q1 fällt ab und zieht wieder an.','F1 löst aus.'],1,'Der Strom fließt über S1 direkt zur Spule. S2 unterbricht nur den Selbsthaltezweig.'],
-['03','Vorrang EIN, Q1 ist angezogen. Man drückt S1 und S2 gleichzeitig und lässt beide gleichzeitig los. Wie ist Q1 danach?',['angezogen','abgefallen'],0,'Während beide gedrückt sind, hält S1 die Spule. Beim Loslassen schließt S2 wieder, Q1 13-14 ist noch geschlossen: Die Selbsthaltung greift.'],
-['03','Wo sitzt der AUS-Taster bei Vorrang AUS?',['parallel zum EIN-Taster','in Reihe vor der Parallelschaltung aus EIN-Taster und Selbsthaltekontakt','nur im Selbsthaltezweig','im Hauptstromkreis'],1,'Vor der Parallelschaltung unterbricht er immer, auch wenn S1 gedrückt ist.'],
-['03','Q1 soll von zwei Stellen eingeschaltet werden können. Wie schließen Sie den zweiten EIN-Taster S3 an?',['in Reihe zu S1','parallel zu S1','in Reihe zu S2','parallel zu S2'],1,'EIN-Taster werden parallel geschaltet (ODER-Verknüpfung).'],
-['03','Q1 soll von zwei Stellen ausgeschaltet werden können. Wie schließen Sie den zweiten AUS-Taster S4 an?',['als Öffner in Reihe zu S2','als Öffner parallel zu S2','als Schließer parallel zu S1','als Schließer in Reihe zu S2'],0,'AUS-Taster sind Öffner in Reihe (UND-Verknüpfung): Jeder einzelne unterbricht.'],
+['03','Bei einer Selbsthaltung mit Vorrang AUS werden S1 (AUS) und S2 (EIN) gleichzeitig gedrückt. Was passiert?',['Q1 zieht an.','Q1 fällt ab bzw. zieht nicht an.','Die Sicherung F1 löst aus.','Q1 flattert.'],1,'S1 liegt vor der Parallelschaltung und unterbricht den gesamten Stromweg.'],
+['03','Bei einer Selbsthaltung mit Vorrang EIN ist Q1 angezogen. S1 und S2 werden gleichzeitig gedrückt. Was passiert?',['Q1 fällt ab.','Q1 bleibt angezogen.','Q1 fällt ab und zieht wieder an.','F1 löst aus.'],1,'Der Strom fließt über S2 direkt zur Spule. S1 unterbricht nur den Selbsthaltezweig.'],
+['03','Vorrang EIN, Q1 ist angezogen. Man drückt S1 und S2 gleichzeitig und lässt beide gleichzeitig los. Wie ist Q1 danach?',['angezogen','abgefallen'],0,'Während beide gedrückt sind, hält S2 die Spule. Beim Loslassen schließt S1 wieder, Q1 13-14 ist noch geschlossen: Die Selbsthaltung greift.'],
+['03','Wo sitzt der AUS-Taster bei Vorrang AUS?',['parallel zum EIN-Taster','in Reihe vor der Parallelschaltung aus EIN-Taster und Selbsthaltekontakt','nur im Selbsthaltezweig','im Hauptstromkreis'],1,'Vor der Parallelschaltung unterbricht er immer, auch wenn S2 gedrückt ist.'],
+['03','Q1 soll von zwei Stellen eingeschaltet werden können. Wie schließen Sie den zweiten EIN-Taster S3 an?',['in Reihe zu S2','parallel zu S2','in Reihe zu S1','parallel zu S1'],1,'EIN-Taster werden parallel geschaltet (ODER-Verknüpfung).'],
+['03','Q1 soll von zwei Stellen ausgeschaltet werden können. Wie schließen Sie den zweiten AUS-Taster S4 an?',['als Öffner in Reihe zu S1','als Öffner parallel zu S1','als Schließer parallel zu S2','als Schließer in Reihe zu S1'],0,'AUS-Taster sind Öffner in Reihe (UND-Verknüpfung): Jeder einzelne unterbricht.'],
 ['03','Warum ist Vorrang AUS die Standardschaltung?',['weil sie weniger Kontakte braucht','weil die Anlage bei gleichzeitiger Betätigung in den sicheren Zustand geht','weil Vorrang EIN verboten ist','weil der Motor dann schneller anläuft'],1,'Im Zweifel aus: Das schützt Menschen und Anlage.'],
 ['03','Der Kunde will die Lüftung im Normalbetrieb über den Not-Halt ausschalten. Was antworten Sie?',['Das ist in Ordnung.','Der Not-Halt ist nur für Notfälle. Für den Betrieb wird ein eigener AUS-Taster (Öffner) eingebaut.','Der Not-Halt muss dafür als Schließer ausgeführt werden.','Dafür muss der Hauptstromkreis geändert werden.'],1,'Not-Halt: nur im Notfall, rastend, Öffner. Betriebsmäßiges Ausschalten mit AUS-Taster.'],
 ['03','Muss beim Umbau von Tippbetrieb auf Selbsthaltung der Hauptstromkreis des Lüftermotors geändert werden?',['Ja, es kommt ein weiterer Hauptkontakt dazu.','Nein, nur der Steuerstromkreis ändert sich.','Ja, der Motor braucht einen eigenen Taster.','Ja, die Sicherung muss größer werden.'],1,'Der Hauptstromkreis bleibt gleich, der Selbsthaltekontakt ist ein Hilfskontakt im Steuerstromkreis.'],
@@ -1474,7 +1475,7 @@ function kz(x,y,art,n1,n2,akt,bz,bet,bzRechts){
 const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${S}/>`;
 const P=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#1b2630"/>`;
 const ST=(d,an)=>`<path class="strom${an?' an':''}" d="${d}"/>`;
-/* Steuerstromlaufplan; z = {s1,s2,s0,q}; leer = nur Plan ohne Zustand */
+/* Steuerstromlaufplan; intern s1 = EIN-Taster (Anzeige S2), s2 = AUS-Taster (Anzeige S1); z = {s1,s2,s0,q}; leer = nur Plan ohne Zustand */
 function plan(m,z,mitStrom=true){
   z=z||{s1:0,s2:0,s0:0,q:0};const q=mitStrom&&z.q;const X=120,XP=210,H=380;
   let g=`<line x1="40" y1="20" x2="270" y2="20" ${S}/><line x1="40" y1="${H-20}" x2="270" y2="${H-20}" ${S}/>${T(36,24,'+24 V','end')}${T(36,H-16,'0 V','end')}${P(X,20)}${P(X,H-20)}`;
@@ -1483,14 +1484,14 @@ function plan(m,z,mitStrom=true){
   const spuleG=`<rect x="${X-14}" y="${spuleY+12}" width="28" height="18" fill="${q?'#fdecea':'#fff'}" stroke="none"/>`+spule(X,spuleY,'-Q1');
   let strom='';
   if(m==='tipp'){
-    g+=L(X,58,X,110)+kz(X,110,'NO','3','4','druck','-S1',z.s1)+L(X,160,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
+    g+=L(X,58,X,110)+kz(X,110,'NO','3','4','druck','-S2',z.s1)+L(X,160,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
     strom=ST(`M${X} 20 V${H-20}`,q);
   } else if(m==='halt'||m==='aus'){
-    const nc=m==='halt'?kz(X,70,'NC','1','2','pilz','-S0',z.s0):kz(X,70,'NC','1','2','druck','-S2',z.s2);
-    g+=L(X,58,X,70)+nc+L(X,120,X,150)+P(X,150)+L(X,150,XP,150)+kz(X,150,'NO','3','4','druck','-S1',z.s1)+kz(XP,150,'NO','13','14',null,'-Q1',z.q,true)+L(X,200,XP,200)+P(X,200)+L(X,200,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
+    const nc=m==='halt'?kz(X,70,'NC','1','2','pilz','-S0',z.s0):kz(X,70,'NC','1','2','druck','-S1',z.s2);
+    g+=L(X,58,X,70)+nc+L(X,120,X,150)+P(X,150)+L(X,150,XP,150)+kz(X,150,'NO','3','4','druck','-S2',z.s1)+kz(XP,150,'NO','13','14',null,'-Q1',z.q,true)+L(X,200,XP,200)+P(X,200)+L(X,200,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
     strom=ST(`M${X} 20 V150`,q)+ST(`M${X} 150 V200`,q&&z.s1)+ST(`M${X} 150 H${XP} V200 H${X}`,q)+ST(`M${X} 200 V${H-20}`,q);
   } else { // ein
-    g+=L(X,58,X,90)+P(X,90)+L(X,90,XP,90)+kz(X,90,'NO','3','4','druck','-S1',z.s1)+L(X,140,X,210)+kz(XP,90,'NC','1','2','druck','-S2',z.s2,)+L(XP,140,XP,150)+kz(XP,150,'NO','13','14',null,'-Q1',z.q,true)+L(XP,200,XP,210)+L(X,210,XP,210)+P(X,210)+L(X,210,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
+    g+=L(X,58,X,90)+P(X,90)+L(X,90,XP,90)+kz(X,90,'NO','3','4','druck','-S2',z.s1)+L(X,140,X,210)+kz(XP,90,'NC','1','2','druck','-S1',z.s2,)+L(XP,140,XP,150)+kz(XP,150,'NO','13','14',null,'-Q1',z.q,true)+L(XP,200,XP,210)+L(X,210,XP,210)+P(X,210)+L(X,210,X,spuleY)+spuleG+L(X,spuleY+42,X,H-20);
     strom=ST(`M${X} 20 V90`,q)+ST(`M${X} 90 V210`,q&&z.s1)+ST(`M${X} 90 H${XP} V210 H${X}`,q&&!z.s2)+ST(`M${X} 210 V${H-20}`,q);
   }
   return svg(300,H,g+strom);
@@ -1512,21 +1513,21 @@ function motor(an){
   return svg(220,120,`<circle cx="60" cy="60" r="40" fill="#fff" stroke="#1b2630" stroke-width="2"/><g transform="translate(60 60)"><g class="rotor${an?' an':''}">${b}<circle r="4" fill="#1b2630"/></g></g>${T(60,113,'Lüfter M1','middle',11)}<rect x="115" y="40" width="98" height="40" rx="6" fill="${an?'#e8f5e9':'#f1f3f4'}" stroke="${an?'#2e7d32':'#9aa5b1'}"/>${T(164,57,'Q1','middle',12)}${T(164,73,an?'angezogen':'abgefallen','middle',12,an?'#2e7d32':'#5f6b76')}`);
 }
 const TEXTE={
- tipp:'<b>Tippbetrieb:</b> Q1 zieht nur an, solange S1 gedrückt ist. Loslassen → S1 öffnet → Spule stromlos → Q1 fällt ab, der Lüfter bleibt stehen. Genau das ist das Problem in der Raupengarage.',
- halt:'<b>Selbsthaltung:</b> Nach dem Drücken von S1 schließt der Hilfskontakt <b>Q1 13-14</b> parallel zu S1. Lässt man S1 los, fließt der Strom über 13-14 weiter. Ausschalten geht hier nur über den Not-Halt S0 – im Normalbetrieb nicht zulässig. Ein eigener AUS-Taster fehlt.',
- aus:'<b>Vorrang AUS:</b> S2 (Öffner) liegt <b>vor</b> der Parallelschaltung. Werden S1 und S2 gleichzeitig gedrückt, ist der Stromweg an S2 unterbrochen: Q1 fällt ab bzw. zieht gar nicht an. Probieren Sie es mit „Taster festhalten“.',
- ein:'<b>Vorrang EIN:</b> S2 (Öffner) liegt nur im Selbsthaltezweig. Werden S1 und S2 gleichzeitig gedrückt, fließt der Strom direkt über S1: Q1 bleibt angezogen. Erst wenn S1 losgelassen ist, schaltet S2 ab.'};
+ tipp:'<b>Tippbetrieb:</b> Q1 zieht nur an, solange S2 gedrückt ist. Loslassen → S2 öffnet → Spule stromlos → Q1 fällt ab, der Lüfter bleibt stehen. Genau das ist das Problem in der Raupengarage.',
+ halt:'<b>Selbsthaltung:</b> Nach dem Drücken von S2 schließt der Hilfskontakt <b>Q1 13-14</b> parallel zu S2. Lässt man S2 los, fließt der Strom über 13-14 weiter. Ausschalten geht hier nur über den Not-Halt S0 – im Normalbetrieb nicht zulässig. Ein eigener AUS-Taster fehlt.',
+ aus:'<b>Vorrang AUS:</b> S1 (Öffner) liegt <b>vor</b> der Parallelschaltung. Werden S1 und S2 gleichzeitig gedrückt, ist der Stromweg an S1 unterbrochen: Q1 fällt ab bzw. zieht gar nicht an. Probieren Sie es mit „Taster festhalten“.',
+ ein:'<b>Vorrang EIN:</b> S1 (Öffner) liegt nur im Selbsthaltezweig. Werden S1 und S2 gleichzeitig gedrückt, fließt der Strom direkt über S2: Q1 bleibt angezogen. Erst wenn S2 losgelassen ist, schaltet S1 ab.'};
 function knopf(id,txt,an,rast){return `<button class="btn${an?'':' sek'}" id="${id}" style="touch-action:none;user-select:none">${txt}${rast?(an?' (verriegelt)':''):(an?' – gedrückt':'')}</button>`;}
 function zeichne(){
   $('s3Plan').innerHTML=plan(M,Z);
-  let k=knopf('k3S1','S1 EIN',Z.s1);
-  if(M==='aus'||M==='ein')k+=knopf('k3S2','S2 AUS',Z.s2);
+  let k=knopf('k3S2','S2 EIN',Z.s1);
+  if(M==='aus'||M==='ein')k+=knopf('k3S1','S1 AUS',Z.s2);
   if(M==='halt')k+=knopf('k3S0','S0 Not-Halt',Z.s0,true);
   k+=`<button class="btn sek" id="k3Reset">Zurücksetzen</button>`;
   $('s3Knoepfe').innerHTML=k;
   $('s3Motor').innerHTML=motor(Z.q);
   $('s3Text').innerHTML=TEXTE[M];
-  binde('k3S1','s1');binde('k3S2','s2');
+  binde('k3S2','s1');binde('k3S1','s2');
   const s0=$('k3S0');if(s0)s0.onclick=()=>{Z.s0=Z.s0?0:1;schritt(M,Z);zeichne();};
   $('k3Reset').onclick=()=>{Z={s1:0,s2:0,s0:0,q:0};zeichne();};
 }
@@ -1540,10 +1541,10 @@ document.addEventListener('pointerup',()=>{ if($('s3Fest')&&!$('s3Fest').checked
 $('s3Fest').onchange=()=>{Z.s1=0;Z.s2=0;schritt(M,Z);zeichne();};
 function tabelle(){
   let h='';
-  if(M==='tipp'){h=`<table style="max-width:420px"><tr><th>S1</th><th>Q1</th></tr><tr><td>nicht gedrückt</td><td>abgefallen</td></tr><tr><td>gedrückt</td><td><b>angezogen</b></td></tr></table>`;}
+  if(M==='tipp'){h=`<table style="max-width:420px"><tr><th>S2</th><th>Q1</th></tr><tr><td>nicht gedrückt</td><td>abgefallen</td></tr><tr><td>gedrückt</td><td><b>angezogen</b></td></tr></table>`;}
   else if(M==='halt'){h=`<table style="max-width:560px"><tr><th>Handlung</th><th>Q1 vorher abgefallen</th><th>Q1 vorher angezogen</th></tr>`+
-    [['S1 kurz drücken',{s1:1}],['nichts betätigt',{}],['Not-Halt S0 betätigt',{s0:1}]].map(([t,e])=>{const r=[0,1].map(q=>{const z=schritt(M,Object.assign({s1:0,s2:0,s0:0,q},e));return z.q?'<b>angezogen</b>':'abgefallen';});return `<tr><td>${t}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`;}).join('')+'</table>';}
-  else{h=`<table style="max-width:640px"><tr><th>S1 (EIN)</th><th>S2 (AUS)</th><th>Q1 vorher abgefallen</th><th>Q1 vorher angezogen</th></tr>`+
+    [['S2 kurz drücken',{s1:1}],['nichts betätigt',{}],['Not-Halt S0 betätigt',{s0:1}]].map(([t,e])=>{const r=[0,1].map(q=>{const z=schritt(M,Object.assign({s1:0,s2:0,s0:0,q},e));return z.q?'<b>angezogen</b>':'abgefallen';});return `<tr><td>${t}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`;}).join('')+'</table>';}
+  else{h=`<table style="max-width:640px"><tr><th>S2 (EIN)</th><th>S1 (AUS)</th><th>Q1 vorher abgefallen</th><th>Q1 vorher angezogen</th></tr>`+
     [[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>{const r=[0,1].map(q=>schritt(M,{s1:a,s2:b,s0:0,q}).q?'<b>angezogen</b>':'abgefallen');const mark=a&&b?' style="background:#fff8e1"':'';return `<tr${mark}><td>${a?'gedrückt':'–'}</td><td>${b?'gedrückt':'–'}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`;}).join('')+'</table><p style="font-size:.85rem;color:var(--grau)">Gelb: Hier unterscheiden sich Vorrang AUS und Vorrang EIN.</p>';}
   $('s3Tabelle').innerHTML=h;
 }
@@ -1562,7 +1563,7 @@ function uaNeu(){
   $('uaOpt').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(ua.fertig)return;ua.fertig=true;ua.n++;const ok=b.dataset.m===ua.akt;if(ok)ua.r++;gmUebung('ua',ok);
     $('uaOpt').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.m===ua.akt)o.classList.add('richtig');});if(!ok)b.classList.add('falsch');
-    const tipp={tipp:'Nur S1 in Reihe mit der Spule, kein Selbsthaltekontakt.',halt:'Selbsthaltekontakt Q1 13-14 parallel zu S1, zum Ausschalten nur der Not-Halt S0 (Pilztaster).',aus:'Der AUS-Taster S2 liegt vor der Parallelschaltung aus S1 und Q1 13-14.',ein:'Der AUS-Taster S2 liegt nur im Selbsthaltezweig, S1 führt direkt zur Spule.'};
+    const tipp={tipp:'Nur S2 in Reihe mit der Spule, kein Selbsthaltekontakt.',halt:'Selbsthaltekontakt Q1 13-14 parallel zu S2, zum Ausschalten nur der Not-Halt S0 (Pilztaster).',aus:'Der AUS-Taster S1 liegt vor der Parallelschaltung aus S2 und Q1 13-14.',ein:'Der AUS-Taster S1 liegt nur im Selbsthaltezweig, S2 führt direkt zur Spule.'};
     $('uaErkl').style.display='block';$('uaErkl').innerHTML=(ok?'<b>Richtig.</b> ':'<b>Leider falsch.</b> ')+tipp[ua.akt];
     $('uaStand').textContent=`richtig: ${ua.r} von ${ua.n}`;
   });
@@ -1570,13 +1571,13 @@ function uaNeu(){
 $('uaNeu').onclick=uaNeu;uaNeu();
 
 /* ---------- Übung B: Was macht Q1? ---------- */
-const AKT={S1k:['S1 kurz drücken und loslassen',[{s1:1},{s1:0}]],S2k:['S2 kurz drücken und loslassen',[{s2:1},{s2:0}]],S12:['S1 und S2 gleichzeitig drücken und gleichzeitig loslassen',[{s1:1,s2:1},{s1:0,s2:0}]],S0:['Not-Halt S0 betätigen und wieder entriegeln',[{s0:1},{s0:0}]],S1g:['S1 drücken und gedrückt halten',[{s1:1}]],S12g:['S1 und S2 gleichzeitig drücken und gedrückt halten',[{s1:1,s2:1}]]};
-const ERLAUBT={tipp:['S1k','S1g'],halt:['S1k','S0','S1g'],aus:['S1k','S2k','S12','S12g','S1g'],ein:['S1k','S2k','S12','S12g','S1g']};
+const AKT={S2k:['S2 kurz drücken und loslassen',[{s1:1},{s1:0}]],S1k:['S1 kurz drücken und loslassen',[{s2:1},{s2:0}]],S12:['S1 und S2 gleichzeitig drücken und gleichzeitig loslassen',[{s1:1,s2:1},{s1:0,s2:0}]],S0:['Not-Halt S0 betätigen und wieder entriegeln',[{s0:1},{s0:0}]],S2g:['S2 drücken und gedrückt halten',[{s1:1}]],S12g:['S1 und S2 gleichzeitig drücken und gedrückt halten',[{s1:1,s2:1}]]};
+const ERLAUBT={tipp:['S2k','S2g'],halt:['S2k','S0','S2g'],aus:['S2k','S1k','S12','S12g','S2g'],ein:['S2k','S1k','S12','S12g','S2g']};
 let ub={r:0,n:0,fertig:false,loes:0};
 function ubNeu(){
   const m=['tipp','halt','aus','aus','ein','ein'][Math.floor(Math.random()*6)];
   const n=m==='tipp'?1+Math.floor(Math.random()*2):2+Math.floor(Math.random()*2);
-  const seq=[];for(let i=0;i<n;i++){let a=ERLAUBT[m].filter(x=>(x!=='S1g'&&x!=='S12g')||i===n-1);seq.push(a[Math.floor(Math.random()*a.length)]);}
+  const seq=[];for(let i=0;i<n;i++){let a=ERLAUBT[m].filter(x=>(x!=='S2g'&&x!=='S12g')||i===n-1);seq.push(a[Math.floor(Math.random()*a.length)]);}
   let z={s1:0,s2:0,s0:0,q:0};const log=[];
   seq.forEach(a=>{AKT[a][1].forEach(e=>{Object.assign(z,e);schritt(m,z);});log.push(`${AKT[a][0]} → Q1 ${z.q?'<b>angezogen</b>':'abgefallen'}`);});
   ub.loes=z.q;ub.fertig=false;
@@ -1594,15 +1595,15 @@ function ubNeu(){
 $('ubNeu').onclick=ubNeu;ubNeu();
 
 /* ---------- Übung C: Zeichenaufträge ---------- */
-function planZwei(){ // Vorrang AUS mit zweiter Bedienstelle: S2, S4 in Reihe; S1 || S3 || Q1
+function planZwei(){ // Vorrang AUS mit zweiter Bedienstelle: S1, S4 in Reihe; S2 || S3 || Q1
   const X=100,X2=180,X3=260,H=430;let g=`<line x1="40" y1="20" x2="300" y2="20" ${S}/><line x1="40" y1="${H-20}" x2="300" y2="${H-20}" ${S}/>${T(36,24,'+24 V','end')}${T(36,H-16,'0 V','end')}${P(X,20)}${P(X,H-20)}`;
-  g+=sich(X,20,'-F1')+L(X,58,X,70)+kz(X,70,'NC','1','2','druck','-S2',0)+L(X,120,X,130)+kz(X,130,'NC','1','2','druck','-S4',0)+L(X,180,X,200)+P(X,200)+L(X,200,X3,200)
-   +kz(X,200,'NO','3','4','druck','-S1',0)+kz(X2,200,'NO','3','4','druck','-S3',0)+kz(X3,200,'NO','13','14',null,'-Q1',0,true)+L(X,250,X3,250)+P(X,250)+L(X,250,X,312)+spule(X,312,'-Q1')+L(X,354,X,H-20);
+  g+=sich(X,20,'-F1')+L(X,58,X,70)+kz(X,70,'NC','1','2','druck','-S1',0)+L(X,120,X,130)+kz(X,130,'NC','1','2','druck','-S4',0)+L(X,180,X,200)+P(X,200)+L(X,200,X3,200)
+   +kz(X,200,'NO','3','4','druck','-S2',0)+kz(X2,200,'NO','3','4','druck','-S3',0)+kz(X3,200,'NO','13','14',null,'-Q1',0,true)+L(X,250,X3,250)+P(X,250)+L(X,250,X,312)+spule(X,312,'-Q1')+L(X,354,X,H-20);
   return svg(330,H,g);
 }
-const UC=[['a','Tippbetrieb: S1 EIN-Taster, Q1 Hauptschütz',()=>plan('tipp',null,false)],
- ['b','Selbsthaltung mit Vorrang AUS: S1 EIN-Taster, S2 AUS-Taster, Q1 mit Schließer 13-14',()=>plan('aus',null,false)],
- ['c','Selbsthaltung mit Vorrang EIN: S1 EIN-Taster, S2 AUS-Taster, Q1 mit Schließer 13-14',()=>plan('ein',null,false)],
+const UC=[['a','Tippbetrieb: S2 EIN-Taster, Q1 Hauptschütz',()=>plan('tipp',null,false)],
+ ['b','Selbsthaltung mit Vorrang AUS: S1 AUS-Taster, S2 EIN-Taster, Q1 mit Schließer 13-14',()=>plan('aus',null,false)],
+ ['c','Selbsthaltung mit Vorrang EIN: S1 AUS-Taster, S2 EIN-Taster, Q1 mit Schließer 13-14',()=>plan('ein',null,false)],
  ['d','Vorrang AUS mit zwei Bedienstellen: zusätzlich EIN-Taster S3 und AUS-Taster S4',planZwei]];
 $('ucListe').innerHTML=UC.map(([n,t])=>`<div class="karte" style="margin:8px 0"><b>${n})</b> ${t}<br><button class="btn sek" data-uc="${n}" style="margin-top:6px">Lösung aufdecken</button><div class="fig" id="uc_${n}" style="display:none"></div></div>`).join('');
 $('ucListe').querySelectorAll('[data-uc]').forEach(b=>b.onclick=()=>{const n=b.dataset.uc,f=$('uc_'+n);if(f.style.display==='none'){f.innerHTML=UC.find(x=>x[0]===n)[2]();f.style.display='block';b.textContent='Lösung ausblenden';}else{f.style.display='none';b.textContent='Lösung aufdecken';}});
