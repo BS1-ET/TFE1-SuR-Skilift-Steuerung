@@ -91,7 +91,7 @@ svg{max-width:100%;height:auto}
 .bandlauf.an{animation:band .9s linear infinite}.bandlauf.an.links{animation-direction:reverse}
 @keyframes band{to{stroke-dashoffset:-24}}
 .breit{overflow-x:auto;text-align:center;margin:10px 0}.breit svg{max-width:100%;min-width:560px}
-#t04 .opt:disabled,#t05 .opt:disabled{color:inherit}#t04 .zwei>*{min-width:0}#t04 .btn,#t05 .btn{max-width:100%}
+.btn.dfk{padding:5px 12px;font-size:.88rem;margin:3px 2px}#t04 .opt:disabled,#t05 .opt:disabled{color:inherit}#t04 .zwei>*{min-width:0}#t04 .btn,#t05 .btn{max-width:100%}
 @media(max-width:700px){#t04 table,#t05 table{display:block;overflow-x:auto}#t04 .karte,#t05 .karte{padding:14px 12px}}
 #t04 select{font-size:1rem;padding:5px 8px;margin:6px 14px 0 4px}
 footer{text-align:center;color:var(--grau);font-size:.8rem;padding:20px}
@@ -563,28 +563,49 @@ html[data-theme=dark] #gmleiste .btn.zweit{background:var(--flaeche)}
     <p>Sie lösen den Auftrag in vier Schritten: Zuerst klären Sie, wovon die Drehrichtung abhängt. Dann schließen Sie zwei Motoren an, einen für jede Richtung. Danach fällt der zweite Motor weg, und zum Schluss folgt der Steuerstromkreis.</p>
   </div>
   <div class="karte">
-    <h3>Wovon hängt die Drehrichtung ab?</h3>
-    <p>Die drei Außenleiter erreichen ihren Höchstwert nacheinander. In jeder Spule entsteht dabei ein Magnetpol, der mit dem Strom größer und kleiner wird und zwischen Nord und Süd wechselt. Die stärksten Pole wandern im Kreis: Das ist das <b>Drehfeld</b>. Vertauschen Sie Außenleiter und beobachten Sie den Magneten in der Mitte.</p>
-    <div class="filter" id="dfKnoepfe">
-      <button class="btn sek" data-t="01">L1 und L2 tauschen</button>
-      <button class="btn sek" data-t="12">L2 und L3 tauschen</button>
-      <button class="btn sek" data-t="02">L1 und L3 tauschen</button>
-      <button class="btn sek" data-t="z">Alle drei weiterschieben</button>
-      <button class="btn sek" data-t="0">Grundzustand</button>
-      <button class="btn sek" data-t="p" id="dfPause">Pause</button>
+    <h3>Vom Strom zum Drehfeld: Warum dreht sich der Motor?</h3>
+    <p>Gehen Sie die vier Ansichten der Reihe nach durch. Halten Sie an und schieben Sie den Zeitpunkt langsam weiter, bis Sie die Frage beantworten können.</p>
+    <div class="filter" id="dfAnsicht">
+      <button class="btn" data-a="1">1 Eine Spule</button>
+      <button class="btn sek" data-a="2">2 Drei Spulen</button>
+      <button class="btn sek" data-a="3">3 Läufer dazu</button>
+      <button class="btn sek" data-a="4">4 Im echten Motor</button>
     </div>
+    <div class="tech" id="dfFrage"></div>
     <div class="zwei">
-      <div class="fig" id="dfFig"></div>
+      <div><div class="fig" id="dfFig"></div>
+        <div class="filter" id="dfMotor" hidden>
+          <button class="btn dfk" data-p="1">2-polig</button><button class="btn sek dfk" data-p="2">4-polig</button>
+          <button class="btn dfk" data-k="0">Dauermagnet</button><button class="btn sek dfk" data-k="1">Käfigläufer</button>
+        </div>
+      </div>
       <div>
-        <div id="dfText"></div>
         <div class="fig" id="dfZeit"></div>
-        <label for="dfF" style="font-size:.9rem">Frequenz am Frequenzumrichter</label>
+        <label for="dfT" style="font-size:.9rem">Zeitpunkt in der Periode: <b id="dfTw"></b></label>
+        <input type="range" id="dfT" min="0" max="360" step="5" value="0" style="width:100%">
+        <div class="filter" id="dfLauf">
+          <button class="btn dfk" data-t="p" id="dfPause">Anhalten</button>
+          <button class="btn sek dfk" data-t="-" aria-label="30 Grad zurück">◀ 30°</button>
+          <button class="btn sek dfk" data-t="+" aria-label="30 Grad weiter">30° ▶</button>
+        </div>
+        <div id="dfText"></div>
+        <div id="dfFreq"><label for="dfF" style="font-size:.9rem">Frequenz am Frequenzumrichter</label>
         <input type="range" id="dfF" min="5" max="50" step="5" value="25" style="width:100%">
-        <div id="dfWerte" style="font-size:.9rem"></div>
+        <div id="dfWerte" style="font-size:.9rem"></div></div>
       </div>
     </div>
-    <div class="tech"><b>Warum dreht sich der Läufer?</b> Ungleiche Pole ziehen sich an, gleiche stoßen sich ab. Der Nordpol des Läufers wird zu den Südpolen des Ständers gezogen und vom Nordpol weggedrückt. Wandern die Pole weiter, dreht er sich mit.</div>
-    <p style="font-size:.85rem;color:var(--grau)">Vereinfachtes Modell mit drei Spulen und einem Polpaar, stark verlangsamt, Blick auf das Wellenende (Antriebsseite), Netz mit Rechtsdrehfeld. Der Läufer ist hier ein <b>Dauermagnet</b> wie beim Synchronmotor. Beim <b>Asynchronmotor</b> des Förderbands wird er erst durch Induktion magnetisch und dreht etwas langsamer als das Drehfeld (Schlupf). Die Drehrichtung ändert man bei beiden gleich. Die Drehzahl hängt von der Frequenz ab, der Umrichter führt die Spannung mit.</p>
+    <div id="dfTausch" hidden>
+      <p style="margin:.4em 0"><b>Ausprobieren:</b> Was passiert mit der Drehrichtung?</p>
+      <div class="filter" id="dfKnoepfe">
+        <button class="btn sek" data-t="01">L1 und L2 tauschen</button>
+        <button class="btn sek" data-t="12">L2 und L3 tauschen</button>
+        <button class="btn sek" data-t="02">L1 und L3 tauschen</button>
+        <button class="btn sek" data-t="z">Alle drei weiterschieben</button>
+        <button class="btn sek" data-t="0">Grundzustand</button>
+      </div>
+    </div>
+    <p style="font-size:.9rem"><b>Nachlesen im Fachkundebuch:</b> Kapitel 13.2.2.1 „Entstehung des Drehfeldes“.</p>
+    <p style="font-size:.85rem;color:var(--grau)">Vereinfachtes Modell, stark verlangsamt, Blick auf das Wellenende (Antriebsseite), Netz mit Rechtsdrehfeld. Die Leiterfarben zeigen die Zuordnung zu L1, L2 und L3. Der Umrichter führt die Spannung mit der Frequenz mit.</p>
   </div>
   <div class="karte">
     <table>
@@ -1709,40 +1730,96 @@ $('s4Zur').onclick=()=>gehe(N-1,true);$('s4Vor').onclick=()=>gehe(N+1,true);
 function richtung(m){if(m.some(x=>x===null))return null;if(new Set(m).size<3)return 0;return (m[1]-m[0]+3)%3===1?1:-1;}
 window.sur4Richtung=richtung;
 
-/* ---------- Schritt 1: Drehfeld ---------- */
-let map=[0,1,2],wt=20,fq=25,pause=false,letzt=null;
+/* ---------- Schritt 1: Drehfeld ----------
+   Ansicht A: 1 eine Spule, 2 drei Spulen mit Feldpfeilen, 3 mit Läufer, 4 Schnitt durch den Motor.
+   Strom > 0: Nordpol an der Innenseite, U1 = ⊗ (in die Ebene hinein). Feld zeigt vom Nordpol weg. */
+let map=[0,1,2],wt=0,fq=25,pause=false,letzt=null,A=1,pz=1,kaefig=0,la=180;
+try{pause=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+const NR='#e53935',SG='#43a047',FB='#1565c0',SCHLUPF=.12;
 const pol=(r,g)=>[150+r*Math.sin(g*Math.PI/180),150-r*Math.cos(g*Math.PI/180)];
 const strom=(k,w)=>Math.cos((w-120*map[k])*Math.PI/180);
 function feld(w){let x=0,y=0;for(let k=0;k<3;k++){const i=strom(k,w),g=120*k*Math.PI/180;x+=i*Math.sin(g);y+=i*Math.cos(g);}return Math.atan2(x,y)*180/Math.PI;}
+const psi=w=>richtung(map)*(w-120*map[0]); /* Lage des Nordpols, elektrischer Winkel, stetig */
 window.sur4Feld=(m,w)=>{const a=map;map=m;const f=feld(w);map=a;return f;};
-function dfBild(){
-  // Ständer mit drei Spulen; Strom > 0: Nordpol an der Innenseite, Größe = Stromstärke
-  let g=`<circle cx="150" cy="150" r="128" fill="none" stroke="#b8c1c9" stroke-width="10"/>`;
-  ['U1','V1','W1'].forEach((n,k)=>{const a=120*k,i=strom(k,wt),q=Math.abs(i),c=FA[map[k]],[x,y]=pol(112,a),[px,py]=pol(86,a),[tx,ty]=pol(152,a);
-    g+=`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-20" y="-14" width="40" height="22" rx="3" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M-14 -10 h28 M-14 -4 h28 M-14 2 h28" stroke="${c}" stroke-width="2"/></g>`
-     +`<circle cx="${px}" cy="${py}" r="${6+16*q}" fill="${i>=0?'#e53935':'#43a047'}" fill-opacity="${.25+.75*q}"/>`+(q>.25?`<text x="${px}" y="${py+5}" text-anchor="middle" font-size="${8+8*q}" font-weight="bold" fill="#fff" font-family="Arial">${i>=0?'N':'S'}</text>`:'')
-     +T(tx+(k===1?6:k===2?-6:0),ty+(k?24:4),`${n} – ${PH[map[k]]}`,'middle',12);});
-  // Feld zeigt vom Nordpol weg: Der Nordpol des Läufers stellt sich zu den Südpolen
-  g+=`<g id="dfMagnet" transform="rotate(${feld(wt)+180} 150 150)"><circle cx="150" cy="150" r="52" fill="#f5f5f5" stroke="#555"/><path d="M138 150 v-34 a12 12 0 0 1 24 0 v34 z" fill="#e53935"/><path d="M138 150 v34 a12 12 0 0 0 24 0 v-34 z" fill="#43a047"/><text x="150" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="Arial">N</text><text x="150" y="188" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="Arial">S</text><circle cx="150" cy="150" r="4" fill="#333"/></g>`;
-  $('dfFig').innerHTML=`<svg viewBox="-20 -14 340 308" width="380" xmlns="http://www.w3.org/2000/svg">${g}</svg><small>Rot: Nordpol · Grün: Südpol · Polgröße: Stromstärke in der Spule</small>`;
-  let z=`<line x1="20" y1="50" x2="300" y2="50" stroke="${TOT}" stroke-width="1"/>`;
-  for(let k=0;k<3;k++){let d='';for(let x=0;x<=280;x+=4){const v=strom(k,x/280*540);d+=(x?'L':'M')+(20+x)+' '+(50-36*v).toFixed(1);}z+=`<path d="${d}" fill="none" stroke="${FA[map[k]]}" stroke-width="2.5"/>`;
-    const px=20+(120*map[k]+(map[k]===0?360:0))/540*280;z+=T(px,10,['U1','V1','W1'][k],'middle',11);}
-  const c=20+((wt%360)+360)%360/540*280;z+=`<line x1="${c}" y1="14" x2="${c}" y2="88" stroke="#c0392b" stroke-width="2"/>`;
-  $('dfZeit').innerHTML=svg(310,96,z)+'<small>Zeitlicher Verlauf: Reihenfolge der Höchstwerte an den Klemmen</small>';
+window.sur4Psi=(m,w)=>{const a=map;map=m;const f=psi(w);map=a;return f;};
+/* Zeit weiterstellen; der Käfigläufer bleibt dabei hinter dem Drehfeld zurück (Schlupf, übertrieben) */
+function zeitAuf(w){la+=richtung(map)*(w-wt)*(1-SCHLUPF)/pz;wt=w;}
+function pfeil(g,l,c,b){if(Math.abs(l)<4)return '';if(l<0){g+=180;l=-l;}const k=Math.min(l,b*2.6);
+  return `<g transform="rotate(${g} 150 150)"><line x1="150" y1="150" x2="150" y2="${150-l+k*.8}" stroke="${c}" stroke-width="${b}"/><path d="M${150-b*1.5} ${150-l+k} L150 ${150-l} L${150+b*1.5} ${150-l+k} z" fill="${c}"/></g>`;}
+const N_S=(x,y,s,g=14)=>`<text x="${x}" y="${y+g*.36}" text-anchor="middle" font-size="${g}" font-weight="bold" fill="#fff" font-family="Arial">${s}</text>`;
+function spulen(an){let g=`<circle cx="150" cy="150" r="128" fill="none" stroke="#b8c1c9" stroke-width="10"/>`;
+  ['U1','V1','W1'].forEach((n,k)=>{const aktiv=an.includes(k),a=120*k,i=aktiv?strom(k,wt):0,q=Math.abs(i),c=aktiv?FA[map[k]]:TOT,[x,y]=pol(112,a),[px,py]=pol(86,a),[tx,ty]=pol(152,a);
+    g+=`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-20" y="-14" width="40" height="22" rx="3" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M-14 -10 h28 M-14 -4 h28 M-14 2 h28" stroke="${c}" stroke-width="2"/></g>`;
+    if(aktiv)g+=`<circle cx="${px}" cy="${py}" r="${6+14*q}" fill="${i>=0?NR:SG}" fill-opacity="${.25+.75*q}"/>`+(q>.25?N_S(px,py,i>=0?'N':'S',8+8*q):'');
+    g+=T(tx+(k===1?6:k===2?-6:0),ty+(k?24:4),aktiv?`${n} – ${PH[map[k]]}`:n,'middle',12,aktiv?SCHW:'#8a949e');});
+  return g;}
+function magnet(g,p){let s=`<circle cx="150" cy="150" r="52" fill="#f5f5f5" stroke="#555"/>`;
+  for(let i=0;i<2*p;i++)s+=`<g transform="rotate(${i*180/p} 150 150)"><path d="M138 150 v-34 a12 12 0 0 1 24 0 v34 z" fill="${i%2?SG:NR}"/>${N_S(150,119,i%2?'S':'N',15)}</g>`;
+  return `<g id="dfMagnet" transform="rotate(${g} 150 150)">${s}<circle cx="150" cy="150" r="${p>1?9:4}" fill="#333"/></g>`;}
+function kaefigBild(){let s=`<circle cx="150" cy="150" r="54" fill="#eceff1" stroke="#555" stroke-width="2"/>`;
+  for(let i=0;i<12;i++){const [x,y]=pol(44,i*30);s+=`<circle cx="${x}" cy="${y}" r="5" fill="${i?'#d99a4e':'#1b2630'}" stroke="#6d4c1f"/>`;}
+  return `<g id="dfMagnet" transform="rotate(${la} 150 150)">${s}<path d="M150 150 V112" stroke="#1b2630" stroke-width="2"/><circle cx="150" cy="150" r="9" fill="#78909c" stroke="#333"/></g>`;}
+function schnitt(){const P0=psi(wt)/pz;
+  let g=`<circle cx="150" cy="150" r="134" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/><circle cx="150" cy="150" r="84" fill="#fff" stroke="#78909c" stroke-width="2"/>`;
+  /* Pole des Gesamtfelds an der Innenseite des Ständers */
+  for(let i=0;i<2*pz;i++){const m=P0+i*180/pz,h=62/pz,[x1,y1]=pol(79,m-h),[x2,y2]=pol(79,m+h);
+    g+=`<path d="M${x1} ${y1} A79 79 0 0 1 ${x2} ${y2}" fill="none" stroke="${i%2?SG:NR}" stroke-width="10"/>`;}
+  g+=kaefig?kaefigBild():magnet(P0+180/pz,pz);
+  /* Feldlinien vom Nordpol durch den Läufer zum Südpol */
+  const lin=(d)=>`<path d="${d}" fill="none" stroke="${FB}" stroke-width="2.2" stroke-opacity=".75" marker-mid="url(#dfPf)"/>`;
+  g+=`<defs><marker id="dfPf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${FB}"/></marker></defs><g transform="rotate(${P0} 150 150)">`;
+  if(pz===1)[-46,-23,23,46].forEach(x=>{const y=Math.sqrt(74*74-x*x),bx=x*1.12;g+=lin(`M${150+x} ${150-y} Q${150+bx} ${150-y/2} ${150+bx} 150 Q${150+bx} ${150+y/2} ${150+x} ${150+y}`);});
+  else for(let i=0;i<4;i++)[[14,14],[29,46]].forEach(([w,r])=>{let p1=pol(74,w),p2=pol(74,90-w);if(i%2)[p1,p2]=[p2,p1];const c=pol(r,45),h=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],c1=h(p1,c),c2=h(c,p2);
+    g+=`<g transform="rotate(${i*90} 150 150)">${lin(`M${p1} Q${c1} ${h(c1,c2)} Q${c2} ${p2}`)}</g>`;});
+  g+='</g>';
+  for(let i=0;i<2*pz;i++){const [x,y]=pol(79,P0+i*180/pz);g+=`<circle cx="${x}" cy="${y}" r="10" fill="${i%2?SG:NR}"/>`+N_S(x,y,i%2?'S':'N',13);}
+  /* Leiter in den Nuten */
+  for(let m=0;m<pz;m++)[['U',0],['V',1],['W',2]].forEach(([n,k])=>[[1,270],[2,90]].forEach(([e,w0])=>{
+    const w=(w0+120*k)/pz+m*360/pz,i=strom(k,wt)*(e===1?1:-1),q=Math.abs(i),c=FA[map[k]],[x,y]=pol(108,w),[tx,ty]=pol(147,w),r=pz>1?10:13,d=r*.55*q;
+    g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${c}" stroke-width="3"/>`+(q<.05?'':i>0?`<path d="M${x-d} ${y-d} L${x+d} ${y+d} M${x+d} ${y-d} L${x-d} ${y+d}" stroke="${SCHW}" stroke-width="2.5"/>`:`<circle cx="${x}" cy="${y}" r="${Math.max(1.5,d*.75)}" fill="${SCHW}"/>`)
+     +T(tx,ty+4,n+e,'middle',pz>1?11:13);}));
+  return g;}
+function dfBild(){let g,u;
+  if(A===4){g=schnitt();u='⊗ Strom fließt vom Betrachter weg · ⊙ Strom fließt zum Betrachter · Symbolgröße: Stromstärke · Blau: Feldlinien von N nach S';}
+  else{g=spulen(A===1?[0]:[0,1,2]);
+    if(A===1){const i=strom(0,wt);g+=`<line x1="150" y1="92" x2="150" y2="208" stroke="${TOT}" stroke-dasharray="4 4"/>`+pfeil(180,56*i,FA[map[0]],7);u='Pfeil: Magnetfeld der Spule · Pfeillänge: Stärke';}
+    else if(A===2){for(let k=0;k<3;k++)g+=pfeil(120*k+180,40*strom(k,wt),FA[map[k]],4);g+=`<circle cx="150" cy="150" r="60" fill="none" stroke="${FB}" stroke-dasharray="3 5"/>`+pfeil(psi(wt)+180,60,FB,8);u='Dünn: Felder der drei Spulen · Dick und blau: das gemeinsame Feld';}
+    else{g+=magnet(psi(wt)+180,1);u='Rot: Nordpol · Grün: Südpol · Polgröße: Stromstärke in der Spule';}}
+  $('dfFig').innerHTML=`<svg viewBox="-20 -14 340 324" width="380" style="max-width:100%" role="img" aria-label="Modell eines Drehstrommotors, Ansicht ${A}" xmlns="http://www.w3.org/2000/svg">${g}</svg><small>${u}</small>`;
+  const nur=A===1,w=((wt%360)+360)%360,cx=20+w/360*280;
+  let z=`<line x1="20" y1="58" x2="300" y2="58" stroke="${TOT}"/><line x1="${cx}" y1="14" x2="${cx}" y2="102" stroke="#c0392b" stroke-width="2"/>`;
+  for(let k=0;k<3;k++){if(nur&&k)continue;let d='';for(let x=0;x<=280;x+=4){d+=(x?'L':'M')+(20+x)+' '+(58-38*strom(k,x/280*360)).toFixed(1);}z+=`<path d="${d}" fill="none" stroke="${FA[map[k]]}" stroke-width="2.5"/><circle cx="${cx}" cy="${58-38*strom(k,w)}" r="4.5" fill="${FA[map[k]]}" stroke="#fff"/>`;
+    const px=20+120*map[k]/360*280;z+=T(px+(map[k]?0:4),11,['U1','V1','W1'][k],map[k]?'middle':'start',11);}
+  z+=T(300,116,'eine Periode','end',10,'#5f6b76');
+  $('dfZeit').innerHTML=svg(310,120,z)+`<small>${nur?'Strom in der Spule U':'Ströme in den drei Spulen, Buchstabe am Höchstwert'}</small>`;
+  if(document.activeElement!==$('dfT')||!pause)$('dfT').value=Math.round(w/5)*5;$('dfTw').textContent=Math.round(w)+'°';
 }
-function dfText(){const r=richtung(map);
-  $('dfText').innerHTML=`<p style="margin:.2em 0">Belegung: <b>U1 – ${PH[map[0]]}</b>, <b>V1 – ${PH[map[1]]}</b>, <b>W1 – ${PH[map[2]]}</b></p><p class="ergebnis" style="margin:.2em 0">${r>0?'Rechtslauf ↻':'Linkslauf ↺'}</p><p style="margin:.2em 0">${r>0?'Die Wicklungen erreichen ihren Höchstwert in der Reihenfolge U1, V1, W1. Das Feld dreht im Uhrzeigersinn.':'Die Wicklungen erreichen ihren Höchstwert in der Reihenfolge U1, W1, V1. Das Feld dreht gegen den Uhrzeigersinn.'}</p>`;}
+const FRAGE={1:['Dreht sich das Feld einer einzelnen Spule?','Nein. Der Pfeil wird länger und kürzer und wechselt die Richtung, bleibt aber immer auf derselben Linie. Eine Spule allein erzeugt nur ein Wechselfeld.'],
+ 2:['Die drei Einzelfelder pulsieren nur. Was macht das gemeinsame Feld?','Es dreht sich gleichmäßig und bleibt immer gleich stark, 1,5-mal so stark wie das Feld einer Spule bei ihrem Höchstwert. Das gelingt, weil die Spulen um 120° versetzt sind und die Ströme zeitlich ebenfalls um 120°. Das ist das Drehfeld.'],
+ 3:['Warum dreht sich der Magnet mit?','Ungleiche Pole ziehen sich an, gleiche stoßen sich ab. Der Nordpol des Läufers folgt dem Südpol des Drehfelds. Vertauschen Sie danach zwei Außenleiter: Das Feld läuft andersherum und der Läufer auch.'],
+ 4:['Vergleichen Sie 2-polig und 4-polig, dann Dauermagnet und Käfigläufer. Was ändert sich?','Bei vier Polen macht das Feld je Periode nur eine halbe Umdrehung, die Drehzahl halbiert sich. Der Dauermagnet dreht so schnell wie das Feld (Synchronmotor). Der Käfigläufer bleibt etwas zurück, das ist der Schlupf. Ohne diesen Unterschied würde in seinen Stäben kein Strom induziert, und er hätte kein Drehmoment. So arbeitet der Asynchronmotor des Förderbands. Der Schlupf ist hier übertrieben, üblich sind bei Volllast wenige Prozent.']};
+function dfAnsicht(a){A=a;if(a!==4){pz=1;kaefig=0;}la=psi(wt)/pz+180/pz;
+  $('dfAnsicht').querySelectorAll('button').forEach(b=>b.className='btn'+(+b.dataset.a===a?'':' sek'));
+  $('dfFrage').innerHTML=`<b>Beobachten Sie:</b> ${FRAGE[a][0]}<details style="margin-top:.4em"><summary style="cursor:pointer;font-weight:bold">Antwort vergleichen</summary>${FRAGE[a][1]}</details>`;
+  $('dfTausch').hidden=a<3;$('dfFreq').hidden=a<3;$('dfMotor').hidden=a!==4;motorKnoepfe();regler();dfText();dfBild();}
+function motorKnoepfe(){$('dfMotor').querySelectorAll('button').forEach(b=>b.className='btn dfk'+((b.dataset.p?+b.dataset.p===pz:+b.dataset.k===kaefig)?'':' sek'));}
+$('dfAnsicht').querySelectorAll('button').forEach(b=>b.onclick=()=>dfAnsicht(+b.dataset.a));
+$('dfMotor').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.p)pz=+b.dataset.p;else kaefig=+b.dataset.k;la=psi(wt)/pz+180/pz;motorKnoepfe();regler();dfBild();});
+function dfText(){if(A<3){$('dfText').innerHTML='';return;}const r=richtung(map);
+  $('dfText').innerHTML=`<p style="margin:.2em 0">Belegung: <b>U1 – ${PH[map[0]]}</b>, <b>V1 – ${PH[map[1]]}</b>, <b>W1 – ${PH[map[2]]}</b></p><p class="ergebnis" style="margin:.2em 0">${r>0?'Rechtslauf ↻':'Linkslauf ↺'}</p><p style="margin:.2em 0">Höchstwerte in der Reihenfolge <b>${r>0?'U1, V1, W1':'U1, W1, V1'}</b>: Das Feld dreht ${r>0?'im':'gegen den'} Uhrzeigersinn.</p>`;}
+function laufKnopf(){$('dfPause').textContent=pause?'Weiterlaufen':'Anhalten';}
+$('dfLauf').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;
+  if(t==='p')pause=!pause;else{pause=true;zeitAuf((t==='+'?Math.floor(wt/30+1.001):Math.ceil(wt/30-1.001))*30);}laufKnopf();dfBild();});
+$('dfT').oninput=()=>{pause=true;laufKnopf();zeitAuf(Math.floor(wt/360)*360+ +$('dfT').value);dfBild();};
 $('dfKnoepfe').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;
-  if(t==='p'){pause=!pause;b.textContent=pause?'Weiterlaufen':'Pause';return;}
   if(t==='0')map=[0,1,2];else if(t==='z')map=map.map(x=>(x+1)%3);else{const a=+t[0],c=+t[1];map=map.map(x=>x===a?c:x===c?a:x);}
-  dfText();dfBild();});
+  la=psi(wt)/pz+180/pz;dfText();dfBild();});
 function tick(t){const dt=letzt===null?0:Math.min(60,t-letzt);letzt=t;
-  if(!pause&&$('t04').classList.contains('aktiv')&&N===1){wt+=dt*fq*.00288;dfBild();}
+  if(!pause&&$('t04').classList.contains('aktiv')&&N===1){zeitAuf(wt+dt*(A<3?12:fq)*.00288);dfBild();}
   requestAnimationFrame(tick);}
-function regler(){fq=+$('dfF').value;$('dfWerte').innerHTML=`<b>${fq} Hz</b> · Drehfelddrehzahl n<sub>s</sub> = ${fq*60} min⁻¹ · Spannung ca. ${400*fq/50} V`;}
-$('dfF').oninput=regler;regler();
-dfText();dfBild();requestAnimationFrame(tick);
+function regler(){fq=+$('dfF').value;const n=fq*60/pz;$('dfWerte').innerHTML=`<b>${fq} Hz</b> · Drehfelddrehzahl n<sub>s</sub> = f / p = ${fq} Hz / ${pz} = ${String(fq/pz).replace('.',',')} s⁻¹ = <b>${n} min⁻¹</b> · Spannung ca. ${400*fq/50} V`;}
+$('dfF').oninput=regler;
+laufKnopf();dfAnsicht(1);requestAnimationFrame(tick);
 
 /* ---------- Hauptstromkreis ---------- */
 const RY=[30,50,70];
